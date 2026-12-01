@@ -1,17 +1,26 @@
 import { useEffect, useState } from "react";
-import { 
-  Users, 
-  UserCheck, 
-  TrendingUp, 
-  Building, 
-  Stethoscope, 
+import { useNavigate } from "react-router-dom";
+import {
+  Users,
+  UserCheck,
+  TrendingUp,
+  TrendingDown,
+  Building2,
+  Stethoscope,
   Heart,
-  AlertTriangle,
-  Activity
+  Dog,
+  ClipboardList,
+  BarChart3,
+  Settings,
+  Mail,
+  ArrowRight,
+  AlertCircle,
+  CheckCircle2,
 } from "lucide-react";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { http } from "@/lib/http";
+import { StatCard } from "@/components/ui/StatCard";
+import { PageHeader } from "@/components/shell/RoleShell";
+import { Button } from "@/components/ui/Button";
 
 interface SystemStats {
   totalUsers: number;
@@ -31,14 +40,21 @@ interface StatsGrowth {
   adoptions: number;
 }
 
-interface SystemAlert {
-  id: string;
-  type: "error" | "warning" | "info";
-  message: string;
-  time: string;
+function Growth({ value, label = "este mes" }: { value: number; label?: string }) {
+  if (!value) return <span className="text-gray-400">Sin cambios {label}</span>;
+  const up = value > 0;
+  const Icon = up ? TrendingUp : TrendingDown;
+  return (
+    <span className={`inline-flex items-center gap-1 font-semibold ${up ? "text-primary-600" : "text-red-600"}`}>
+      <Icon className="h-3.5 w-3.5" />
+      {up ? "+" : ""}
+      {value}% <span className="font-normal text-gray-400">{label}</span>
+    </span>
+  );
 }
 
 export default function AdminOverview() {
+  const navigate = useNavigate();
   const [stats, setStats] = useState<SystemStats>({
     totalUsers: 0,
     activeUsers: 0,
@@ -50,28 +66,7 @@ export default function AdminOverview() {
     activeFundations: 0,
     activeClinics: 0,
   });
-
-  const [growth, setGrowth] = useState<StatsGrowth>({
-    users: 0,
-    activeUsers: 0,
-    adoptions: 0,
-  });
-
-  const [alerts] = useState<SystemAlert[]>([
-    {
-      id: "1",
-      type: "warning",
-      message: "Actualización de seguridad disponible",
-      time: "2 horas",
-    },
-    {
-      id: "2",
-      type: "info",
-      message: "Backup automático completado exitosamente",
-      time: "6 horas",
-    },
-  ]);
-
+  const [growth, setGrowth] = useState<StatsGrowth>({ users: 0, activeUsers: 0, adoptions: 0 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -81,12 +76,9 @@ export default function AdminOverview() {
         setLoading(true);
         setError(null);
         const response = await http.get("/admin/overview");
-        
         if (response.data.ok) {
           setStats(response.data.stats);
-          if (response.data.stats.growth) {
-            setGrowth(response.data.stats.growth);
-          }
+          if (response.data.stats.growth) setGrowth(response.data.stats.growth);
         }
       } catch (err) {
         console.error("Error fetching admin stats:", err);
@@ -95,15 +87,17 @@ export default function AdminOverview() {
         setLoading(false);
       }
     };
-
     fetchStats();
   }, []);
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-center justify-center py-12">
-          <div className="text-gray-500">Cargando estadísticas...</div>
+      <div className="page py-10">
+        <div className="mb-8 h-12 w-96 animate-pulse rounded-2xl bg-surface-200" />
+        <div className="grid grid-cols-2 gap-5 xl:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="h-36 animate-pulse rounded-2xl bg-surface-200" />
+          ))}
         </div>
       </div>
     );
@@ -111,215 +105,167 @@ export default function AdminOverview() {
 
   if (error) {
     return (
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-center justify-center py-12">
-          <div className="text-red-500">{error}</div>
+      <div className="page py-16">
+        <div className="mx-auto max-w-md rounded-3xl border border-red-100 bg-white p-10 text-center shadow-soft">
+          <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-red-50 text-red-500">
+            <AlertCircle className="h-7 w-7" />
+          </div>
+          <h2 className="text-2xl font-semibold">{error}</h2>
+          <Button className="mt-6" onClick={() => window.location.reload()}>Reintentar</Button>
         </div>
       </div>
     );
   }
 
-  const formatGrowth = (value: number) => {
-    if (value === 0) return "Sin cambios";
-    const sign = value > 0 ? "+" : "";
-    return `${sign}${value}%`;
-  };
+  // Embudo de adopción (datos reales del backend)
+  const funnelMax = Math.max(1, stats.totalAnimals, stats.totalApplications);
+  const funnel = [
+    { label: "Animales registrados", value: stats.totalAnimals, cls: "bg-night-200" },
+    { label: "Disponibles para adopción", value: stats.availableAnimals, cls: "bg-night-300" },
+    { label: "Solicitudes recibidas", value: stats.totalApplications, cls: "bg-night-400" },
+    { label: "Solicitudes pendientes", value: stats.pendingApplications, cls: "bg-accent-400" },
+    { label: "Adopciones este mes", value: stats.adoptionsThisMonth, cls: "bg-primary-500" },
+  ];
 
-  const getGrowthColor = (value: number) => {
-    if (value > 0) return "text-green-600";
-    if (value < 0) return "text-red-600";
-    return "text-gray-600";
-  };
+  // Puntos de atención calculados a partir de los datos
+  const inactive = Math.max(0, stats.totalUsers - stats.activeUsers);
+  const attention = [
+    stats.pendingApplications > 0 && {
+      tone: "warn",
+      text: `${stats.pendingApplications} solicitud${stats.pendingApplications === 1 ? "" : "es"} esperan respuesta de las fundaciones`,
+      to: "/fundacion/solicitudes",
+    },
+    inactive > 0 && {
+      tone: "info",
+      text: `${inactive} cuenta${inactive === 1 ? "" : "s"} inactiva${inactive === 1 ? "" : "s"}`,
+      to: "/admin/usuarios",
+    },
+    stats.activeClinics === 0 && { tone: "warn", text: "No hay clínicas veterinarias activas", to: "/admin/usuarios" },
+  ].filter(Boolean) as { tone: "warn" | "info"; text: string; to: string }[];
+
+  const actions = [
+    { icon: Users, title: "Usuarios", desc: "Cuentas, roles y accesos", to: "/admin/usuarios" },
+    { icon: BarChart3, title: "Analítica", desc: "Tendencias y reportes", to: "/analitica" },
+    { icon: Mail, title: "Mensajes", desc: "Formulario de contacto", to: "/admin/contactos" },
+    { icon: Settings, title: "Sistema", desc: "Parámetros de la plataforma", to: "/admin/sistema" },
+  ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-      <div className="space-y-8">
-      {/* Page Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900">Resumen del Sistema</h1>
-        <p className="text-gray-600 mt-2">
-          Vista general del estado y estadísticas de AdoptaConCausa
-        </p>
+    <div className="page py-8 lg:py-10">
+      <PageHeader
+        eyebrow="Administración"
+        title="Resumen de la plataforma"
+        subtitle="Cómo está funcionando Huellitas Quiteñas hoy."
+      />
+
+      {/* Indicadores */}
+      <div className="mb-8 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
+        <StatCard label="Usuarios" value={stats.totalUsers} icon={Users} tone="night" hint={<Growth value={growth.users} />} />
+        <StatCard
+          label="Usuarios activos"
+          value={stats.activeUsers}
+          icon={UserCheck}
+          tone="forest"
+          ratio={stats.totalUsers ? stats.activeUsers / stats.totalUsers : 0}
+          hint={<Growth value={growth.activeUsers} />}
+        />
+        <StatCard label="Animales" value={stats.totalAnimals} icon={Dog} tone="clay" hint={`${stats.availableAnimals} disponibles`} />
+        <StatCard label="Adopciones del mes" value={stats.adoptionsThisMonth} icon={Heart} tone="teal" hint={<Growth value={growth.adoptions} label="vs. mes anterior" />} />
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {/* Total Users */}
-        <Card className="p-6">
-          <div className="flex items-center justify-between">
-            <div className="flex-1">
-              <p className="text-sm font-medium text-gray-600">Total Usuarios</p>
-              <p className="text-3xl font-bold text-gray-900 mt-2">{stats.totalUsers}</p>
-              <p className={`text-sm mt-1 flex items-center gap-1 ${getGrowthColor(growth.users)}`}>
-                <TrendingUp className="h-3 w-3" />
-                {formatGrowth(growth.users)} este mes
-              </p>
+      <div className="grid gap-6 lg:grid-cols-5">
+        {/* Embudo */}
+        <section className="rounded-3xl border border-gray-200/70 bg-white p-6 shadow-soft lg:col-span-3">
+          <div className="mb-6 flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-semibold">Embudo de adopción</h2>
+              <p className="text-sm text-gray-500">Del registro del animal a su nuevo hogar</p>
             </div>
-            <div className="bg-blue-100 p-3 rounded-xl">
-              <Users className="w-6 h-6 text-blue-600" />
-            </div>
+            <button onClick={() => navigate("/analitica")} className="text-sm font-semibold text-night-600 hover:text-night-800">
+              Ver analítica →
+            </button>
           </div>
-        </Card>
-
-        {/* Active Users */}
-        <Card className="p-6">
-          <div className="flex items-center justify-between">
-            <div className="flex-1">
-              <p className="text-sm font-medium text-gray-600">Usuarios Activos</p>
-              <p className="text-3xl font-bold text-gray-900 mt-2">{stats.activeUsers}</p>
-              <p className={`text-sm mt-1 flex items-center gap-1 ${getGrowthColor(growth.activeUsers)}`}>
-                <TrendingUp className="h-3 w-3" />
-                {formatGrowth(growth.activeUsers)} este mes
-              </p>
-            </div>
-            <div className="bg-green-100 p-3 rounded-xl">
-              <UserCheck className="w-6 h-6 text-green-600" />
-            </div>
-          </div>
-        </Card>
-
-        {/* Animals */}
-        <Card className="p-6">
-          <div className="flex items-center justify-between">
-            <div className="flex-1">
-              <p className="text-sm font-medium text-gray-600">Animales Registrados</p>
-              <p className="text-3xl font-bold text-gray-900 mt-2">{stats.totalAnimals}</p>
-              <p className="text-sm text-blue-600 mt-1 flex items-center gap-1">
-                <Activity className="h-3 w-3" />
-                {stats.pendingApplications} solicitudes
-              </p>
-            </div>
-            <div className="bg-purple-100 p-3 rounded-xl">
-              <Heart className="w-6 h-6 text-purple-600" />
-            </div>
-          </div>
-        </Card>
-
-        {/* Adoptions */}
-        <Card className="p-6">
-          <div className="flex items-center justify-between">
-            <div className="flex-1">
-              <p className="text-sm font-medium text-gray-600">Adopciones (mes)</p>
-              <p className="text-3xl font-bold text-gray-900 mt-2">{stats.adoptionsThisMonth}</p>
-              <p className={`text-sm mt-1 flex items-center gap-1 ${getGrowthColor(growth.adoptions)}`}>
-                <TrendingUp className="h-3 w-3" />
-                {formatGrowth(growth.adoptions)} vs anterior
-              </p>
-            </div>
-            <div className="bg-amber-100 p-3 rounded-xl">
-              <TrendingUp className="w-6 h-6 text-amber-600" />
-            </div>
-          </div>
-        </Card>
-      </div>
-
-      {/* Organizations Row */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Foundations */}
-        <Card className="p-6">
-          <div className="flex items-center justify-between">
-            <div className="flex-1">
-              <p className="text-sm font-medium text-gray-600">Fundaciones Activas</p>
-              <p className="text-3xl font-bold text-gray-900 mt-2">{stats.activeFundations}</p>
-              <p className="text-sm text-gray-500 mt-1">Organizaciones registradas</p>
-            </div>
-            <div className="bg-indigo-100 p-3 rounded-xl">
-              <Building className="w-6 h-6 text-indigo-600" />
-            </div>
-          </div>
-        </Card>
-
-        {/* Clinics */}
-        <Card className="p-6">
-          <div className="flex items-center justify-between">
-            <div className="flex-1">
-              <p className="text-sm font-medium text-gray-600">Clínicas Activas</p>
-              <p className="text-3xl font-bold text-gray-900 mt-2">{stats.activeClinics}</p>
-              <p className="text-sm text-gray-500 mt-1">Centros veterinarios</p>
-            </div>
-            <div className="bg-pink-100 p-3 rounded-xl">
-              <Stethoscope className="w-6 h-6 text-pink-600" />
-            </div>
-          </div>
-        </Card>
-      </div>
-
-      {/* System Alerts */}
-      <Card className="p-6">
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="text-lg font-semibold text-gray-900">Alertas del Sistema</h3>
-          <Badge variant="info" size="sm">{alerts.length} alertas</Badge>
-        </div>
-        
-        {alerts.length === 0 ? (
-          <div className="text-center py-8 text-gray-500">
-            <Activity className="h-12 w-12 mx-auto mb-3 text-gray-300" />
-            <p>No hay alertas en este momento</p>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {alerts.map((alert) => (
-              <div
-                key={alert.id}
-                className="flex items-start justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
-              >
-                <div className="flex items-start space-x-3">
-                  <AlertTriangle
-                    className={`w-5 h-5 mt-0.5 ${
-                      alert.type === "error"
-                        ? "text-red-500"
-                        : alert.type === "warning"
-                        ? "text-yellow-500"
-                        : "text-blue-500"
-                    }`}
-                  />
-                  <div>
-                    <p className="text-sm font-medium text-gray-900">{alert.message}</p>
-                    <p className="text-xs text-gray-500 mt-1">Hace {alert.time}</p>
-                  </div>
+          <ul className="space-y-4">
+            {funnel.map((f) => (
+              <li key={f.label}>
+                <div className="mb-1.5 flex items-baseline justify-between text-sm">
+                  <span className="text-gray-600">{f.label}</span>
+                  <span className="font-display text-xl font-semibold text-gray-900">{f.value}</span>
                 </div>
-                <Badge
-                  variant={
-                    alert.type === "error"
-                      ? "danger"
-                      : alert.type === "warning"
-                      ? "warning"
-                      : "info"
-                  }
-                  size="sm"
-                >
-                  {alert.type}
-                </Badge>
-              </div>
+                <div className="h-3 overflow-hidden rounded-full bg-gray-100">
+                  <div className={`h-full rounded-full ${f.cls} transition-all duration-700`} style={{ width: `${Math.max(2, (f.value / funnelMax) * 100)}%` }} />
+                </div>
+              </li>
             ))}
-          </div>
-        )}
-      </Card>
+          </ul>
+        </section>
 
-      {/* Quick Actions */}
-      <Card className="p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Acciones Rápidas</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <button className="p-4 text-left border-2 border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all group">
-            <Users className="h-6 w-6 text-gray-400 group-hover:text-primary-600 mb-2" />
-            <p className="font-medium text-gray-900">Gestionar Usuarios</p>
-            <p className="text-sm text-gray-500">Ver y administrar cuentas</p>
-          </button>
-          
-          <button className="p-4 text-left border-2 border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all group">
-            <Activity className="h-6 w-6 text-gray-400 group-hover:text-primary-600 mb-2" />
-            <p className="font-medium text-gray-900">Ver Reportes</p>
-            <p className="text-sm text-gray-500">Análisis y estadísticas</p>
-          </button>
-          
-          <button className="p-4 text-left border-2 border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all group">
-            <AlertTriangle className="h-6 w-6 text-gray-400 group-hover:text-primary-600 mb-2" />
-            <p className="font-medium text-gray-900">Configuración</p>
-            <p className="text-sm text-gray-500">Ajustes del sistema</p>
-          </button>
+        <div className="space-y-6 lg:col-span-2">
+          {/* Ecosistema */}
+          <section className="rounded-3xl bg-night-900 p-6 text-night-100 shadow-soft">
+            <h2 className="text-xl font-semibold text-white">Red de aliados</h2>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className="rounded-2xl bg-white/5 p-4">
+                <Building2 className="h-5 w-5 text-night-300" />
+                <p className="mt-3 font-display text-3xl font-semibold text-white">{stats.activeFundations}</p>
+                <p className="text-sm text-night-300">Fundaciones activas</p>
+              </div>
+              <div className="rounded-2xl bg-white/5 p-4">
+                <Stethoscope className="h-5 w-5 text-night-300" />
+                <p className="mt-3 font-display text-3xl font-semibold text-white">{stats.activeClinics}</p>
+                <p className="text-sm text-night-300">Clínicas activas</p>
+              </div>
+            </div>
+          </section>
+
+          {/* Atención */}
+          <section className="rounded-3xl border border-gray-200/70 bg-white p-6 shadow-soft">
+            <h2 className="text-xl font-semibold">Requiere atención</h2>
+            {attention.length === 0 ? (
+              <p className="mt-4 flex items-center gap-2 text-sm text-primary-700">
+                <CheckCircle2 className="h-5 w-5" /> Todo en orden por ahora.
+              </p>
+            ) : (
+              <ul className="mt-4 space-y-2">
+                {attention.map((a) => (
+                  <li key={a.text}>
+                    <button
+                      onClick={() => navigate(a.to)}
+                      className="group flex w-full items-center gap-3 rounded-2xl bg-surface-50 p-3 text-left text-sm transition hover:bg-surface-100"
+                    >
+                      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${a.tone === "warn" ? "bg-accent-100 text-accent-600" : "bg-night-50 text-night-600"}`}>
+                        {a.tone === "warn" ? <ClipboardList className="h-4 w-4" /> : <Users className="h-4 w-4" />}
+                      </span>
+                      <span className="flex-1 text-gray-700">{a.text}</span>
+                      <ArrowRight className="h-4 w-4 text-gray-400 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </div>
-      </Card>
       </div>
+
+      {/* Accesos rápidos */}
+      <section className="mt-8">
+        <h2 className="mb-4 text-xl font-semibold">Accesos rápidos</h2>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {actions.map((a) => (
+            <button
+              key={a.title}
+              onClick={() => navigate(a.to)}
+              className="group rounded-2xl border border-gray-200/70 bg-white p-5 text-left shadow-soft transition-all hover:-translate-y-0.5 hover:border-night-200 hover:shadow-lift"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-night-50 text-night-600 transition group-hover:bg-night-600 group-hover:text-white">
+                <a.icon className="h-5 w-5" />
+              </span>
+              <p className="mt-4 font-semibold text-gray-900">{a.title}</p>
+              <p className="text-sm text-gray-500">{a.desc}</p>
+            </button>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

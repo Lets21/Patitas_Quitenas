@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   Plus,
   Search,
@@ -10,12 +10,19 @@ import {
   CheckCircle,
   AlertCircle,
   X,
+  Clock,
+  ClipboardList,
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
 } from "lucide-react";
-import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Input } from "@/components/ui/Input";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { StatCard } from "@/components/ui/StatCard";
+import { PageHeader } from "@/components/shell/RoleShell";
+import { useAuthStore } from "@/lib/auth";
 import FoundationHeader from "@/components/admin/FoundationHeader";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -31,6 +38,7 @@ function FoundationDashboard() {
   const [filterStatus, setFilterStatus] = useState("todos");
   const [currentPage, setCurrentPage] = useState(1);
   const navigate = useNavigate();
+  const { user } = useAuthStore();
   
   // Estado para confirmación de eliminación
   const [confirmDialog, setConfirmDialog] = useState<{
@@ -80,8 +88,13 @@ function FoundationDashboard() {
     return (
       <div className="min-h-screen bg-gray-50 overflow-x-hidden">
         <FoundationHeader />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 text-sm text-gray-500">
-          Cargando estadísticas...
+        <div className="page py-10">
+          <div className="mb-8 h-12 w-80 animate-pulse rounded-2xl bg-surface-200" />
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-36 animate-pulse rounded-2xl bg-surface-200" />
+            ))}
+          </div>
         </div>
       </div>
     );
@@ -92,8 +105,15 @@ function FoundationDashboard() {
     return (
       <div className="min-h-screen bg-gray-50 overflow-x-hidden">
         <FoundationHeader />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 text-sm text-red-600">
-          No se pudieron cargar las estadísticas de la fundación.
+        <div className="page py-16">
+          <div className="mx-auto max-w-md rounded-3xl border border-red-100 bg-white p-10 text-center shadow-soft">
+            <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-red-50 text-red-500">
+              <AlertCircle className="h-7 w-7" />
+            </div>
+            <h2 className="text-2xl font-semibold">No pudimos cargar tu panel</h2>
+            <p className="mt-2 text-gray-500">Revisa tu conexión o vuelve a iniciar sesión.</p>
+            <Button className="mt-6" onClick={() => window.location.reload()}>Reintentar</Button>
+          </div>
         </div>
       </div>
     );
@@ -138,319 +158,253 @@ function FoundationDashboard() {
     }
   };
 
+  const total = Math.max(1, statsData.totalDogs || 0);
+  const firstName = String(user?.profile?.firstName ?? "").trim();
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Buenos días" : hour < 19 ? "Buenas tardes" : "Buenas noches";
+  const STATUS_TABS = [
+    { value: "todos", label: "Todos" },
+    { value: "disponible", label: "Disponibles" },
+    { value: "en-proceso", label: "En proceso" },
+    { value: "adoptado", label: "Adoptados" },
+  ];
+
   return (
-    <div className="min-h-screen bg-gray-50 overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden bg-gray-50">
       <FoundationHeader />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {/* Perros Registrados */}
-          <Card className="p-6 hover:shadow-xl transition-all duration-300 border-2 border-gray-100 hover:border-green-200 bg-gradient-to-br from-white to-green-50">
-            <div className="flex items-center">
-              <div className="p-4 rounded-xl bg-gradient-to-br from-green-500 to-green-600 shadow-lg">
-                <Dog className="h-7 w-7 text-white" />
-              </div>
-              <div className="ml-4">
-                <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">
-                  Caninos Registrados
-                </p>
-                <p className="text-3xl font-extrabold text-gray-900 mt-1">
-                  {statsData.totalDogs}
-                </p>
-              </div>
-            </div>
-          </Card>
+      <main className="page py-8 lg:py-10">
+        <PageHeader
+          eyebrow={`${greeting}${firstName ? `, ${firstName}` : ""}`}
+          title="Tus caninos"
+          subtitle="Gestiona los perros de la fundación y revisa cómo avanzan sus adopciones."
+          actions={
+            <Button onClick={() => navigate("/fundacion/animales")}>
+              <Plus className="h-5 w-5" /> Registrar perro
+            </Button>
+          }
+        />
 
-          {/* Solicitudes Activas */}
-          <Card className="p-6 hover:shadow-xl transition-all duration-300 border-2 border-gray-100 hover:border-yellow-200 bg-gradient-to-br from-white to-yellow-50">
-            <div className="flex items-center">
-              <div className="p-4 rounded-xl bg-gradient-to-br from-yellow-500 to-yellow-600 shadow-lg">
-                <Activity className="h-7 w-7 text-white" />
-              </div>
-              <div className="ml-4">
-                <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">
-                  Solicitudes Activas
-                </p>
-                <p className="text-3xl font-extrabold text-gray-900 mt-1">
-                  {statsData.activeRequests}
-                </p>
-              </div>
-            </div>
-          </Card>
+        {/* Prioridad del día */}
+        {statsData.activeRequests > 0 && (
+          <button
+            onClick={() => navigate("/fundacion/solicitudes")}
+            className="group mb-8 flex w-full items-center gap-4 rounded-2xl border border-accent-200 bg-accent-50 p-4 text-left transition hover:border-accent-300 hover:shadow-soft sm:p-5"
+          >
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-500 text-white">
+              <ClipboardList className="h-6 w-6" />
+            </span>
+            <span className="flex-1">
+              <span className="block font-semibold text-gray-900">
+                Tienes {statsData.activeRequests} solicitud{statsData.activeRequests === 1 ? "" : "es"} de adopción por revisar
+              </span>
+              <span className="block text-sm text-gray-600">Responder pronto aumenta la probabilidad de una adopción exitosa.</span>
+            </span>
+            <ArrowRight className="h-5 w-5 text-accent-600 transition-transform group-hover:translate-x-1" />
+          </button>
+        )}
 
-          {/* Adopciones Completadas */}
-          <Card className="p-6 hover:shadow-xl transition-all duration-300 border-2 border-gray-100 hover:border-blue-200 bg-gradient-to-br from-white to-blue-50">
-            <div className="flex items-center">
-              <div className="p-4 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg">
-                <CheckCircle className="h-7 w-7 text-white" />
-              </div>
-              <div className="ml-4">
-                <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">
-                  Adopciones Completadas
-                </p>
-                <p className="text-3xl font-extrabold text-gray-900 mt-1">
-                  {statsData.adoptedDogs}
-                </p>
-              </div>
-            </div>
-          </Card>
-
-          {/* Perros en Espera */}
-          <Card className="p-6 hover:shadow-xl transition-all duration-300 border-2 border-gray-100 hover:border-red-200 bg-gradient-to-br from-white to-red-50">
-            <div className="flex items-center">
-              <div className="p-4 rounded-xl bg-gradient-to-br from-red-500 to-red-600 shadow-lg">
-                <AlertCircle className="h-7 w-7 text-white" />
-              </div>
-              <div className="ml-4">
-                <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">
-                  Caninos en Espera
-                </p>
-                <p className="text-3xl font-extrabold text-gray-900 mt-1">
-                  {statsData.waitingDogs}
-                </p>
-              </div>
-            </div>
-          </Card>
+        {/* Indicadores */}
+        <div className="mb-10 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
+          <StatCard label="Caninos registrados" value={statsData.totalDogs} icon={Dog} tone="forest" hint="Total en la fundación" />
+          <StatCard
+            label="Solicitudes activas"
+            value={statsData.activeRequests}
+            icon={Activity}
+            tone="clay"
+            hint="Pendientes de revisión"
+            onClick={() => navigate("/fundacion/solicitudes")}
+          />
+          <StatCard
+            label="Adoptados"
+            value={statsData.adoptedDogs}
+            icon={CheckCircle}
+            tone="teal"
+            ratio={(statsData.adoptedDogs || 0) / total}
+            hint={`${Math.round(((statsData.adoptedDogs || 0) / total) * 100)}% del total`}
+          />
+          <StatCard
+            label="Esperando hogar"
+            value={statsData.waitingDogs}
+            icon={Clock}
+            tone="amber"
+            ratio={(statsData.waitingDogs || 0) / total}
+            hint={`${Math.round(((statsData.waitingDogs || 0) / total) * 100)}% del total`}
+          />
         </div>
 
-        {/* Main Content */}
-        <Card className="p-8 overflow-x-clip shadow-lg border-2 border-gray-100">
-          <div className="mb-6">
-            <h2 className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-800 mb-6">
-              🐾 Caninos registrados por la fundación
-            </h2>
-
-            {/* Search and Filters */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-6">
-              <div className="flex-1">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" />
-                  <Input
-                    placeholder="Buscar por nombre..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-11 h-12 text-base border-2 focus:border-primary-400"
-                  />
-                </div>
-              </div>
-
-              {/* Botón que navega a /fundacion/animales */}
-              <Button
-                type="button"
-                className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 shadow-md hover:shadow-xl transition-all font-bold h-12 text-base"
-                onClick={() => navigate("/fundacion/animales")}
-              >
-                <Plus className="h-5 w-5 mr-2" />
-                Añadir nuevo perro
-              </Button>
-
-              <select
-                value={filterStatus}
-                onChange={(e) => setFilterStatus(e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-              >
-                <option value="todos">Todos los estados</option>
-                <option value="disponible">Disponible</option>
-                <option value="en-proceso">En proceso</option>
-                <option value="adoptado">Adoptado</option>
-              </select>
+        {/* Listado */}
+        <section className="rounded-3xl border border-gray-200/70 bg-white shadow-soft">
+          <div className="flex flex-col gap-4 border-b border-gray-100 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex gap-1 overflow-x-auto rounded-full bg-gray-100 p-1">
+              {STATUS_TABS.map((t) => (
+                <button
+                  key={t.value}
+                  onClick={() => setFilterStatus(t.value)}
+                  className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${
+                    filterStatus === t.value ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-800"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
             </div>
-
-            {/* Dogs Table */}
-            <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Perro
-                    </th>
-                    <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden sm:table-cell">
-                      Edad
-                    </th>
-                    <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden md:table-cell">
-                      Raza / Tamaño
-                    </th>
-                    <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden lg:table-cell">
-                      Estado de salud
-                    </th>
-                    <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Disponibilidad
-                    </th>
-                    <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Acciones
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {animalsLoading ? (
-                    <tr>
-                      <td colSpan={6} className="px-6 py-8 text-center text-gray-500">
-                        Cargando animales...
-                      </td>
-                    </tr>
-                  ) : animalsError ? (
-                    <tr>
-                      <td colSpan={6} className="px-6 py-8 text-center text-red-500">
-                        Error al cargar los animales
-                      </td>
-                    </tr>
-                  ) : animals.length === 0 ? (
-                    <tr>
-                      <td colSpan={6} className="px-6 py-8 text-center text-gray-500">
-                        No hay animales registrados
-                      </td>
-                    </tr>
-                  ) : (
-                    animals.map((dog) => (
-                      <tr key={dog.id} className="hover:bg-gray-50">
-                        <td className="px-3 sm:px-6 py-4">
-                          <div className="flex items-center">
-                            {dog.photo ? (
-                              <img
-                                src={urlFromBackend(dog.photo)}
-                                alt={dog.name}
-                                className="w-8 h-8 rounded-full object-cover mr-3"
-                              />
-                            ) : (
-                              <div className="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-3">
-                                <Dog className="h-4 w-4 text-yellow-600" />
-                              </div>
-                            )}
-                            <div className="min-w-0 flex-1">
-                              <span className="text-sm font-medium text-gray-900 block">
-                                {dog.name}
-                              </span>
-                              <span className="text-xs text-gray-500 sm:hidden">
-                                {dog.ageDisplay} •{" "}
-                                {dog.breed}
-                              </span>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 hidden sm:table-cell">
-                          {dog.ageDisplay}
-                        </td>
-                        <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 hidden md:table-cell">
-                          {dog.breed} / {dog.size}
-                        </td>
-                        <td className="px-3 sm:px-6 py-4 hidden lg:table-cell">
-                          <div className="flex flex-wrap gap-1">
-                            {dog.health && Array.isArray(dog.health) && dog.health.length > 0 ? (
-                              dog.health.map((health, index) => (
-                                <Badge key={index} variant="info" size="sm">
-                                  {health}
-                                </Badge>
-                              ))
-                            ) : (
-                              <span className="text-xs text-gray-500">Sin datos</span>
-                            )}
-                          </div>
-                        </td>
-                        <td className="px-3 sm:px-6 py-4 whitespace-nowrap">
-                          <Badge variant={dog.statusColor as any} size="sm">
-                            {dog.statusLabel}
-                          </Badge>
-                        </td>
-                        <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-sm font-medium">
-                          <div className="flex space-x-1 sm:space-x-2">
-                            <button 
-                              className="text-blue-600 hover:text-blue-900 p-1"
-                              onClick={() => handleViewAnimal(dog.id)}
-                              title="Ver detalles"
-                            >
-                              <Eye className="h-4 w-4" />
-                            </button>
-                            <button 
-                              className="text-green-600 hover:text-green-900 p-1"
-                              onClick={() => handleEditAnimal(dog.id)}
-                              title="Editar"
-                            >
-                              <Edit className="h-4 w-4" />
-                            </button>
-                            <button 
-                              className="text-red-600 hover:text-red-900 p-1"
-                              onClick={() => handleDeleteAnimal(dog.id, dog.name)}
-                              title="Eliminar"
-                              disabled={!!deletingId}
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
+            <div className="relative w-full lg:w-80">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <Input
+                placeholder="Buscar por nombre…"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="rounded-full pl-11"
+              />
             </div>
-
-            {/* Pagination */}
-            {!animalsLoading && !animalsError && pagination.total > 0 && (
-              <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p className="text-sm text-gray-700">
-                  Mostrando {animals.length} de {pagination.total} perros
-                </p>
-                <div className="flex flex-wrap gap-2 justify-center sm:justify-end">
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                    disabled={pagination.page === 1}
-                  >
-                    Anterior
-                  </Button>
-                  
-                  {Array.from({ length: Math.min(5, pagination.totalPages) }, (_, i) => {
-                    const pageNum = i + 1;
-                    return (
-                      <Button
-                        key={pageNum}
-                        size="sm"
-                        variant={pagination.page === pageNum ? "default" : "outline"}
-                        className={pagination.page === pageNum ? "bg-green-600" : ""}
-                        onClick={() => setCurrentPage(pageNum)}
-                      >
-                        {pageNum}
-                      </Button>
-                    );
-                  })}
-                  
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    onClick={() => setCurrentPage(p => Math.min(pagination.totalPages, p + 1))}
-                    disabled={pagination.page === pagination.totalPages}
-                  >
-                    Siguiente
-                  </Button>
-                </div>
-              </div>
-            )}
           </div>
-        </Card>
-      </div>
+
+          {animalsLoading ? (
+            <ul className="divide-y divide-gray-100">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <li key={i} className="flex items-center gap-4 p-5">
+                  <div className="h-14 w-14 animate-pulse rounded-2xl bg-surface-200" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-4 w-40 animate-pulse rounded bg-surface-200" />
+                    <div className="h-3 w-56 animate-pulse rounded bg-surface-200" />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : animalsError ? (
+            <p className="p-10 text-center text-red-600">No pudimos cargar los perros. Intenta nuevamente.</p>
+          ) : animals.length === 0 ? (
+            <div className="flex flex-col items-center px-6 py-16 text-center">
+              <div className="mb-4 grid h-16 w-16 place-items-center rounded-full bg-surface-200 text-surface-700">
+                <Dog className="h-8 w-8" />
+              </div>
+              <h3 className="text-xl font-semibold">{debouncedSearch || filterStatus !== "todos" ? "Sin resultados" : "Aún no registras perros"}</h3>
+              <p className="mt-1 text-gray-500">
+                {debouncedSearch || filterStatus !== "todos" ? "Prueba con otro nombre o estado." : "Registra el primero para que los adoptantes lo conozcan."}
+              </p>
+            </div>
+          ) : (
+            <ul className="divide-y divide-gray-100">
+              {animals.map((dog) => (
+                <li key={dog.id} className="group flex items-center gap-4 px-5 py-4 transition hover:bg-surface-50 sm:px-6">
+                  <button onClick={() => handleViewAnimal(dog.id)} className="shrink-0" aria-label={`Ver ${dog.name}`}>
+                    {dog.photo ? (
+                      <img src={urlFromBackend(dog.photo)} alt="" className="h-14 w-14 rounded-2xl object-cover ring-1 ring-black/5" />
+                    ) : (
+                      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-surface-200 text-surface-700">
+                        <Dog className="h-6 w-6" />
+                      </span>
+                    )}
+                  </button>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button onClick={() => handleViewAnimal(dog.id)} className="font-display text-lg font-semibold text-gray-900 hover:text-primary-700">
+                        {dog.name}
+                      </button>
+                      <Badge variant={dog.statusColor as any} size="sm" dot>
+                        {dog.statusLabel}
+                      </Badge>
+                    </div>
+                    <p className="mt-0.5 truncate text-sm text-gray-500">
+                      {dog.ageDisplay} · {dog.breed} · {dog.size}
+                    </p>
+                  </div>
+
+                  <div className="hidden max-w-[16rem] flex-wrap justify-end gap-1 lg:flex">
+                    {Array.isArray(dog.health) && dog.health.length > 0 ? (
+                      dog.health.slice(0, 3).map((h, i) => (
+                        <span key={i} className="rounded-full bg-clinic-50 px-2.5 py-0.5 text-xs font-medium text-clinic-700">
+                          {h}
+                        </span>
+                      ))
+                    ) : (
+                      <span className="text-xs text-gray-400">Sin datos de salud</span>
+                    )}
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-1 sm:opacity-60 sm:transition sm:group-hover:opacity-100">
+                    <button onClick={() => handleViewAnimal(dog.id)} title="Ver detalles" className="grid h-9 w-9 place-items-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900">
+                      <Eye className="h-4 w-4" />
+                    </button>
+                    <button onClick={() => handleEditAnimal(dog.id)} title="Editar" className="grid h-9 w-9 place-items-center rounded-lg text-gray-500 hover:bg-primary-50 hover:text-primary-700">
+                      <Edit className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => handleDeleteAnimal(dog.id, dog.name)}
+                      title="Eliminar"
+                      disabled={!!deletingId}
+                      className="grid h-9 w-9 place-items-center rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-600 disabled:opacity-40"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {/* Paginación */}
+          {!animalsLoading && !animalsError && pagination.total > 0 && (
+            <div className="flex flex-col items-center justify-between gap-3 border-t border-gray-100 px-6 py-4 sm:flex-row">
+              <p className="text-sm text-gray-500">
+                Mostrando <strong className="text-gray-800">{animals.length}</strong> de <strong className="text-gray-800">{pagination.total}</strong> perros
+              </p>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  disabled={pagination.page === 1}
+                  className="grid h-9 w-9 place-items-center rounded-lg text-gray-600 hover:bg-gray-100 disabled:opacity-30"
+                  aria-label="Página anterior"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                {Array.from({ length: Math.min(5, pagination.totalPages) }, (_, i) => i + 1).map((n) => (
+                  <button
+                    key={n}
+                    onClick={() => setCurrentPage(n)}
+                    className={`h-9 min-w-[2.25rem] rounded-lg px-2 text-sm font-semibold ${
+                      pagination.page === n ? "bg-primary-600 text-white" : "text-gray-600 hover:bg-gray-100"
+                    }`}
+                  >
+                    {n}
+                  </button>
+                ))}
+                <button
+                  onClick={() => setCurrentPage((p) => Math.min(pagination.totalPages, p + 1))}
+                  disabled={pagination.page === pagination.totalPages}
+                  className="grid h-9 w-9 place-items-center rounded-lg text-gray-600 hover:bg-gray-100 disabled:opacity-30"
+                  aria-label="Página siguiente"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+      </main>
 
       {/* Modal de vista rápida del animal */}
       {viewModal.isOpen && viewModal.animal && (
         <div 
-          className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/50 p-4 backdrop-blur-sm animate-fade-in"
           onClick={() => setViewModal({ isOpen: false })}
         >
           <div 
-            className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-2xl animate-rise"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6">
               {/* Header */}
               <div className="flex justify-between items-start mb-4">
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900">{viewModal.animal.name}</h2>
+                  <h2 className="text-3xl font-semibold text-gray-900">{viewModal.animal.name}</h2>
                   <p className="text-sm text-gray-600 mt-1">{viewModal.animal.breed}</p>
                 </div>
                 <button
                   onClick={() => setViewModal({ isOpen: false })}
-                  className="text-gray-400 hover:text-gray-600"
+                  className="grid h-10 w-10 place-items-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700"
                 >
                   <X className="h-6 w-6" />
                 </button>
@@ -458,30 +412,30 @@ function FoundationDashboard() {
 
               {/* Foto */}
               {viewModal.animal.photo && (
-                <div className="mb-4 rounded-lg overflow-hidden">
+                <div className="mb-5 overflow-hidden rounded-2xl">
                   <img
                     src={urlFromBackend(viewModal.animal.photo)}
                     alt={viewModal.animal.name}
-                    className="w-full h-64 object-cover"
+                    className="h-72 w-full object-cover"
                   />
                 </div>
               )}
 
               {/* Información básica */}
               <div className="grid grid-cols-2 gap-4 mb-4">
-                <div className="bg-gray-50 p-3 rounded-lg">
+                <div className="rounded-xl bg-surface-50 p-3">
                   <p className="text-xs text-gray-600 mb-1">Edad</p>
                   <p className="font-semibold text-gray-900">{viewModal.animal.ageDisplay}</p>
                 </div>
-                <div className="bg-gray-50 p-3 rounded-lg">
+                <div className="rounded-xl bg-surface-50 p-3">
                   <p className="text-xs text-gray-600 mb-1">Tamaño</p>
                   <p className="font-semibold text-gray-900">{viewModal.animal.size}</p>
                 </div>
-                <div className="bg-gray-50 p-3 rounded-lg">
+                <div className="rounded-xl bg-surface-50 p-3">
                   <p className="text-xs text-gray-600 mb-1">Género</p>
                   <p className="font-semibold text-gray-900">{viewModal.animal.gender === 'MALE' ? 'Macho' : 'Hembra'}</p>
                 </div>
-                <div className="bg-gray-50 p-3 rounded-lg">
+                <div className="rounded-xl bg-surface-50 p-3">
                   <p className="text-xs text-gray-600 mb-1">Energía</p>
                   <p className="font-semibold text-gray-900">{viewModal.animal.energy}</p>
                 </div>
@@ -526,7 +480,7 @@ function FoundationDashboard() {
                     handleEditAnimal(viewModal.animal.id);
                   }}
                 >
-                  <Edit className="h-4 w-4 mr-2" />
+                  <Edit className="h-4 w-4" />
                   Editar
                 </Button>
                 <Button
