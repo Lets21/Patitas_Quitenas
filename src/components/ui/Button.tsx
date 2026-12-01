@@ -2,12 +2,18 @@ import React from 'react';
 import { clsx } from 'clsx';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'soft' | 'dark';
   size?: 'sm' | 'md' | 'lg';
   loading?: boolean;
   children: React.ReactNode;
 }
 
+/**
+ * Botón del sistema de diseño.
+ * - primary: verde bosque (acciones principales de gestión)
+ * - secondary: terracota (acciones del adoptante: adoptar, aplicar)
+ * - soft: tonal, para acciones secundarias dentro de tarjetas
+ */
 export const Button: React.FC<ButtonProps> = ({
   variant = 'primary',
   size = 'md',
@@ -17,53 +23,42 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
-  const baseClasses = 'inline-flex items-center justify-center rounded-2xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
-  
+  const baseClasses =
+    'group/btn relative inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] ' +
+    'transition-all duration-200 ease-out active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ' +
+    'disabled:pointer-events-none disabled:opacity-50';
+
   const variantClasses = {
-    primary: 'bg-primary-500 text-white hover:bg-primary-600 focus:ring-primary-500 active:bg-primary-700',
-    secondary: 'bg-accent-500 text-white hover:bg-accent-600 focus:ring-accent-500 active:bg-accent-700',
-    outline: 'border-2 border-primary-500 text-primary-500 hover:bg-primary-50 focus:ring-primary-500',
-    ghost: 'text-primary-500 hover:bg-primary-50 focus:ring-primary-500',
-    danger: 'bg-red-500 text-white hover:bg-red-600 focus:ring-red-500 active:bg-red-700',
+    primary:
+      'bg-primary-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.15),0_6px_16px_-6px_rgba(23,63,51,.55)] hover:bg-primary-700 focus-visible:ring-primary-400',
+    secondary:
+      'bg-accent-500 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.2),0_6px_16px_-6px_rgba(180,70,36,.6)] hover:bg-accent-600 focus-visible:ring-accent-400',
+    outline:
+      'border-2 border-primary-600/80 bg-transparent text-primary-700 hover:bg-primary-600 hover:text-white focus-visible:ring-primary-400',
+    ghost: 'text-gray-700 hover:bg-gray-900/5 hover:text-gray-900 focus-visible:ring-gray-300',
+    soft: 'bg-primary-50 text-primary-700 hover:bg-primary-100 focus-visible:ring-primary-300',
+    dark: 'bg-gray-900 text-white hover:bg-gray-800 focus-visible:ring-gray-500',
+    danger:
+      'bg-red-600 text-white shadow-[0_6px_16px_-6px_rgba(220,38,38,.55)] hover:bg-red-700 focus-visible:ring-red-400',
   };
 
   const sizeClasses = {
-    sm: 'px-3 py-1.5 text-sm',
-    md: 'px-4 py-2 text-base',
-    lg: 'px-6 py-3 text-lg',
+    sm: 'h-9 px-4 text-sm',
+    md: 'h-11 px-5 text-[15px]',
+    lg: 'h-14 px-7 text-base',
   };
 
   return (
     <button
-      className={clsx(
-        baseClasses,
-        variantClasses[variant],
-        sizeClasses[size],
-        className
-      )}
+      className={clsx(baseClasses, variantClasses[variant], sizeClasses[size], className)}
       disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
     >
       {loading && (
-        <svg
-          className="animate-spin -ml-1 mr-3 h-4 w-4"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-        >
-          <circle
-            className="opacity-25"
-            cx="12"
-            cy="12"
-            r="10"
-            stroke="currentColor"
-            strokeWidth="4"
-          />
-          <path
-            className="opacity-75"
-            fill="currentColor"
-            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-          />
+        <svg className="h-4 w-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden>
+          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
         </svg>
       )}
       {children}

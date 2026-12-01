@@ -5,7 +5,7 @@ import Footer from "@/components/layout/Footer";
 
 export default function MainLayout() {
   return (
-    <div className="min-h-dvh flex flex-col bg-[#F2E9E4] text-stone-900">
+    <div className="min-h-dvh flex flex-col bg-surface-100 text-gray-800">
       {/* Tu header existente */}
       <Header />
 
