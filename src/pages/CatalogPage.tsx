@@ -4,8 +4,6 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   Search,
   Heart,
-  MapPin,
-  Calendar,
   Eye,
   SlidersHorizontal,
   Ruler,
@@ -16,11 +14,16 @@ import {
   X,
   ChevronDown,
   ChevronUp,
+  Sparkles,
+  Baby,
+  Cat,
+  Dog,
+  Building2,
+  ShieldCheck,
+  ArrowRight,
 } from "lucide-react";
-import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { Input } from "@/components/ui/Input";
 import { apiClient, urlFromBackend } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth";
 
@@ -442,618 +445,406 @@ const CatalogPage: React.FC = () => {
     setFilters({});
   };
 
-  // Render común del contenido de filtros (se reutiliza en desktop y móvil)
-  const renderFiltersContent = (isMobile = false) => (
-    <div className="p-5 space-y-4">
-      {/* Tamaño */}
-      <div className="border-b border-gray-100 pb-4">
-        <button
-          onClick={() => toggleSection("size")}
-          className="flex items-center justify-between w-full mb-3 group"
-        >
-          <div className="flex items-center gap-2">
-            <Ruler className="h-4 w-4 text-primary-600" />
-            <h3 className="font-semibold text-gray-900 text-sm">Tamaño</h3>
-          </div>
-          {openSections.size ? (
-            <ChevronUp className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-          ) : (
-            <ChevronDown className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-          )}
-        </button>
-        {openSections.size && (
-          <div className="space-y-2 pl-6">
-            {SIZE_OPTIONS.map((size) => (
-              <label
-                key={size}
-                className="flex items-center cursor-pointer group"
-              >
-                <div className="relative flex items-center">
-                  <input
-                    type="checkbox"
-                    className="sr-only peer"
-                    checked={!!filters.size?.includes(size)}
-                    onChange={() => toggleFilter("size", size)}
-                  />
-                  <div className="w-5 h-5 border-2 border-gray-300 rounded peer-checked:border-primary-600 peer-checked:bg-primary-600 transition-all flex items-center justify-center">
-                    {filters.size?.includes(size) && (
-                      <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                      </svg>
-                    )}
-                  </div>
-                </div>
-                <span className="ml-3 text-sm text-gray-700 group-hover:text-gray-900">
-                  {sizeLabel(size)}
-                </span>
-              </label>
-            ))}
-          </div>
+  // ── Piezas de UI de filtros ──
+  const chip = (active: boolean) =>
+    `inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-all ${
+      active
+        ? "border-primary-600 bg-primary-600 text-white shadow-sm"
+        : "border-gray-200 bg-white text-gray-700 hover:border-primary-300 hover:text-primary-700"
+    }`;
+
+  const FilterGroup = ({
+    id,
+    icon: Icon,
+    title,
+    children,
+  }: {
+    id: keyof typeof openSections;
+    icon: React.ElementType;
+    title: string;
+    children: React.ReactNode;
+  }) => (
+    <div className="border-b border-gray-100 py-5 first:pt-0 last:border-0">
+      <button onClick={() => toggleSection(id)} className="group flex w-full items-center justify-between">
+        <span className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+          <Icon className="h-4 w-4 text-accent-500" />
+          {title}
+        </span>
+        {openSections[id] ? (
+          <ChevronUp className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
+        ) : (
+          <ChevronDown className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
         )}
-      </div>
-
-      {/* Grupo de edad */}
-      <div className="border-b border-gray-100 pb-4">
-        <button
-          onClick={() => toggleSection("age")}
-          className="flex items-center justify-between w-full mb-3 group"
-        >
-          <div className="flex items-center gap-2">
-            <Cake className="h-4 w-4 text-primary-600" />
-            <h3 className="font-semibold text-gray-900 text-sm">Edad</h3>
-          </div>
-          {openSections.age ? (
-            <ChevronUp className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-          ) : (
-            <ChevronDown className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-          )}
-        </button>
-        {openSections.age && (
-          <div className="space-y-2 pl-6">
-            {AGE_GROUPS.map((group) => (
-              <label
-                key={group.value}
-                className="flex items-center cursor-pointer group"
-              >
-                <div className="relative flex items-center">
-                  <input
-                    type="checkbox"
-                    className="sr-only peer"
-                    checked={!!filters.ageGroup?.includes(group.value)}
-                    onChange={() => toggleFilter("ageGroup", group.value)}
-                  />
-                  <div className="w-5 h-5 border-2 border-gray-300 rounded peer-checked:border-primary-600 peer-checked:bg-primary-600 transition-all flex items-center justify-center">
-                    {filters.ageGroup?.includes(group.value) && (
-                      <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                      </svg>
-                    )}
-                  </div>
-                </div>
-                <span className="ml-3 text-sm text-gray-700 group-hover:text-gray-900">
-                  {group.label}
-                </span>
-              </label>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Estado de salud */}
-      <div className="border-b border-gray-100 pb-4">
-        <button
-          onClick={() => toggleSection("health")}
-          className="flex items-center justify-between w-full mb-3 group"
-        >
-          <div className="flex items-center gap-2">
-            <Stethoscope className="h-4 w-4 text-primary-600" />
-            <h3 className="font-semibold text-gray-900 text-sm">Estado de salud</h3>
-          </div>
-          {openSections.health ? (
-            <ChevronUp className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-          ) : (
-            <ChevronDown className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-          )}
-        </button>
-        {openSections.health && (
-          <div className="space-y-2 pl-6">
-            <label className="flex items-center cursor-pointer group">
-              <div className="relative flex items-center">
-                <input
-                  type="checkbox"
-                  className="sr-only peer"
-                  checked={filters.sterilized === true}
-                  onChange={(e) => {
-                    setFilters((prev) => ({
-                      ...prev,
-                      sterilized: e.target.checked ? true : undefined,
-                    }));
-                  }}
-                />
-                <div className="w-5 h-5 border-2 border-gray-300 rounded peer-checked:border-primary-600 peer-checked:bg-primary-600 transition-all flex items-center justify-center">
-                  {filters.sterilized === true && (
-                    <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                    </svg>
-                  )}
-                </div>
-              </div>
-              <span className="ml-3 text-sm text-gray-700 group-hover:text-gray-900">
-                Esterilizado
-              </span>
-            </label>
-            <label className="flex items-center cursor-pointer group">
-              <div className="relative flex items-center">
-                <input
-                  type="checkbox"
-                  className="sr-only peer"
-                  checked={filters.hasConditions === false}
-                  onChange={(e) => {
-                    setFilters((prev) => ({
-                      ...prev,
-                      hasConditions: e.target.checked ? false : undefined,
-                    }));
-                  }}
-                />
-                <div className="w-5 h-5 border-2 border-gray-300 rounded peer-checked:border-primary-600 peer-checked:bg-primary-600 transition-all flex items-center justify-center">
-                  {filters.hasConditions === false && (
-                    <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                    </svg>
-                  )}
-                </div>
-              </div>
-              <span className="ml-3 text-sm text-gray-700 group-hover:text-gray-900">
-                Sin condiciones médicas
-              </span>
-            </label>
-          </div>
-        )}
-      </div>
-
-      {/* Compatibilidad */}
-      <div className="border-b border-gray-100 pb-4">
-        <button
-          onClick={() => toggleSection("compatibility")}
-          className="flex items-center justify-between w-full mb-3 group"
-        >
-          <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-primary-600" />
-            <h3 className="font-semibold text-gray-900 text-sm">Compatibilidad</h3>
-          </div>
-          {openSections.compatibility ? (
-            <ChevronUp className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-          ) : (
-            <ChevronDown className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-          )}
-        </button>
-        {openSections.compatibility && (
-          <div className="space-y-2 pl-6">
-            {COMPATIBILITY_OPTIONS.map((comp) => (
-              <label
-                key={comp.value}
-                className="flex items-center cursor-pointer group"
-              >
-                <div className="relative flex items-center">
-                  <input
-                    type="checkbox"
-                    className="sr-only peer"
-                    checked={!!filters.compatibility?.includes(comp.value)}
-                    onChange={() => toggleFilter("compatibility", comp.value)}
-                  />
-                  <div className="w-5 h-5 border-2 border-gray-300 rounded peer-checked:border-primary-600 peer-checked:bg-primary-600 transition-all flex items-center justify-center">
-                    {filters.compatibility?.includes(comp.value) && (
-                      <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                      </svg>
-                    )}
-                  </div>
-                </div>
-                <span className="ml-3 text-sm text-gray-700 group-hover:text-gray-900">
-                  {comp.label}
-                </span>
-              </label>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Energía */}
-      <div className="pb-4">
-        <button
-          onClick={() => toggleSection("energy")}
-          className="flex items-center justify-between w-full mb-3 group"
-        >
-          <div className="flex items-center gap-2">
-            <Zap className="h-4 w-4 text-primary-600" />
-            <h3 className="font-semibold text-gray-900 text-sm">Nivel de energía</h3>
-          </div>
-          {openSections.energy ? (
-            <ChevronUp className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-          ) : (
-            <ChevronDown className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-          )}
-        </button>
-        {openSections.energy && (
-          <div className="space-y-2 pl-6">
-            {ENERGY_OPTIONS.map((energy) => (
-              <label
-                key={energy}
-                className="flex items-center cursor-pointer group"
-              >
-                <div className="relative flex items-center">
-                  <input
-                    type="checkbox"
-                    className="sr-only peer"
-                    checked={!!filters.energy?.includes(energy)}
-                    onChange={() => toggleFilter("energy", energy)}
-                  />
-                  <div className="w-5 h-5 border-2 border-gray-300 rounded peer-checked:border-primary-600 peer-checked:bg-primary-600 transition-all flex items-center justify-center">
-                    {filters.energy?.includes(energy) && (
-                      <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                      </svg>
-                    )}
-                  </div>
-                </div>
-                <span className="ml-3 text-sm text-gray-700 group-hover:text-gray-900">
-                  {energyLabel(energy)}
-                </span>
-              </label>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Botones finales */}
-      {activeFiltersCount > 0 && (
-        <Button
-          variant="outline"
-          size="sm"
-          className="w-full border-2 border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 font-medium"
-          onClick={clearAllFilters}
-        >
-          <X className="h-4 w-4 mr-2" />
-          Limpiar todos los filtros
-        </Button>
-      )}
-
-      {isMobile && (
-        <Button
-          className="w-full mt-2"
-          onClick={() => setMobileFiltersOpen(false)}
-        >
-          Aplicar filtros
-        </Button>
-      )}
+      </button>
+      {openSections[id] && <div className="mt-3 flex flex-wrap gap-2">{children}</div>}
     </div>
   );
 
+  const compatIcon: Record<string, React.ElementType> = { kids: Baby, cats: Cat, dogs: Dog, apartment: Building2 };
+
+  // Render común del contenido de filtros (se reutiliza en desktop y móvil)
+  const renderFiltersContent = (isMobile = false) => (
+    <div className={isMobile ? "p-5" : ""}>
+      <FilterGroup id="size" icon={Ruler} title="Tamaño">
+        {SIZE_OPTIONS.map((size) => (
+          <button key={size} className={chip(!!filters.size?.includes(size))} onClick={() => toggleFilter("size", size)}>
+            {sizeLabel(size)}
+          </button>
+        ))}
+      </FilterGroup>
+
+      <FilterGroup id="age" icon={Cake} title="Edad">
+        {AGE_GROUPS.map((g) => (
+          <button key={g.value} className={chip(!!filters.ageGroup?.includes(g.value))} onClick={() => toggleFilter("ageGroup", g.value)}>
+            {g.label}
+          </button>
+        ))}
+      </FilterGroup>
+
+      <FilterGroup id="energy" icon={Zap} title="Nivel de energía">
+        {ENERGY_OPTIONS.map((e) => (
+          <button key={e} className={chip(!!filters.energy?.includes(e))} onClick={() => toggleFilter("energy", e)}>
+            {energyLabel(e)}
+          </button>
+        ))}
+      </FilterGroup>
+
+      <FilterGroup id="compatibility" icon={Users} title="Se lleva bien con">
+        {COMPATIBILITY_OPTIONS.map((c) => {
+          const I = compatIcon[c.value];
+          return (
+            <button key={c.value} className={chip(!!filters.compatibility?.includes(c.value))} onClick={() => toggleFilter("compatibility", c.value)}>
+              {I && <I className="h-4 w-4" />}
+              {c.label}
+            </button>
+          );
+        })}
+      </FilterGroup>
+
+      <FilterGroup id="health" icon={Stethoscope} title="Salud">
+        <button
+          className={chip(filters.sterilized === true)}
+          onClick={() => setFilters((prev) => ({ ...prev, sterilized: prev.sterilized === true ? undefined : true }))}
+        >
+          Esterilizado
+        </button>
+        <button
+          className={chip(filters.hasConditions === false)}
+          onClick={() => setFilters((prev) => ({ ...prev, hasConditions: prev.hasConditions === false ? undefined : false }))}
+        >
+          Sin condiciones médicas
+        </button>
+      </FilterGroup>
+
+      <div className={`flex gap-2 ${isMobile ? "sticky bottom-0 -mx-5 -mb-5 border-t border-gray-100 bg-white p-4" : "pt-2"}`}>
+        {activeFiltersCount > 0 && (
+          <Button variant="ghost" size="sm" className={isMobile ? "flex-1" : "w-full"} onClick={clearAllFilters}>
+            <X className="h-4 w-4" /> Limpiar ({activeFiltersCount})
+          </Button>
+        )}
+        {isMobile && (
+          <Button size="md" className="flex-1" onClick={() => setMobileFiltersOpen(false)}>
+            Ver {filteredAnimals.length} resultado{filteredAnimals.length !== 1 ? "s" : ""}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+
+  // Recorta razas muy largas
+  const formatBreed = (breedName: string) => {
+    if (breedName.length <= 30) return breedName;
+    const withoutParens = breedName.split("(")[0].trim();
+    if (withoutParens.length <= 30) return withoutParens;
+    if (breedName.includes("+")) {
+      const parts = breedName.split("+").map((p) => p.trim());
+      return `${parts[0].split(" ")[0]} + ${parts[1].split(" ")[0]}`;
+    }
+    return breedName.substring(0, 27) + "…";
+  };
+
+  // ── Estados de carga y error ──
   if (loading) {
     return (
-      <div className="min-h-screen bg-surface-50 flex items-center justify-center">
-        <div className="text-gray-500">Cargando catálogo…</div>
+      <div className="page py-12">
+        <div className="mb-10 h-14 w-2/3 animate-pulse rounded-2xl bg-surface-200" />
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="overflow-hidden rounded-3xl bg-white shadow-soft">
+              <div className="aspect-[4/5] animate-pulse bg-surface-200" />
+              <div className="space-y-3 p-5">
+                <div className="h-6 w-1/2 animate-pulse rounded-lg bg-surface-200" />
+                <div className="h-4 w-3/4 animate-pulse rounded-lg bg-surface-200" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-screen bg-surface-50 flex items-center justify-center">
-        <Card className="p-8 text-center">
-          <p className="text-red-600 font-medium mb-2">No se pudo cargar el catálogo</p>
-          <p className="text-gray-600 mb-4">{error}</p>
+      <div className="page grid min-h-[70vh] place-items-center py-12">
+        <div className="max-w-md rounded-3xl border border-gray-200 bg-white p-10 text-center shadow-soft">
+          <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-accent-50 text-accent-500">
+            <Dog className="h-8 w-8" />
+          </div>
+          <h2 className="text-2xl font-semibold">No pudimos cargar a los perros</h2>
+          <p className="mb-6 mt-2 text-gray-500">{error}</p>
           <Button onClick={() => window.location.reload()}>Reintentar</Button>
-        </Card>
+        </div>
       </div>
     );
   }
 
+  const showMatch = hasUserPreferences && matchScores.size > 0;
+
   return (
     <>
-      {/* Animaciones CSS */}
-      <style>
-        {`
-          @keyframes slide-up {
-            0% { transform: translateY(100%); }
-            100% { transform: translateY(0); }
-          }
-          .animate-slide-up {
-            animation: slide-up 0.28s ease-out;
-          }
-          
-          @keyframes pulse-subtle {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.02); }
-          }
-          .animate-pulse-subtle {
-            animation: pulse-subtle 2s ease-in-out infinite;
-          }
-          
-          @keyframes bounce-subtle {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-          }
-          .animate-bounce-subtle {
-            animation: bounce-subtle 2s ease-in-out infinite;
-          }
-          
-          @keyframes fade-in {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-          }
-          .animate-fade-in {
-            animation: fade-in 0.4s ease-out forwards;
-          }
-        `}
-      </style>
-
-      {/* Bottom sheet de filtros en móvil */}
+      {/* Hoja de filtros (móvil) */}
       {mobileFiltersOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-end lg:hidden">
-          <div className="w-full bg-white rounded-t-3xl shadow-xl max-h-[90vh] overflow-y-auto animate-slide-up">
-            <div className="flex items-center justify-between px-4 py-3 border-b">
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-5 w-5 text-primary-600" />
-                <h2 className="font-semibold text-lg">Filtros</h2>
-              </div>
-              <Button
-                size="icon"
-                variant="ghost"
-                onClick={() => setMobileFiltersOpen(false)}
-              >
+        <div className="fixed inset-0 z-50 flex items-end bg-black/40 backdrop-blur-sm lg:hidden" onClick={() => setMobileFiltersOpen(false)}>
+          <div
+            className="max-h-[88vh] w-full animate-slide-up overflow-y-auto rounded-t-[2rem] bg-white shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white px-5 py-4">
+              <div className="mx-auto absolute left-1/2 top-2 h-1 w-10 -translate-x-1/2 rounded-full bg-gray-200" />
+              <h2 className="font-display text-xl font-semibold">Filtros</h2>
+              <button onClick={() => setMobileFiltersOpen(false)} className="grid h-9 w-9 place-items-center rounded-full hover:bg-gray-100" aria-label="Cerrar filtros">
                 <X className="h-5 w-5" />
-              </Button>
+              </button>
             </div>
             {renderFiltersContent(true)}
           </div>
         </div>
       )}
 
-      <div className="min-h-screen bg-surface-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {/* Encabezado */}
-          <div className="mb-8">
-            <h1 className="text-4xl lg:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-800 mb-3 tracking-tight">
-              Encuentra tu compañero perfecto 🐾
-            </h1>
-
-            <p className="text-xl lg:text-2xl text-gray-700 font-medium mb-1">
-              {filteredAnimals.length} canino{filteredAnimals.length !== 1 ? 's' : ''} esperando un hogar lleno de amor ❤️
+      <div className="pb-24">
+        {/* Encabezado */}
+        <section className="relative overflow-hidden border-b border-surface-300 bg-surface-50">
+          <div className="absolute inset-0 bg-paws opacity-60" />
+          <div className="page relative py-12 lg:py-16">
+            <p className="eyebrow">
+              <Heart className="h-4 w-4" /> Perros en adopción
             </p>
+            <h1 className="mt-3 max-w-3xl text-balance text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
+              {filteredAnimals.length} {filteredAnimals.length === 1 ? "perro espera" : "perros esperan"}{" "}
+              <span className="italic text-primary-600">conocerte</span>
+            </h1>
+            {showMatch ? (
+              <p className="mt-4 flex max-w-2xl items-start gap-2 text-lg text-gray-600">
+                <Sparkles className="mt-1 h-5 w-5 shrink-0 text-accent-500" />
+                Los ordenamos según tu compatibilidad, calculada por nuestro modelo de IA a partir de tus preferencias.
+              </p>
+            ) : user?.role === "ADOPTANTE" ? (
+              <p className="mt-4 max-w-2xl text-lg text-gray-600">
+                Completa tus preferencias para ver tu porcentaje de compatibilidad con cada perro.
+              </p>
+            ) : (
+              <p className="mt-4 max-w-2xl text-lg text-gray-600">
+                <Link to="/register" className="font-semibold text-accent-600 underline decoration-accent-300 underline-offset-4 hover:text-accent-700">
+                  Crea tu cuenta
+                </Link>{" "}
+                y nuestro modelo de IA te dirá con quién eres más compatible.
+              </p>
+            )}
+
+            {/* Búsqueda */}
+            <div className="mt-8 flex max-w-2xl gap-3">
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                <input
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Busca por nombre o raza…"
+                  aria-label="Buscar perros"
+                  className="h-14 w-full rounded-full border border-gray-200 bg-white pl-14 pr-5 text-base shadow-soft outline-none transition focus:border-primary-400 focus:ring-4 focus:ring-primary-100"
+                />
+              </div>
+              <button
+                onClick={() => setMobileFiltersOpen(true)}
+                className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full border border-gray-200 bg-white shadow-soft lg:hidden"
+                aria-label="Abrir filtros"
+              >
+                <SlidersHorizontal className="h-5 w-5 text-gray-700" />
+                {activeFiltersCount > 0 && (
+                  <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-accent-500 text-xs font-bold text-white">
+                    {activeFiltersCount}
+                  </span>
+                )}
+              </button>
+            </div>
 
             {skipped > 0 && (
-              <p className="text-sm text-amber-600 font-medium">
-                Nota: {skipped} registro{skipped === 1 ? "" : "s"} se omitieron por datos incompletos.
+              <p className="mt-4 text-sm text-gray-400">
+                {skipped} registro{skipped === 1 ? "" : "s"} no se muestra{skipped === 1 ? "" : "n"} por datos incompletos.
               </p>
             )}
           </div>
+        </section>
 
-
-
-          {/* Botón de filtros en móvil */}
-          <div className="lg:hidden mb-4">
-            <Button
-              variant="outline"
-              className="w-full flex items-center justify-center gap-2 border-2"
-              onClick={() => setMobileFiltersOpen(true)}
-            >
-              <SlidersHorizontal className="h-4 w-4" />
-              Filtros {activeFiltersCount > 0 && `(${activeFiltersCount})`}
-            </Button>
-          </div>
-
-          {/* Search */}
-          <div className="flex flex-col md:flex-row gap-4 mb-6">
-            <div className="flex-1">
-              <Input
-                placeholder="Buscar por nombre o raza..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full"
-              />
-            </div>
-          </div>
-
-          {/* Layout principal con filtros a la izquierda y contenido a la derecha */}
-          <div className="flex flex-col lg:flex-row gap-6">
-            {/* Panel de filtros - solo desktop */}
-            <div className="hidden lg:block lg:w-72 flex-shrink-0">
-              <div className="sticky top-6">
-                <Card className="overflow-hidden shadow-md">
-                  {/* Encabezado del panel de filtros */}
-                  <div className="bg-gradient-to-r from-primary-600 to-primary-700 px-5 py-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <SlidersHorizontal className="h-5 w-5 text-white" />
-                        <h2 className="text-lg font-bold text-white">Filtros</h2>
-                      </div>
-                      {activeFiltersCount > 0 && (
-                        <Badge className="bg-white text-primary-700 font-semibold">
-                          {activeFiltersCount}
-                        </Badge>
-                      )}
-                    </div>
-                    {activeFiltersCount > 0 && (
-                      <p className="text-primary-100 text-xs mt-1">
-                        {activeFiltersCount} filtro{activeFiltersCount > 1 ? "s" : ""} activo{activeFiltersCount > 1 ? "s" : ""}
-                      </p>
-                    )}
-                  </div>
-
-                  {renderFiltersContent(false)}
-                </Card>
+        <div className="page mt-10 flex flex-col gap-10 lg:flex-row">
+          {/* Filtros (escritorio) */}
+          <aside className="hidden w-72 shrink-0 lg:block">
+            <div className="sticky top-24 rounded-3xl border border-gray-200/70 bg-white p-6 shadow-soft">
+              <div className="mb-5 flex items-center justify-between">
+                <h2 className="flex items-center gap-2 font-display text-xl font-semibold">
+                  <SlidersHorizontal className="h-5 w-5 text-gray-500" /> Filtros
+                </h2>
+                {activeFiltersCount > 0 && (
+                  <span className="rounded-full bg-accent-100 px-2.5 py-0.5 text-xs font-bold text-accent-700">{activeFiltersCount}</span>
+                )}
               </div>
+              {renderFiltersContent(false)}
             </div>
+          </aside>
 
-            {/* Contenido principal - Grid de perritos */}
-            <div className="flex-1 min-w-0">
-              {filteredAnimals.length === 0 ? (
-                <Card className="text-center py-16">
-                  <div className="text-gray-400 mb-4">
-                    <Search className="h-16 w-16 mx-auto" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">No encontramos resultados</h3>
-                  <p className="text-gray-600 mb-4">Intenta ajustar tus filtros o términos de búsqueda</p>
-                  <Button variant="outline" onClick={clearAllFilters}>
-                    Limpiar filtros
-                  </Button>
-                </Card>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                  {filteredAnimals.map((animal, index) => {
-                    const b = stateBadge(animal.state);
-                    const { age, breed, size, energy } = animal.attributes;
-
-                    // Función para truncar razas largas inteligentemente
-                    const formatBreed = (breedName: string) => {
-                      if (breedName.length <= 30) return breedName;
-                      
-                      // Si tiene paréntesis, mostrar solo la parte antes del paréntesis
-                      const withoutParens = breedName.split('(')[0].trim();
-                      if (withoutParens.length <= 30) return withoutParens;
-                      
-                      // Si tiene +, dividir y mostrar de forma más compacta
-                      if (breedName.includes('+')) {
-                        const parts = breedName.split('+').map(p => p.trim());
-                        return `${parts[0].split(' ')[0]} + ${parts[1].split(' ')[0]}`;
-                      }
-                      
-                      // Truncar con elipsis
-                      return breedName.substring(0, 27) + '...';
-                    };
-
-                    return (
-                      <Card
-                        key={animal.id}
-                        className="overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 border-2 border-gray-100 hover:border-primary-200 bg-white"
-                      >
-                        <div className="aspect-square overflow-hidden relative group">
-                          <div className="absolute top-3 right-3 z-10">
-                            <Badge variant={b.variant} className="shadow-lg">{b.label}</Badge>
-                          </div>
-                          <img
-                            src={urlFromBackend(animal.photos?.[0] || "")}
-                            alt={`Foto de ${animal.name}`}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                        </div>
-
-                        <div className="p-5">
-                          <div className="mb-4">
-                            <h3 className="text-2xl font-bold text-gray-900 mb-2 tracking-tight">
-                              {animal.name}
-                            </h3>
-                            <p 
-                              className="text-base font-medium text-gray-600 leading-tight"
-                              title={breed}
-                            >
-                              {formatBreed(breed)}
-                            </p>
-                          </div>
-
-                          <div className="space-y-3 mb-5 bg-gradient-to-br from-gray-50 to-primary-50/30 p-4 rounded-xl">
-                            <div className="flex items-center text-sm">
-                              <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center mr-3">
-                                <Cake className="h-4 w-4 text-primary-600" />
-                              </div>
-                              <div className="flex-1">
-                                <span className="font-bold text-gray-900">{formatAge(age)}</span>
-                                <span className="mx-2 text-gray-400">•</span>
-                                <span className="text-gray-600 font-medium">{ageBucket(age)}</span>
-                              </div>
-                            </div>
-                            <div className="flex items-center text-sm">
-                              <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center mr-3">
-                                <Ruler className="h-4 w-4 text-primary-600" />
-                              </div>
-                              <span className="font-bold text-gray-900">{sizeLabel(size)}</span>
-                            </div>
-                            <div className="flex items-center text-sm">
-                              <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center mr-3">
-                                <Zap className="h-4 w-4 text-primary-600" />
-                              </div>
-                              <span className="font-bold text-gray-900">{energyLabel(energy)}</span>
-                            </div>
-                          </div>
-
-                          {/* Badges de características destacadas */}
-                          <div className="flex flex-wrap gap-2 mb-4">
-                            {animal.clinicalHistory?.sterilized && (
-                              <Badge size="sm" variant="success" className="font-semibold">✓ Esterilizado</Badge>
-                            )}
-                            {animal.compatibility?.kids && <Badge size="sm" className="font-semibold">👶 Con niños</Badge>}
-                            {animal.compatibility?.cats && <Badge size="sm" className="font-semibold">🐱 Con gatos</Badge>}
-                            {animal.compatibility?.dogs && <Badge size="sm" className="font-semibold">🐕 Con perros</Badge>}
-                            {animal.compatibility?.apartment && <Badge size="sm" className="font-semibold">🏢 Apto depto</Badge>}
-                          </div>
-
-                          {/* Personalidad (si existe) */}
-                          {animal.personality && (
-                            <div className="mb-3 text-xs text-gray-600 space-y-0.5">
-                              {animal.personality.sociability !== undefined && (
-                                <div className="flex items-center justify-between">
-                                  <span>Sociabilidad:</span>
-                                  <div className="flex space-x-0.5">
-                                    {Array.from({ length: 5 }, (_, i) => (
-                                      <div
-                                        key={i}
-                                        className={`w-2 h-2 rounded-full ${
-                                          i < (animal.personality!.sociability ?? 0) ? "bg-primary-500" : "bg-gray-200"
-                                        }`}
-                                      />
-                                    ))}
-                                  </div>
-                                </div>
-                              )}
-                              {animal.personality.adaptability !== undefined && (
-                                <div className="flex items-center justify-between">
-                                  <span>Adaptabilidad:</span>
-                                  <div className="flex space-x-0.5">
-                                    {Array.from({ length: 5 }, (_, i) => (
-                                      <div
-                                        key={i}
-                                        className={`w-2 h-2 rounded-full ${
-                                          i < (animal.personality!.adaptability ?? 0) ? "bg-primary-500" : "bg-gray-200"
-                                        }`}
-                                      />
-                                    ))}
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          )}
-
-                          <p className="text-gray-600 text-sm mb-5 line-clamp-2 leading-relaxed italic">
-                            {animal.clinicalSummary || "🩺 Salud validada y lista para adopción"}
-                          </p>
-
-                          <div className="flex gap-2">
-                            <Link to={`/adoptar/${animal.id}`} className="flex-1">
-                              <Button variant="outline" size="sm" className="w-full h-10 text-sm font-semibold border-2 hover:border-primary-600 hover:bg-primary-50 transition-all">
-                                <Eye className="h-4 w-4 mr-2" />
-                                Ver más
-                              </Button>
-                            </Link>
-                            <Button 
-                              size="sm" 
-                              className="flex-1 h-10 text-sm font-bold bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-md hover:shadow-xl transition-all"
-                              onClick={() => handleAdoptClick(animal.id)}
-                              disabled={animal.state === "ADOPTED"}
-                              title={animal.state === "ADOPTED" ? "Este animal ya ha sido adoptado" : "Adoptar"}
-                            >
-                              <Heart className="h-4 w-4 mr-2" />
-                              Adoptar
-                            </Button>
-                          </div>
-                        </div>
-                      </Card>
-                    );
-                  })}
+          {/* Resultados */}
+          <div className="min-w-0 flex-1">
+            {filteredAnimals.length === 0 ? (
+              <div className="flex flex-col items-center rounded-3xl border border-dashed border-surface-400 bg-surface-50 px-6 py-20 text-center">
+                <div className="mb-5 grid h-20 w-20 place-items-center rounded-full bg-surface-200 text-surface-700">
+                  <Search className="h-9 w-9" />
                 </div>
-              )}
-            </div>
+                <h3 className="text-2xl font-semibold">Nadie coincide con esa búsqueda</h3>
+                <p className="mt-2 max-w-sm text-gray-500">Prueba quitando algún filtro: a veces el compañero ideal no es el que imaginabas.</p>
+                <Button variant="outline" className="mt-6" onClick={clearAllFilters}>
+                  Limpiar filtros
+                </Button>
+              </div>
+            ) : (
+              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                {filteredAnimals.map((animal, index) => {
+                  const b = stateBadge(animal.state);
+                  const { age, breed, size, energy, gender } = animal.attributes;
+                  const score = animal.matchScore;
+                  const pct = score !== undefined ? Math.round(score > 1 ? score : score * 100) : undefined;
+                  const adopted = animal.state === "ADOPTED";
+                  const traits = [
+                    animal.clinicalHistory?.sterilized && { icon: ShieldCheck, label: "Esterilizado" },
+                    animal.compatibility?.kids && { icon: Baby, label: "Niños" },
+                    animal.compatibility?.cats && { icon: Cat, label: "Gatos" },
+                    animal.compatibility?.dogs && { icon: Dog, label: "Perros" },
+                    animal.compatibility?.apartment && { icon: Building2, label: "Depto." },
+                  ].filter(Boolean) as { icon: React.ElementType; label: string }[];
+
+                  return (
+                    <article
+                      key={animal.id}
+                      className="group flex animate-rise flex-col overflow-hidden rounded-3xl border border-gray-200/70 bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                      style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
+                    >
+                      <Link to={`/adoptar/${animal.id}`} className="relative block aspect-[4/5] overflow-hidden bg-surface-200">
+                        <img
+                          src={urlFromBackend(animal.photos?.[0] || "")}
+                          alt={`Foto de ${animal.name}`}
+                          loading="lazy"
+                          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${adopted ? "grayscale" : ""}`}
+                        />
+                        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-gray-950/85 via-gray-950/30 to-transparent" />
+
+                        <div className="absolute left-4 right-4 top-4 flex items-start justify-between gap-2">
+                          {animal.state !== "AVAILABLE" ? (
+                            <Badge variant={b.variant} dot className="bg-white/95 shadow-sm">{b.label}</Badge>
+                          ) : <span />}
+                          {showMatch && pct !== undefined && (
+                            <span
+                              className="flex items-center gap-1.5 rounded-full bg-white/95 py-1 pl-1.5 pr-3 text-sm font-bold text-primary-800 shadow-sm backdrop-blur"
+                              title="Compatibilidad calculada por el modelo de IA"
+                            >
+                              <span className="grid h-6 w-6 place-items-center rounded-full bg-accent-500 text-white">
+                                <Sparkles className="h-3.5 w-3.5" />
+                              </span>
+                              {pct}%
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                          <div className="flex items-baseline gap-2">
+                            <h3 className="font-display text-3xl font-semibold text-white">{animal.name}</h3>
+                            <span className="text-lg text-white/80" aria-label={gender === "MALE" ? "Macho" : "Hembra"}>
+                              {gender === "MALE" ? "♂" : "♀"}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 truncate text-sm text-white/80" title={breed}>{formatBreed(breed)}</p>
+                        </div>
+                      </Link>
+
+                      <div className="flex flex-1 flex-col p-5">
+                        <dl className="grid grid-cols-3 divide-x divide-gray-100 rounded-2xl bg-surface-50 py-3 text-center">
+                          <div>
+                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Edad</dt>
+                            <dd className="mt-0.5 text-sm font-semibold text-gray-800" title={formatAge(age)}>{ageBucket(age)}</dd>
+                          </div>
+                          <div>
+                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Tamaño</dt>
+                            <dd className="mt-0.5 text-sm font-semibold text-gray-800">{sizeLabel(size)}</dd>
+                          </div>
+                          <div>
+                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Energía</dt>
+                            <dd className="mt-0.5 text-sm font-semibold text-gray-800">{energyLabel(energy)}</dd>
+                          </div>
+                        </dl>
+
+                        {traits.length > 0 && (
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {traits.map((t) => (
+                              <span key={t.label} className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-700">
+                                <t.icon className="h-3.5 w-3.5" /> {t.label}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        {animal.clinicalSummary && (
+                          <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-gray-500">{animal.clinicalSummary}</p>
+                        )}
+
+                        <div className="mt-auto flex gap-2 pt-5">
+                          <Link to={`/adoptar/${animal.id}`} className="flex-1">
+                            <Button variant="ghost" size="sm" className="w-full bg-gray-100 hover:bg-gray-200">
+                              <Eye className="h-4 w-4" /> Conocer
+                            </Button>
+                          </Link>
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            className="flex-1"
+                            onClick={() => handleAdoptClick(animal.id)}
+                            disabled={adopted}
+                            title={adopted ? "Este perro ya fue adoptado" : `Iniciar adopción de ${animal.name}`}
+                          >
+                            <Heart className="h-4 w-4" /> Adoptar
+                          </Button>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+
+            {!user && filteredAnimals.length > 0 && (
+              <div className="mt-12 flex flex-col items-center justify-between gap-5 rounded-3xl bg-primary-900 p-8 text-white sm:flex-row">
+                <div className="flex items-center gap-4">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-accent-300">
+                    <Sparkles className="h-6 w-6" />
+                  </span>
+                  <div>
+                    <p className="font-display text-xl font-semibold text-white">¿No sabes por quién empezar?</p>
+                    <p className="text-primary-200">Responde unas preguntas y te mostramos tu compatibilidad con cada uno.</p>
+                  </div>
+                </div>
+                <Link to="/register">
+                  <Button variant="secondary">
+                    Descubrir mi match <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </div>

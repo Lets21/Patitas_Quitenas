@@ -151,8 +151,9 @@ export const Header: React.FC = () => {
       ];
 
   const fullName = `${user?.profile?.firstName ?? ''} ${user?.profile?.lastName ?? ''}`.trim() || 'Usuario';
-  const email = user?.email || user?.profile?.email;
-  const avatarUrl = user?.profile?.avatarUrl || user?.profile?.photoUrl;
+  const profile = (user?.profile ?? {}) as Record<string, any>;
+  const email: string | undefined = user?.email || profile.email;
+  const avatarUrl: string | undefined = profile.avatarUrl || profile.photoUrl;
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>
     clsx(
