@@ -43,7 +43,6 @@ import ClinicMedicalHistoryPage from "@/pages/ClinicMedicalHistoryPage";
 import ClinicApplicationsPage from "@/features/clinic/ClinicApplicationsPage";
 import ClinicAppointmentsPage from "@/features/clinic/ClinicAppointmentsPage";
 import AnalyticsDashboard from "@/features/analytics/AnalyticsDashboard";
-import AdminDashboard from "@/features/admin/AdminDashboard";
 import AdminOverview from "@/features/admin/AdminOverview";
 import UsersPage from "@/features/admin/UsersPage";
 import SettingsPage from "@/features/admin/SettingsPage";
@@ -55,11 +54,12 @@ import NotificationsPage from "@/features/notifications/NotificationsPage";
 import ClinicNotificationsPage from "@/features/clinic/ClinicNotificationsPage";
 
 import NotFoundPage from "@/features/errors/NotFoundPage";
+import RouteError from "@/features/errors/RouteError";
 
 // Protecciones
 import { ProtectedRoute } from "@/app/ProtectedRoute";
 
-const ErrorStub = () => <div style={{ padding: 24 }}>Ocurrió un error 😿</div>;
+const ErrorStub = RouteError;
 
 export const router = createBrowserRouter([
   // =========================
