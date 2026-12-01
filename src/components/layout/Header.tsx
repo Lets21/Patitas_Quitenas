@@ -1,37 +1,34 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Menu, X, User, LogOut, Settings, BarChart3, ListChecks, ChevronDown, Sparkles } from 'lucide-react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Menu, X, User, LogOut, ListChecks, ChevronDown, Sparkles, CalendarDays, LayoutDashboard, Heart } from 'lucide-react';
+import { clsx } from 'clsx';
 import { useAuthStore } from '../../lib/auth';
+import { roleHome, type AppRole } from '@/app/roleHome';
 import { Button } from '../ui/Button';
 
-/* ──────────────────────────────
-   Mini chip de usuario (avatar + nombre + menú)
-   ────────────────────────────── */
+/* ── Chip de usuario (avatar + nombre + menú) ── */
 function UserChip({
   fullName,
   email,
   avatarUrl,
-  onProfile,
-  onRequests,
-  onRecommendations,
+  isAdopter,
+  panelTo,
   onLogout,
-  showRecommendations,
 }: {
   fullName: string;
   email?: string;
   avatarUrl?: string;
-  onProfile: () => void;
-  onRequests: () => void;
-  onRecommendations?: () => void;
+  isAdopter: boolean;
+  panelTo?: string;
   onLogout: () => void;
-  showRecommendations?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const nav = useNavigate();
 
   const initials = (fullName || email || '?')
     .split(' ')
-    .map(s => s[0])
+    .map((s) => s[0])
     .join('')
     .slice(0, 2)
     .toUpperCase();
@@ -49,61 +46,63 @@ function UserChip({
     };
   }, []);
 
+  const go = (to: string) => {
+    setOpen(false);
+    nav(to);
+  };
+
+  const item = 'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-surface-100';
+
   return (
     <div className="relative" ref={ref}>
       <button
         type="button"
-        onClick={() => setOpen(v => !v)}
-        className="group flex items-center gap-2 rounded-full border border-black/10 bg-white px-2.5 py-1.5 shadow-sm hover:shadow transition"
+        onClick={() => setOpen((v) => !v)}
+        className="group flex items-center gap-2 rounded-full border border-gray-200 bg-white py-1 pl-1 pr-3 shadow-sm transition hover:shadow-soft"
         aria-haspopup="menu"
         aria-expanded={open}
       >
-        <span className="relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-emerald-600/10 ring-1 ring-emerald-700/10">
+        <span className="inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-accent-100">
           {avatarUrl ? (
             <img src={avatarUrl} alt={fullName} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
           ) : (
-            <span className="text-[12px] font-semibold text-emerald-800">{initials}</span>
+            <span className="text-xs font-bold text-accent-700">{initials}</span>
           )}
         </span>
-        <span className="hidden sm:flex min-w-0 flex-col text-left">
-          <span className="truncate text-sm font-medium text-gray-900">{fullName}</span>
-          {email && <span className="truncate text-[11px] text-gray-500">{email}</span>}
-        </span>
-        <ChevronDown className="ml-1 hidden sm:block h-4 w-4 text-gray-500 group-hover:text-gray-700" />
+        <span className="hidden max-w-[9rem] truncate text-sm font-semibold text-gray-800 sm:block">{fullName.split(' ')[0]}</span>
+        <ChevronDown className={clsx('h-4 w-4 text-gray-500 transition', open && 'rotate-180')} />
       </button>
 
       {open && (
-        <div role="menu" className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-black/10 bg-white/95 backdrop-blur shadow-lg">
-          <button
-            onClick={() => { setOpen(false); onProfile(); }}
-            className="flex w-full items-center gap-2 px-3 py-2.5 text-sm hover:bg-gray-50"
-          >
-            <User className="h-4 w-4 text-gray-600" />
-            Mi perfil
-          </button>
-          <button
-            onClick={() => { setOpen(false); onRequests(); }}
-            className="flex w-full items-center gap-2 px-3 py-2.5 text-sm hover:bg-gray-50"
-          >
-            <ListChecks className="h-4 w-4 text-gray-600" />
-            Mis solicitudes
-          </button>
-          {showRecommendations && onRecommendations && (
-            <button
-              onClick={() => { setOpen(false); onRecommendations(); }}
-              className="flex w-full items-center gap-2 px-3 py-2.5 text-sm hover:bg-primary-50 text-primary-700"
-            >
-              <Sparkles className="h-4 w-4" />
-              Mis recomendaciones
+        <div role="menu" className="absolute right-0 z-50 mt-2 w-64 animate-rise rounded-2xl border border-gray-200 bg-white p-2 shadow-lift">
+          <div className="mb-1 border-b border-gray-100 px-3 pb-3 pt-2">
+            <p className="truncate text-sm font-semibold text-gray-900">{fullName}</p>
+            {email && <p className="truncate text-xs text-gray-500">{email}</p>}
+          </div>
+          {panelTo && (
+            <button onClick={() => go(panelTo)} className={item}>
+              <LayoutDashboard className="h-4 w-4 text-gray-500" /> Ir a mi panel
             </button>
           )}
+          <button onClick={() => go('/profile')} className={item}>
+            <User className="h-4 w-4 text-gray-500" /> Mi perfil
+          </button>
+          {isAdopter && (
+            <>
+              <button onClick={() => go('/recommendations')} className={clsx(item, 'text-accent-700')}>
+                <Sparkles className="h-4 w-4" /> Recomendados para mí
+              </button>
+              <button onClick={() => go('/mis-solicitudes')} className={item}>
+                <ListChecks className="h-4 w-4 text-gray-500" /> Mis solicitudes
+              </button>
+              <button onClick={() => go('/mis-citas')} className={item}>
+                <CalendarDays className="h-4 w-4 text-gray-500" /> Mis citas
+              </button>
+            </>
+          )}
           <div className="my-1 h-px bg-gray-100" />
-          <button
-            onClick={() => { setOpen(false); onLogout(); }}
-            className="flex w-full items-center gap-2 px-3 py-2.5 text-sm text-red-600 hover:bg-red-50"
-          >
-            <LogOut className="h-4 w-4" />
-            Salir
+          <button onClick={() => { setOpen(false); onLogout(); }} className={clsx(item, 'text-red-600 hover:bg-red-50')}>
+            <LogOut className="h-4 w-4" /> Cerrar sesión
           </button>
         </div>
       )}
@@ -111,13 +110,21 @@ function UserChip({
   );
 }
 
-/* ──────────────────────────────
-   HEADER
-   ────────────────────────────── */
+/* ── HEADER PÚBLICO ── */
 export const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { user, isAuthenticated, logout } = useAuthStore();
   const nav = useNavigate();
+  const { pathname } = useLocation();
+
+  useEffect(() => setIsMenuOpen(false), [pathname]);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleLogout = () => {
     logout();
@@ -125,188 +132,129 @@ export const Header: React.FC = () => {
     nav('/login');
   };
 
-  const publicNavItems = [
-    { to: '/', label: 'Inicio' },
-    { to: '/catalog', label: 'Adoptar' },
-    { to: '/about', label: 'Nosotros' },
-    { to: '/contact', label: 'Contacto' },
-  ];
+  const isAdopter = user?.role === 'ADOPTANTE';
+  const panelTo = user && !isAdopter ? roleHome[user.role as AppRole] : undefined;
 
-  const getNavItemsByRole = () => {
-    if (!user) return [];
-    switch (user.role) {
-      
-      case 'FUNDACION':
-        return [
-          { to: '/dashboard', label: 'Dashboard', icon: BarChart3 },
-          { to: '/animals', label: 'Animales' },
-          { to: '/applications', label: 'Solicitudes' },
-          { to: '/followups', label: 'Seguimientos' },
-        ];
-      case 'CLINICA':
-        return [
-          { to: '/clinical-dashboard', label: 'Dashboard', icon: BarChart3 },
-          { to: '/clinical-records', label: 'Fichas Clínicas' },
-        ];
-      case 'ADMIN':
-        return [
-          { to: '/admin', label: 'Administración', icon: Settings },
-          { to: '/analytics', label: 'Analíticas', icon: BarChart3 },
-          { to: '/users', label: 'Usuarios' },
-        ];
-      default:
-        return [];
-    }
-  };
+  const navItems = isAdopter
+    ? [
+        { to: '/catalog', label: 'Explorar' },
+        { to: '/recommendations', label: 'Para ti', icon: Sparkles },
+        { to: '/mis-solicitudes', label: 'Mis solicitudes' },
+        { to: '/mis-citas', label: 'Mis citas' },
+      ]
+    : [
+        { to: '/catalog', label: 'Adoptar' },
+        { to: '/process', label: 'Cómo funciona' },
+        { to: '/about', label: 'Nosotros' },
+        { to: '/faq', label: 'Preguntas' },
+        { to: '/contact', label: 'Contacto' },
+      ];
 
   const fullName = `${user?.profile?.firstName ?? ''} ${user?.profile?.lastName ?? ''}`.trim() || 'Usuario';
   const email = user?.email || user?.profile?.email;
-  // cambia esto si tu API trae otra key para foto
   const avatarUrl = user?.profile?.avatarUrl || user?.profile?.photoUrl;
 
+  const linkCls = ({ isActive }: { isActive: boolean }) =>
+    clsx(
+      'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors',
+      isActive ? 'bg-primary-900 text-white' : 'text-gray-700 hover:bg-gray-900/5 hover:text-gray-900'
+    );
+
   return (
-    <header className="bg-white/80 backdrop-blur border-b border-gray-100 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 select-none">
-            <img
-              src="/images/logo.png"
-              alt="Huellitas Quiteñas"
-              className="h-12 w-12 object-contain rounded-lg"
-              loading="eager"
-            />
-            <span className="text-xl font-bold text-primary-600">Huellitas Quiteñas</span>
+    <header
+      className={clsx(
+        'sticky top-0 z-50 transition-all duration-300',
+        scrolled ? 'border-b border-gray-200/70 bg-surface-50/85 shadow-[0_8px_30px_-18px_rgba(47,40,34,.35)] backdrop-blur-lg' : 'bg-transparent'
+      )}
+    >
+      <div className="page">
+        <div className="flex h-[72px] items-center justify-between gap-4">
+          {/* Marca */}
+          <Link to="/" className="group flex items-center gap-2.5 select-none">
+            <img src="/images/logo-256.png" alt="" className="h-11 w-11 object-contain transition-transform duration-500 group-hover:rotate-[-8deg]" />
+            <span className="font-display text-[21px] font-semibold leading-none tracking-tight text-gray-900">
+              Huellitas <span className="italic text-primary-600">Quiteñas</span>
+            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {publicNavItems.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="text-gray-700 hover:text-primary-500 transition-colors duration-200"
-              >
+          {/* Navegación escritorio */}
+          <nav className="hidden items-center gap-1 lg:flex">
+            {navItems.map((item) => (
+              <NavLink key={item.to} to={item.to} className={linkCls}>
+                {item.icon && <item.icon className="h-4 w-4" />}
                 {item.label}
-              </Link>
+              </NavLink>
             ))}
-
-            {isAuthenticated && (
-              <>
-                <div className="h-4 border-l border-gray-300" />
-                {getNavItemsByRole().map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    className="flex items-center space-x-1 text-gray-700 hover:text-primary-500 transition-colors duration-200"
-                  >
-                    {item.icon && <item.icon className="h-4 w-4" />}
-                    <span>{item.label}</span>
-                  </Link>
-                ))}
-              </>
-            )}
           </nav>
 
-          {/* Auth Actions (desktop) */}
-          <div className="hidden md:flex items-center">
+          {/* Acciones */}
+          <div className="hidden items-center gap-2 lg:flex">
             {isAuthenticated ? (
-              <UserChip
-                fullName={fullName}
-                email={email}
-                avatarUrl={avatarUrl}
-                onProfile={() => nav('/profile')}
-                onRequests={() => nav('/mis-solicitudes')}
-                onRecommendations={user?.role === 'ADOPTANTE' ? () => nav('/recommendations') : undefined}
-                showRecommendations={user?.role === 'ADOPTANTE'}
-                onLogout={handleLogout}
-              />
+              <UserChip fullName={fullName} email={email} avatarUrl={avatarUrl} isAdopter={isAdopter} panelTo={panelTo} onLogout={handleLogout} />
             ) : (
-              <div className="flex items-center space-x-2">
+              <>
                 <Link to="/login">
-                  <Button variant="ghost" size="sm">Iniciar Sesión</Button>
+                  <Button variant="ghost" size="sm">Iniciar sesión</Button>
                 </Link>
                 <Link to="/register">
-                  <Button size="sm">Registrarse</Button>
+                  <Button variant="secondary" size="sm">
+                    <Heart className="h-4 w-4 fill-current" /> Quiero adoptar
+                  </Button>
                 </Link>
-              </div>
+              </>
             )}
           </div>
 
-          {/* Mobile menu button */}
+          {/* Botón menú móvil */}
           <button
-            className="md:hidden p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors duration-200"
+            className="grid h-11 w-11 place-items-center rounded-full text-gray-700 hover:bg-gray-900/5 lg:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Abrir menú de navegación"
+            aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Menú móvil */}
         {isMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 py-4">
-            <div className="flex flex-col space-y-4">
-              {publicNavItems.map((item) => (
-                <Link
+          <div className="animate-rise pb-6 lg:hidden">
+            <div className="rounded-3xl border border-gray-200 bg-white p-3 shadow-lift">
+              {navItems.map((item) => (
+                <NavLink
                   key={item.to}
                   to={item.to}
-                  className="text-gray-700 hover:text-primary-500 transition-colors duration-200"
-                  onClick={() => setIsMenuOpen(false)}
+                  className={({ isActive }) =>
+                    clsx('flex items-center gap-2 rounded-2xl px-4 py-3 text-base font-medium', isActive ? 'bg-primary-50 text-primary-800' : 'text-gray-700')
+                  }
                 >
+                  {item.icon && <item.icon className="h-4 w-4" />}
                   {item.label}
-                </Link>
+                </NavLink>
               ))}
-
-              {isAuthenticated && (
-                <>
-                  <div className="border-t border-gray-200 pt-4">
-                    <div className="text-sm text-gray-600 mb-3">{fullName}</div>
-                    {getNavItemsByRole().map((item) => (
-                      <Link
-                        key={item.to}
-                        to={item.to}
-                        className="flex items-center space-x-2 text-gray-700 hover:text-primary-500 transition-colors duration-200 py-2"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        {item.icon && <item.icon className="h-4 w-4" />}
-                        <span>{item.label}</span>
-                      </Link>
-                    ))}
-                  </div>
-
-                  <Button variant="ghost" size="sm" onClick={() => { setIsMenuOpen(false); nav('/profile'); }}>
-                    <User className="h-4 w-4 mr-1" />
-                    Mi perfil
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={() => { setIsMenuOpen(false); nav('/mis-solicitudes'); }}>
-                    <ListChecks className="h-4 w-4 mr-1" />
-                    Mis solicitudes
-                  </Button>
-                  {user?.role === 'ADOPTANTE' && (
-                    <Button variant="ghost" size="sm" onClick={() => { setIsMenuOpen(false); nav('/recommendations'); }} className="text-primary-600">
-                      <Sparkles className="h-4 w-4 mr-1" />
-                      Mis recomendaciones
-                    </Button>
+              <div className="my-2 h-px bg-gray-100" />
+              {isAuthenticated ? (
+                <div className="space-y-1">
+                  <p className="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-gray-400">{fullName}</p>
+                  {panelTo && (
+                    <Link to={panelTo} className="flex items-center gap-2 rounded-2xl px-4 py-3 text-gray-700">
+                      <LayoutDashboard className="h-4 w-4" /> Ir a mi panel
+                    </Link>
                   )}
-                  <Button variant="ghost" size="sm" onClick={handleLogout}>
-                    <LogOut className="h-4 w-4 mr-1" />
-                    Salir
-                  </Button>
-                </>
-              )}
-
-              {!isAuthenticated && (
-                <div className="border-t border-gray-200 pt-4 flex flex-col space-y-2">
-                  <Link to="/login" onClick={() => setIsMenuOpen(false)}>
-                    <Button variant="ghost" size="sm" className="w-full">
-                      Iniciar Sesión
-                    </Button>
+                  <Link to="/profile" className="flex items-center gap-2 rounded-2xl px-4 py-3 text-gray-700">
+                    <User className="h-4 w-4" /> Mi perfil
                   </Link>
-                  <Link to="/register" onClick={() => setIsMenuOpen(false)}>
-                    <Button size="sm" className="w-full">
-                      Registrarse
-                    </Button>
+                  <button onClick={handleLogout} className="flex w-full items-center gap-2 rounded-2xl px-4 py-3 text-red-600">
+                    <LogOut className="h-4 w-4" /> Cerrar sesión
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2 p-1">
+                  <Link to="/login">
+                    <Button variant="outline" size="md" className="w-full">Iniciar sesión</Button>
+                  </Link>
+                  <Link to="/register">
+                    <Button variant="secondary" size="md" className="w-full">Registrarme</Button>
                   </Link>
                 </div>
               )}
