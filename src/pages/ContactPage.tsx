@@ -7,7 +7,6 @@ import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { PhoneInput } from '@/components/ui/PhoneInput';
-import toast from 'react-hot-toast';
 
 const contactSchema = z.object({
   name: z.string()
@@ -30,8 +29,9 @@ const contactSchema = z.object({
 type ContactForm = z.infer<typeof contactSchema>;
 
 const ContactPage: React.FC = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmitting = false;
   const [isSuccess, setIsSuccess] = useState(false);
+  const [waUrl, setWaUrl] = useState('');
 
   const {
     register,
@@ -43,36 +43,30 @@ const ContactPage: React.FC = () => {
     resolver: zodResolver(contactSchema),
   });
 
-  const onSubmit = async (data: ContactForm) => {
-    setIsSubmitting(true);
-    try {
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
-      const response = await fetch(`${API_URL}/api/v1/contact`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
+  const WHATSAPP_NUMBER = '593960152853';
 
-      const result = await response.json();
+  const buildWhatsAppUrl = (d: ContactForm) => {
+    const text = [
+      '🐾 *Mensaje desde Huellitas Quiteñas*',
+      '',
+      `*Nombre:* ${d.name}`,
+      `*Correo:* ${d.email}`,
+      d.phone ? `*Teléfono:* ${d.phone}` : '',
+      `*Asunto:* ${d.subject}`,
+      '',
+      d.message,
+    ]
+      .filter((l, i) => l !== '' || i === 1 || i === 6)
+      .join('\n');
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  };
 
-      if (!response.ok) {
-        throw new Error(result.error || 'Error al enviar el mensaje');
-      }
-
-      setIsSuccess(true);
-      toast.success('¡Mensaje enviado! Te responderemos pronto.');
-      reset();
-      
-      // Resetear el éxito después de 30 segundos
-      setTimeout(() => setIsSuccess(false), 30000);
-    } catch (error: any) {
-      console.error('Error:', error);
-      toast.error(error.message || 'Error al enviar el mensaje');
-    } finally {
-      setIsSubmitting(false);
-    }
+  const onSubmit = (data: ContactForm) => {
+    const url = buildWhatsAppUrl(data);
+    setWaUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setIsSuccess(true);
+    reset();
   };
 
   return (
@@ -179,20 +173,20 @@ const ContactPage: React.FC = () => {
                     <CheckCircle className="h-8 w-8 text-green-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                    ¡Mensaje Enviado!
+                    ¡Listo! Abrimos WhatsApp
                   </h3>
-                  <p className="text-gray-600 mb-6">
-                    Hemos recibido tu mensaje y te responderemos pronto.
+                  <p className="text-gray-600 mb-2">
+                    Tu mensaje ya está escrito en el chat. Solo presiona <strong>enviar</strong> en WhatsApp.
                   </p>
                   <p className="text-sm text-gray-500 mb-6">
-                    ¿Es urgente?{' '}
+                    ¿No se abrió?{' '}
                     <a
-                      href="https://wa.me/593960152853?text=Hola%2C%20acabo%20de%20escribir%20desde%20Huellitas%20Quite%C3%B1as"
+                      href={waUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="font-semibold text-primary-700 underline"
                     >
-                      Escríbenos por WhatsApp
+                      Abrir WhatsApp
                     </a>
                   </p>
                   <Button
@@ -280,12 +274,12 @@ const ContactPage: React.FC = () => {
                         {isSubmitting ? (
                           <>
                             <span className="animate-spin mr-2">⏳</span>
-                            Enviando...
+                            Abriendo...
                           </>
                         ) : (
                           <>
                             <Send className="h-4 w-4 mr-2" />
-                            Enviar Mensaje
+                            Enviar por WhatsApp
                           </>
                         )}
                       </Button>
