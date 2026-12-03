@@ -192,7 +192,7 @@ export default function MyApplicationsPage() {
                           {photo ? (
                             <img
                               src={photo}
-                              alt={dog?.name || "Perro"}
+                              alt={dog?.name || "Animal de compañía"}
                               className="w-full h-full object-cover transition duration-300 hover:scale-105"
                             />
                           ) : (
@@ -206,7 +206,7 @@ export default function MyApplicationsPage() {
                     <div className="flex-1 min-w-0 space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
-                          {dog?.name || "Perro"}
+                          {dog?.name || "Animal de compañía"}
                         </h2>
                         {statusMeta && (
                           <div
@@ -343,7 +343,7 @@ export default function MyApplicationsPage() {
                       Ver cuestionario
                     </Button>
                     {a.status === "HOME_VISIT" && (() => {
-                      const dogName = dog?.name || "perrito";
+                      const dogName = dog?.name || "tu animal de compañía";
                       const whatsappMessage = encodeURIComponent(
                         `Hola! Me gustaría coordinar la visita domiciliaria para la adopción de ${dogName}. Mi nombre es [tu nombre] y mi solicitud fue aprobada para esta etapa. ¿Cuándo podríamos coordinar la visita? Gracias!`
                       );

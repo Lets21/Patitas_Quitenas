@@ -39,12 +39,12 @@ export default function AdoptApplyPage() {
         
         // Validar que el animal no esté adoptado
         if (animalData.state === "ADOPTED") {
-          toast.error("Este animal ya ha sido adoptado y no está disponible para nuevas solicitudes");
+          toast.error("Este animal de compañía ya ha sido adoptado y no está disponible para nuevas solicitudes");
           nav(`/adoptar/${animalId}`, { replace: true });
           return;
         }
       } catch (e: any) {
-        const errorMsg = e?.message || "Error cargando información del animal";
+        const errorMsg = e?.message || "Error cargando información del animal de compañía";
         setErr(errorMsg);
         toast.error(errorMsg);
       } finally {
@@ -161,7 +161,7 @@ export default function AdoptApplyPage() {
             {/* 3. Presupuesto mensual */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Presupuesto mensual estimado para el cuidado del perro
+                Presupuesto mensual estimado para el cuidado del animal de compañía
               </label>
               <select
                 className="w-full border rounded px-3 py-2"
@@ -179,7 +179,7 @@ export default function AdoptApplyPage() {
             {/* 4. Relación con animales */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                ¿Cómo describirías tu relación previa con animales?
+                ¿Cómo describirías tu relación previa con animales de compañía?
               </label>
               <select
                 className="w-full border rounded px-3 py-2"
@@ -197,7 +197,7 @@ export default function AdoptApplyPage() {
             {/* 5. Planes de viaje */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Si necesitas viajar, ¿qué harías con el perro?
+                Si necesitas viajar, ¿qué harías con el animal de compañía?
               </label>
               <select
                 className="w-full border rounded px-3 py-2"
@@ -210,7 +210,7 @@ export default function AdoptApplyPage() {
                 <option value="withFamily">Lo dejaría con familia</option>
                 <option value="withFriend">Lo dejaría con un amigo</option>
                 <option value="paidCaretaker">Contrataría un cuidador</option>
-                <option value="hotel">Lo dejaría en un hotel para perros</option>
+                <option value="hotel">Lo dejaría en un hotel para animales de compañía</option>
                 <option value="other">Otra opción</option>
               </select>
             </div>
@@ -218,7 +218,7 @@ export default function AdoptApplyPage() {
             {/* 6. Actitud ante problemas de comportamiento */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Si el perro presenta problemas de comportamiento, ¿qué harías?
+                Si el animal de compañía presenta problemas de comportamiento, ¿qué harías?
               </label>
               <select
                 className="w-full border rounded px-3 py-2"
@@ -255,7 +255,7 @@ export default function AdoptApplyPage() {
             {/* 8. Acepta visitas periódicas */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                ¿Aceptas que la fundación realice visitas periódicas para verificar el bienestar del perro?
+                ¿Aceptas que la fundación realice visitas periódicas para verificar el bienestar del animal de compañía?
               </label>
               <select
                 className="w-full border rounded px-3 py-2"
@@ -273,7 +273,7 @@ export default function AdoptApplyPage() {
             {isPuppy && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  ¿Aceptas que el perro sea esterilizado?
+                  ¿Aceptas que el animal de compañía sea esterilizado?
                 </label>
                 <select
                   className="w-full border rounded px-3 py-2"

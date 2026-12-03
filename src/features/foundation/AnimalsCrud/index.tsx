@@ -125,7 +125,7 @@ export default function AnimalsCrud() {
       }
     } catch (err: any) {
       console.error("[FOUND LIST] error:", err);
-      toast.error(err?.message || "Error al cargar los animales");
+      toast.error(err?.message || "Error al cargar los animales de compañía");
       setItems([]);
     } finally {
       setLoading(false);
@@ -145,7 +145,7 @@ export default function AnimalsCrud() {
   useEffect(() => {
     const state = location.state as { editAnimalId?: string } | null;
     if (state?.editAnimalId && items.length > 0) {
-      console.log("[AnimalsCrud] Auto-opening edit for animal:", state.editAnimalId);
+      console.log("[AnimalsCrud] Auto-opening edit for animal de compañía:", state.editAnimalId);
       const animalToEdit = items.find(a => normId(a) === state.editAnimalId);
       if (animalToEdit) {
         openEdit(animalToEdit);
@@ -224,7 +224,7 @@ export default function AnimalsCrud() {
 
   function onDelete(id?: string, name?: string) {
     if (!id) {
-      toast.error("No se pudo determinar el ID del animal");
+      toast.error("No se pudo determinar el ID del animal de compañía");
       return;
     }
     setConfirmDialog({ isOpen: true, animalId: id, animalName: name });
@@ -241,7 +241,7 @@ export default function AnimalsCrud() {
       setConfirmDialog({ isOpen: false });
       await load(currentPage);
     } catch (err: any) {
-      toast.error(err?.message || "Error al eliminar el animal");
+      toast.error(err?.message || "Error al eliminar el animal de compañía");
     } finally {
       setDeletingId(null);
     }
@@ -263,7 +263,7 @@ export default function AnimalsCrud() {
       toast.success(`${animalName || "Animal"} marcado como ${stateLabel}`);
       await load(currentPage);
     } catch (err: any) {
-      toast.error(err?.message || "Error al actualizar el estado del animal");
+      toast.error(err?.message || "Error al actualizar el estado del animal de compañía");
     }
   }
 
@@ -351,7 +351,7 @@ export default function AnimalsCrud() {
       setDraft({ ...emptyDraft });
       await load(currentPage);
     } catch (err: any) {
-      toast.error(err?.message || "Error al guardar el animal");
+      toast.error(err?.message || "Error al guardar el animal de compañía");
     } finally {
       setSaving(false);
     }
@@ -370,7 +370,7 @@ export default function AnimalsCrud() {
       <div className="min-h-screen bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold">Perros de la fundación</h1>
+            <h1 className="text-2xl font-bold">Animales de compañía de la fundación</h1>
             <div className="flex gap-3">
               <div className="relative">
                 <input
@@ -474,7 +474,7 @@ export default function AnimalsCrud() {
                             <span className="px-2 py-0.5 bg-green-50 text-green-700 rounded">👶 Niños</span>
                           )}
                           {a.compatibility.dogs && (
-                            <span className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded">🐕 Perros</span>
+                            <span className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded">🐾 Otros animales</span>
                           )}
                           {a.compatibility.cats && (
                             <span className="px-2 py-0.5 bg-purple-50 text-purple-700 rounded">🐈 Gatos</span>
@@ -575,7 +575,7 @@ export default function AnimalsCrud() {
             <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50 overflow-y-auto">
               <Card className="w-full max-w-2xl max-h-[90vh] flex flex-col p-6 my-4">
                 <div className="text-lg font-semibold mb-4 flex-shrink-0">
-                  {draft.id ? "Editar perro" : "Nuevo perro"}
+                  {draft.id ? "Editar animal de compañía" : "Nuevo animal de compañía"}
                 </div>
 
                 <form onSubmit={onSubmit} className="flex flex-col flex-1 min-h-0">
@@ -986,9 +986,7 @@ export default function AnimalsCrud() {
                               compatibility: { ...draft.compatibility, dogs: e.target.checked },
                             })
                           }
-                        />
-                        Con perros
-                      </label>
+                        />con otros animales de compañía</label>
                       <label className="flex items-center gap-2 text-sm">
                         <input
                           type="checkbox"
@@ -1130,7 +1128,7 @@ export default function AnimalsCrud() {
         isOpen={confirmDialog.isOpen}
         onClose={() => setConfirmDialog({ isOpen: false })}
         onConfirm={handleConfirmDelete}
-        title="¿Eliminar este perrito?"
+        title="¿Eliminar este animal de compañía?"
         message={`¿Estás seguro de que deseas eliminar a ${confirmDialog.animalName || "este animal"}? Esta acción no se puede deshacer.`}
         confirmText="Sí, eliminar"
         cancelText="Cancelar"

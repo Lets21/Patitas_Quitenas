@@ -156,7 +156,7 @@ export const PetProfilePage: React.FC<PetProfilePageProps> = ({ pet, onBack, onA
                             </Badge>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="text-sm text-neutral-600">Con otros perros</span>
+                            <span className="text-sm text-neutral-600">Con otros animales de compañía</span>
                             <Badge variant={pet.goodWith.dogs ? 'success' : 'error'} size="sm">
                               {pet.goodWith.dogs ? 'Sí' : 'No'}
                             </Badge>
@@ -242,7 +242,7 @@ export const PetProfilePage: React.FC<PetProfilePageProps> = ({ pet, onBack, onA
                         </span>
                       </div>
                       <p className="text-sm text-success-700 mt-1">
-                        Este perro ha sido evaluado y cuenta con el aval veterinario necesario para la adopción.
+                        Este animal de compañía ha sido evaluado y cuenta con el aval veterinario necesario para la adopción.
                       </p>
                     </div>
                   </Card>
@@ -253,10 +253,10 @@ export const PetProfilePage: React.FC<PetProfilePageProps> = ({ pet, onBack, onA
                 <div>
                   <Card className="p-6">
                     <h3 className="text-lg font-semibold text-neutral-900 mb-4">
-                      Perros similares
+                      Animales de compañía similares
                     </h3>
                     <p className="text-neutral-600">
-                      Pronto encontrarás aquí otros perros que podrían interesarte.
+                      Pronto encontrarás aquí otros animales de compañía que podrían interesarte.
                     </p>
                   </Card>
                 </div>
@@ -301,9 +301,9 @@ export const PetProfilePage: React.FC<PetProfilePageProps> = ({ pet, onBack, onA
                     <div className="text-center py-4">
                       <p className="text-sm text-neutral-600 mb-2">
                         {pet.status === 'reserved' 
-                          ? 'Este perro está reservado' 
+                          ? 'Este animal de compañía está reservado' 
                           : pet.status === 'adopted'
-                          ? 'Este perro ya fue adoptado'
+                          ? 'Este animal de compañía ya fue adoptado'
                           : 'No disponible para tu rol'
                         }
                       </p>

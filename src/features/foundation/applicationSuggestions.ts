@@ -1,23 +1,23 @@
 const SUGGESTIONS_MAP: Record<string, Record<string, string>> = {
   allowVisits: {
-    no: "El adoptante no acepta visitas periódicas, requisito esencial para garantizar el bienestar del perro.",
+    no: "El adoptante no acepta visitas periódicas, requisito esencial para garantizar el bienestar del animal de compañía.",
   },
   behaviorResponse: {
     punish:
-      "Las técnicas de castigo afectan negativamente al perro y no son aceptadas como método de corrección por la fundación.",
+      "Las técnicas de castigo afectan negativamente al animal de compañía y no son aceptadas como método de corrección por la fundación.",
     abandon: "La devolución o abandono no es compatible con una adopción responsable.",
   },
   monthlyBudget: {
     low: "El presupuesto parece insuficiente para cubrir gastos veterinarios básicos y una alimentación adecuada.",
   },
   relationAnimals: {
-    negative: "La relación previa negativa con animales requiere una evaluación más profunda antes de autorizar la adopción.",
+    negative: "La relación previa negativa con animales de compañía requiere una evaluación más profunda antes de autorizar la adopción.",
   },
   travelPlans: {
-    other: "Los planes de viaje declarados no garantizan acompañamiento ni supervisión constante para el perro.",
+    other: "Los planes de viaje declarados no garantizan acompañamiento ni supervisión constante para el animal de compañía.",
   },
   careCommitment: {
-    lowCare: "El nivel de cuidados ofrecido es muy básico y podría no cubrir necesidades esenciales del perro.",
+    lowCare: "El nivel de cuidados ofrecido es muy básico y podría no cubrir necesidades esenciales del animal de compañía.",
   },
   familyDecision: {
     disagree: "No toda la familia está de acuerdo con la adopción, lo que incrementa el riesgo de devolución.",
@@ -36,13 +36,13 @@ const RECOMMENDED_REASON_MAP: Record<string, Record<string, string | undefined>>
     abandon: "Manejo inadecuado ante problemas de comportamiento.",
   },
   monthlyBudget: {
-    low: "El presupuesto mensual es insuficiente para cubrir los cuidados del perro.",
+    low: "El presupuesto mensual es insuficiente para cubrir los cuidados del animal de compañía.",
   },
   relationAnimals: {
-    negative: "La experiencia previa con animales no es suficiente.",
+    negative: "La experiencia previa con animales de compañía no es suficiente.",
   },
   travelPlans: {
-    other: "El plan para cuidar al perro durante viajes no garantiza su bienestar.",
+    other: "El plan para cuidar al animal de compañía durante viajes no garantiza su bienestar.",
   },
   careCommitment: {
     lowCare: "El nivel de cuidados ofrecido es insuficiente.",

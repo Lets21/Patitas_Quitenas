@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
     {
       title: 'Adopción',
       links: [
-        { to: '/catalog', label: 'Perros en adopción' },
+        { to: '/catalog', label: 'Animales de compañía en adopción' },
         { to: '/process', label: 'Cómo funciona' },
         { to: '/register', label: 'Crear mi cuenta' },
         { to: '/faq', label: 'Preguntas frecuentes' },
@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="mt-5 max-w-md text-[15px] leading-relaxed text-primary-200">
-              Unimos a familias de Quito con perros que esperan un hogar. Fundaciones, clínicas veterinarias y adoptantes en un mismo
+              Unimos a familias de Quito con animales de compañía que esperan un hogar. Fundaciones, clínicas veterinarias y adoptantes en un mismo
               proceso, transparente y acompañado.
             </p>
             <p className="mt-5 inline-flex items-center gap-2 text-sm text-primary-300">
@@ -84,7 +84,7 @@ export const Footer: React.FC = () => {
 
         <div className="mt-14 flex flex-col gap-2 border-t border-white/10 pt-6 text-sm text-primary-300 sm:flex-row sm:justify-between">
           <p>© {year} Huellitas Quiteñas. Todos los derechos reservados.</p>
-          <p>Hecho con cariño para los perros de Quito 🐾</p>
+          <p>Hecho con cariño para los animales de compañía de Quito 🐾</p>
         </div>
       </div>
     </footer>

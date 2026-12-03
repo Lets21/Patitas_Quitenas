@@ -66,7 +66,7 @@ function ClinicDashboard() {
         <PageHeader
           eyebrow="Clínica veterinaria"
           title="Fichas clínicas"
-          subtitle="Mantén al día la salud de cada perro antes de que llegue a su nuevo hogar."
+          subtitle="Mantén al día la salud de cada animal de compañía antes de que llegue a su nuevo hogar."
         />
 
         {isLoading ? (
@@ -88,7 +88,7 @@ function ClinicDashboard() {
           <>
             {/* Indicadores */}
             <div className="mb-8 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
-              <StatCard label="Pacientes" value={stats.total} icon={Dog} tone="teal" hint="Perros bajo seguimiento" />
+              <StatCard label="Pacientes" value={stats.total} icon={Dog} tone="teal" hint="Animales de compañía bajo seguimiento" />
               <StatCard
                 label="Esterilizados"
                 value={stats.sterilized}
@@ -146,7 +146,7 @@ function ClinicDashboard() {
                 </div>
                 <h3 className="text-xl font-semibold">{searchTerm || filter !== 'todos' ? 'Sin coincidencias' : 'No hay pacientes asignados'}</h3>
                 <p className="mt-1 text-gray-500">
-                  {searchTerm || filter !== 'todos' ? 'Prueba con otro término o filtro.' : 'Cuando una fundación registre perros aparecerán aquí.'}
+                  {searchTerm || filter !== 'todos' ? 'Prueba con otro término o filtro.' : 'Cuando una fundación registre animales de compañía aparecerán aquí.'}
                 </p>
               </div>
             ) : (

@@ -165,7 +165,7 @@ export const router = createBrowserRouter([
     errorElement: <ErrorStub />,
     children: [
       { path: "/fundacion", element: <FoundationDashboard /> },             // resumen
-      { path: "/fundacion/animales", element: <AnimalsCrud /> },            // perros
+      { path: "/fundacion/animales", element: <AnimalsCrud /> },            // animales de compañía
       { path: "/fundacion/solicitudes", element: <FoundationApplicationsPage /> }, // solicitudes
       { path: "/fundacion/estadisticas", element: <FoundationAnalytics /> }, // estadísticas
     ],

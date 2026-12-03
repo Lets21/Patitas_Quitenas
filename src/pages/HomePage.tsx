@@ -87,13 +87,13 @@ export const HomePage: React.FC = () => {
               .
             </h1>
             <p className="mt-7 max-w-xl animate-rise text-lg leading-relaxed text-gray-600 delay-200 sm:text-xl">
-              Te ayudamos a encontrar al perro que encaja con tu vida: cuéntanos cómo vives y nuestro sistema de inteligencia artificial
+              Te ayudamos a encontrar al animal de compañía que encaja con tu vida: cuéntanos cómo vives y nuestro sistema de inteligencia artificial
               te muestra con quién eres más compatible.
             </p>
             <div className="mt-9 flex animate-rise flex-col gap-3 delay-300 sm:flex-row">
               <Link to="/catalog">
                 <Button variant="secondary" size="lg" className="w-full sm:w-auto">
-                  <Heart className="h-5 w-5 fill-current" /> Conocer a los perros
+                  <Heart className="h-5 w-5 fill-current" /> Conocer a los animales de compañía
                 </Button>
               </Link>
               <Link to="/process">
@@ -195,13 +195,13 @@ export const HomePage: React.FC = () => {
             </h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-primary-200">
               Un modelo de aprendizaje automático compara tu perfil con miles de adopciones previas y con las características de cada
-              perro. Así reduces el riesgo de devoluciones y el perro llega a un hogar donde sí puede estar bien.
+              animal de compañía. Así reduces el riesgo de devoluciones y el animal de compañía llega a un hogar donde sí puede estar bien.
             </p>
 
             <ol className="mt-10 space-y-6">
               {[
                 { icon: HomeIcon, t: 'Cuéntanos cómo vives', d: 'Tipo de vivienda, patio, horarios y experiencia previa.' },
-                { icon: Sparkles, t: 'El modelo compara', d: 'Analiza energía, tamaño, edad y convivencia de cada perro.' },
+                { icon: Sparkles, t: 'El modelo compara', d: 'Analiza energía, tamaño, edad y convivencia de cada animal de compañía.' },
                 { icon: Heart, t: 'Ves tus mejores coincidencias', d: 'Ordenadas por porcentaje de compatibilidad.' },
               ].map((s, i) => (
                 <li key={s.t} className="flex gap-4">
@@ -281,8 +281,8 @@ export const HomePage: React.FC = () => {
               {
                 icon: HeartHandshake,
                 who: 'Fundaciones',
-                title: 'Gestiona perros y solicitudes sin hojas sueltas',
-                points: ['Ficha completa de cada perro', 'Evaluación con puntaje y semáforo', 'Estadísticas de adopción'],
+                title: 'Gestiona animales de compañía y solicitudes sin hojas sueltas',
+                points: ['Ficha completa de cada animal de compañía', 'Evaluación con puntaje y semáforo', 'Estadísticas de adopción'],
                 cls: 'bg-primary-50 ring-primary-200',
                 iconCls: 'bg-primary-600 text-white',
               },
@@ -361,7 +361,7 @@ export const HomePage: React.FC = () => {
               <div>
                 <h2 className="text-4xl font-semibold text-white sm:text-5xl">¿Listo para cambiar dos vidas?</h2>
                 <p className="mt-4 max-w-xl text-lg text-accent-50">
-                  La tuya y la de un perro que lleva tiempo esperando. Crea tu cuenta en dos minutos y descubre tus coincidencias.
+                  La tuya y la de un animal de compañía que lleva tiempo esperando. Crea tu cuenta en dos minutos y descubre tus coincidencias.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
@@ -372,7 +372,7 @@ export const HomePage: React.FC = () => {
                 </Link>
                 <Link to="/catalog">
                   <Button size="lg" className="w-full !bg-white !text-accent-700 hover:!bg-accent-50">
-                    Ver perros disponibles
+                    Ver animales de compañía disponibles
                   </Button>
                 </Link>
               </div>

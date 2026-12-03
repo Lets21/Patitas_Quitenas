@@ -313,7 +313,7 @@ export default function FoundationApplicationsPage() {
             <div className="w-full sm:w-auto">
               <div className="flex flex-col gap-2 sm:flex-row">
                 <Input
-                  placeholder="Buscar por adoptante o perro..."
+                  placeholder="Buscar por adoptante o animal de compañía..."
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   className="w-full sm:w-64"

@@ -179,7 +179,7 @@ export default function OnboardingPreferencesPage() {
                 <label className="block">
                   <div className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
                     <CheckCircle2 className="h-4 w-4 text-primary-600" />
-                    Experiencia con perros
+                    Experiencia con animales de compañía
                   </div>
                   <select
                     className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition"
@@ -260,7 +260,7 @@ export default function OnboardingPreferencesPage() {
                 <label className="block">
                   <div className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
                     <PawPrint className="h-4 w-4 text-primary-600" />
-                    Otras mascotas
+                    Otros animales de compañía
                   </div>
                   <select
                     className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition"
@@ -325,7 +325,7 @@ export default function OnboardingPreferencesPage() {
               <div className="mt-6 p-4 bg-primary-50 border border-primary-200 rounded-lg">
                 <p className="text-sm text-primary-800">
                   <strong>¡Casi listo!</strong> Con esta información, podremos recomendarte 
-                  los caninos más compatibles con tu estilo de vida. ¡Prepárate para conocer 
+                  los animales de compañía más compatibles con tu estilo de vida. ¡Prepárate para conocer 
                   a tu nuevo mejor amigo! 🐕❤️
                 </p>
               </div>

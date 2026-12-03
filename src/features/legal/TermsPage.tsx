@@ -31,7 +31,7 @@ const TermsPage: React.FC = () => {
               <p className="text-gray-700 leading-relaxed mb-4">
                 Bienvenido a la plataforma digital de <strong>Huellitas Quiteñas</strong>, 
                 operada por Protección Animal Ecuador (PAE). Al acceder y utilizar nuestro 
-                sistema de adopción de animales, usted acepta estar sujeto a estos términos 
+                sistema de adopción de animales de compañía, usted acepta estar sujeto a estos términos 
                 y condiciones.
               </p>
               <p className="text-gray-700 leading-relaxed">
@@ -56,18 +56,18 @@ const TermsPage: React.FC = () => {
             </div>
             <div>
               <strong className="text-gray-900">Adoptante:</strong> Usuario registrado interesado 
-              en adoptar un animal a través de la plataforma.
+              en adoptar un animal de compañía a través de la plataforma.
             </div>
             <div>
               <strong className="text-gray-900">Fundación:</strong> Organización sin fines de lucro 
-              que gestiona animales disponibles para adopción.
+              que gestiona animales de compañía disponibles para adopción.
             </div>
             <div>
               <strong className="text-gray-900">Clínica:</strong> Establecimiento veterinario 
               asociado que proporciona servicios de salud animal.
             </div>
             <div>
-              <strong className="text-gray-900">Animal:</strong> Perro o canino disponible para 
+              <strong className="text-gray-900">Animal:</strong> Animal de compañía o animal de compañía disponible para 
               adopción a través de la plataforma.
             </div>
           </div>
@@ -135,7 +135,7 @@ const TermsPage: React.FC = () => {
             <ul className="list-disc list-inside space-y-2 text-gray-700 ml-4">
               <li>Información personal y de contacto</li>
               <li>Características del hogar y situación de vivienda</li>
-              <li>Experiencia previa con animales</li>
+              <li>Experiencia previa con animales de compañía</li>
               <li>Motivación para la adopción</li>
               <li>Documentos de respaldo (identificación, comprobante de domicilio)</li>
             </ul>
@@ -156,8 +156,8 @@ const TermsPage: React.FC = () => {
                   <ul className="list-disc list-inside space-y-1 text-gray-700">
                     <li>Proporcionar alimento, agua y refugio adecuados</li>
                     <li>Brindar atención veterinaria regular y de emergencia</li>
-                    <li>Mantener al animal en condiciones higiénicas</li>
-                    <li>No abandonar, maltratar o descuidar al animal</li>
+                    <li>Mantener al animal de compañía en condiciones higiénicas</li>
+                    <li>No abandonar, maltratar o descuidar al animal de compañía</li>
                     <li>Notificar a la fundación en caso de cambio de domicilio</li>
                     <li>Permitir visitas de seguimiento post-adopción</li>
                   </ul>
@@ -168,7 +168,7 @@ const TermsPage: React.FC = () => {
             <h3 className="text-lg font-semibold text-gray-900 mt-6">4.4 Período de Adaptación</h3>
             <p className="text-gray-700 leading-relaxed">
               Se establece un período de adaptación de 30 días. Durante este tiempo, si surgen 
-              problemas de compatibilidad insuperables, el adoptante puede devolver al animal 
+              problemas de compatibilidad insuperables, el adoptante puede devolver al animal de compañía 
               a la fundación sin penalización.
             </p>
           </div>
@@ -184,10 +184,10 @@ const TermsPage: React.FC = () => {
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>Características del hogar y espacio disponible</li>
-              <li>Experiencia previa con animales</li>
+              <li>Experiencia previa con animales de compañía</li>
               <li>Disponibilidad de tiempo</li>
               <li>Situación económica para cubrir gastos veterinarios</li>
-              <li>Composición familiar (niños, otros animales)</li>
+              <li>Composición familiar (niños, otros animales de compañía)</li>
             </ul>
             <p className="mt-4">
               <strong>Importante:</strong> El puntaje es orientativo. La decisión final de 
@@ -264,9 +264,9 @@ const TermsPage: React.FC = () => {
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>Daños directos, indirectos o consecuentes del uso de la plataforma</li>
               <li>Pérdida de datos o información</li>
-              <li>Comportamiento de los animales adoptados después de la entrega</li>
-              <li>Incompatibilidades entre adoptantes y animales fuera del período de adaptación</li>
-              <li>Problemas de salud del animal no detectados durante el proceso</li>
+              <li>Comportamiento de los animales de compañía adoptados después de la entrega</li>
+              <li>Incompatibilidades entre adoptantes y animales de compañía fuera del período de adaptación</li>
+              <li>Problemas de salud del animal de compañía no detectados durante el proceso</li>
             </ul>
             <p className="mt-4">
               Sin embargo, la fundación se compromete a realizar evaluaciones veterinarias previas 
@@ -333,7 +333,7 @@ const TermsPage: React.FC = () => {
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>Código Orgánico Integral Penal (artículos sobre maltrato animal)</li>
               <li>Ley Orgánica de Protección de Datos Personales</li>
-              <li>Normativas municipales de tenencia responsable de animales</li>
+              <li>Normativas municipales de tenencia responsable de animales de compañía</li>
             </ul>
           </div>
         </Card>

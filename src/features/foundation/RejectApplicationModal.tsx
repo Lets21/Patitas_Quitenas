@@ -15,12 +15,12 @@ interface RejectApplicationModalProps {
 
 const REJECTION_REASONS = [
   "La familia no está completamente de acuerdo con la adopción.",
-  "El entorno familiar no parece adecuado para recibir un perro.",
-  "El tipo de vivienda no es adecuado para las necesidades del perro.",
-  "El espacio disponible es insuficiente para el animal.",
-  "El presupuesto mensual es insuficiente para cubrir los cuidados del perro.",
-  "La experiencia previa con animales no es suficiente.",
-  "El plan para cuidar al perro durante viajes no garantiza su bienestar.",
+  "El entorno familiar no parece adecuado para recibir un animal de compañía.",
+  "El tipo de vivienda no es adecuado para las necesidades del animal de compañía.",
+  "El espacio disponible es insuficiente para el animal de compañía.",
+  "El presupuesto mensual es insuficiente para cubrir los cuidados del animal de compañía.",
+  "La experiencia previa con animales de compañía no es suficiente.",
+  "El plan para cuidar al animal de compañía durante viajes no garantiza su bienestar.",
   "Manejo inadecuado ante problemas de comportamiento.",
   "El nivel de cuidados ofrecido es insuficiente.",
   "El adoptante no acepta visitas de seguimiento.",

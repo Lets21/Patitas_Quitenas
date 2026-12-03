@@ -85,10 +85,10 @@ const PrivacyPage: React.FC = () => {
               <ul className="list-disc list-inside space-y-2 text-gray-700 ml-4">
                 <li><strong>Información del hogar:</strong> Tipo de vivienda, espacio disponible</li>
                 <li><strong>Situación familiar:</strong> Número de personas en el hogar, presencia de niños</li>
-                <li><strong>Experiencia con animales:</strong> Historial de tenencia de mascotas</li>
+                <li><strong>Experiencia con animales de compañía:</strong> Historial de tenencia de animales de compañía</li>
                 <li><strong>Motivación:</strong> Razones para adoptar</li>
                 <li><strong>Documentos:</strong> Fotografías de identificación, comprobante de domicilio</li>
-                <li><strong>Preferencias:</strong> Tamaño, nivel de energía, comportamiento del animal</li>
+                <li><strong>Preferencias:</strong> Tamaño, nivel de energía, comportamiento del animal de compañía</li>
               </ul>
             </div>
 
@@ -136,9 +136,9 @@ const PrivacyPage: React.FC = () => {
               <ul className="list-disc list-inside space-y-2 text-gray-700">
                 <li><strong>Gestión de cuentas:</strong> Crear, administrar y autenticar su cuenta de usuario</li>
                 <li><strong>Proceso de adopción:</strong> Evaluar solicitudes, facilitar comunicación entre adoptantes y fundaciones</li>
-                <li><strong>Sistema de puntuación:</strong> Analizar compatibilidad entre adoptantes y animales mediante algoritmo automatizado</li>
+                <li><strong>Sistema de puntuación:</strong> Analizar compatibilidad entre adoptantes y animales de compañía mediante algoritmo automatizado</li>
                 <li><strong>Comunicaciones:</strong> Enviar notificaciones sobre el estado de solicitudes, actualizaciones del sistema</li>
-                <li><strong>Seguimiento post-adopción:</strong> Verificar el bienestar del animal adoptado</li>
+                <li><strong>Seguimiento post-adopción:</strong> Verificar el bienestar del animal de compañía adoptado</li>
                 <li><strong>Mejora del servicio:</strong> Analizar tendencias y mejorar la plataforma</li>
                 <li><strong>Cumplimiento legal:</strong> Cumplir con obligaciones legales y regulatorias</li>
                 <li><strong>Seguridad:</strong> Detectar, prevenir y responder a fraudes, abusos o actividades ilegales</li>
@@ -325,14 +325,14 @@ const PrivacyPage: React.FC = () => {
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>Características del hogar</li>
-              <li>Experiencia previa con animales</li>
+              <li>Experiencia previa con animales de compañía</li>
               <li>Disponibilidad de tiempo y recursos</li>
               <li>Composición familiar</li>
             </ul>
             <p className="mt-4">
               <strong>Importante:</strong> Este puntaje es orientativo y no constituye una decisión 
               automatizada final. La decisión de aprobación la toma siempre un evaluador humano 
-              de la fundación, considerando el bienestar del animal y otros factores cualitativos.
+              de la fundación, considerando el bienestar del animal de compañía y otros factores cualitativos.
             </p>
             <p className="mt-4">
               Usted tiene derecho a solicitar revisión humana de cualquier decisión automatizada 

@@ -152,7 +152,7 @@ function FoundationDashboard() {
       // Recargar la lista
       window.location.reload();
     } catch (err: any) {
-      toast.error(err?.message || "Error al eliminar el animal");
+      toast.error(err?.message || "Error al eliminar el animal de compañía");
     } finally {
       setDeletingId(null);
     }
@@ -176,11 +176,11 @@ function FoundationDashboard() {
       <main className="page py-8 lg:py-10">
         <PageHeader
           eyebrow={`${greeting}${firstName ? `, ${firstName}` : ""}`}
-          title="Tus caninos"
-          subtitle="Gestiona los perros de la fundación y revisa cómo avanzan sus adopciones."
+          title="Tus animales de compañía"
+          subtitle="Gestiona los animales de compañía de la fundación y revisa cómo avanzan sus adopciones."
           actions={
             <Button onClick={() => navigate("/fundacion/animales")}>
-              <Plus className="h-5 w-5" /> Registrar perro
+              <Plus className="h-5 w-5" /> Registrar animal de compañía
             </Button>
           }
         />
@@ -206,7 +206,7 @@ function FoundationDashboard() {
 
         {/* Indicadores */}
         <div className="mb-10 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
-          <StatCard label="Caninos registrados" value={statsData.totalDogs} icon={Dog} tone="forest" hint="Total en la fundación" />
+          <StatCard label="Animales de compañía registrados" value={statsData.totalDogs} icon={Dog} tone="forest" hint="Total en la fundación" />
           <StatCard
             label="Solicitudes activas"
             value={statsData.activeRequests}
@@ -273,13 +273,13 @@ function FoundationDashboard() {
               ))}
             </ul>
           ) : animalsError ? (
-            <p className="p-10 text-center text-red-600">No pudimos cargar los perros. Intenta nuevamente.</p>
+            <p className="p-10 text-center text-red-600">No pudimos cargar los animales de compañía. Intenta nuevamente.</p>
           ) : animals.length === 0 ? (
             <div className="flex flex-col items-center px-6 py-16 text-center">
               <div className="mb-4 grid h-16 w-16 place-items-center rounded-full bg-surface-200 text-surface-700">
                 <Dog className="h-8 w-8" />
               </div>
-              <h3 className="text-xl font-semibold">{debouncedSearch || filterStatus !== "todos" ? "Sin resultados" : "Aún no registras perros"}</h3>
+              <h3 className="text-xl font-semibold">{debouncedSearch || filterStatus !== "todos" ? "Sin resultados" : "Aún no registras animales de compañía"}</h3>
               <p className="mt-1 text-gray-500">
                 {debouncedSearch || filterStatus !== "todos" ? "Prueba con otro nombre o estado." : "Registra el primero para que los adoptantes lo conozcan."}
               </p>
@@ -349,7 +349,7 @@ function FoundationDashboard() {
           {!animalsLoading && !animalsError && pagination.total > 0 && (
             <div className="flex flex-col items-center justify-between gap-3 border-t border-gray-100 px-6 py-4 sm:flex-row">
               <p className="text-sm text-gray-500">
-                Mostrando <strong className="text-gray-800">{animals.length}</strong> de <strong className="text-gray-800">{pagination.total}</strong> perros
+                Mostrando <strong className="text-gray-800">{animals.length}</strong> de <strong className="text-gray-800">{pagination.total}</strong> animales de compañía
               </p>
               <div className="flex items-center gap-1">
                 <button
@@ -500,7 +500,7 @@ function FoundationDashboard() {
         isOpen={confirmDialog.isOpen}
         onClose={() => setConfirmDialog({ isOpen: false })}
         onConfirm={confirmDelete}
-        title="Eliminar animal"
+        title="Eliminar animal de compañía"
         message={`¿Estás seguro de que deseas eliminar a ${confirmDialog.animalName || "este animal"}? Esta acción no se puede deshacer.`}
         confirmText="Sí, eliminar"
         cancelText="Cancelar"

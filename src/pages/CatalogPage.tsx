@@ -75,7 +75,7 @@ const AGE_GROUPS = [
 const COMPATIBILITY_OPTIONS = [
   { value: "kids", label: "Niños" },
   { value: "cats", label: "Gatos" },
-  { value: "dogs", label: "Otros perros" },
+  { value: "dogs", label: "Otros animales de compañía" },
   { value: "apartment", label: "Apartamento" },
 ];
 
@@ -590,7 +590,7 @@ const CatalogPage: React.FC = () => {
           <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-accent-50 text-accent-500">
             <Dog className="h-8 w-8" />
           </div>
-          <h2 className="text-2xl font-semibold">No pudimos cargar a los perros</h2>
+          <h2 className="text-2xl font-semibold">No pudimos cargar a los animales de compañía</h2>
           <p className="mb-6 mt-2 text-gray-500">{error}</p>
           <Button onClick={() => window.location.reload()}>Reintentar</Button>
         </div>
@@ -627,10 +627,10 @@ const CatalogPage: React.FC = () => {
           <div className="absolute inset-0 bg-paws opacity-60" />
           <div className="page relative py-12 lg:py-16">
             <p className="eyebrow">
-              <Heart className="h-4 w-4" /> Perros en adopción
+              <Heart className="h-4 w-4" /> Animales de compañía en adopción
             </p>
             <h1 className="mt-3 max-w-3xl text-balance text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-              {filteredAnimals.length} {filteredAnimals.length === 1 ? "perro espera" : "perros esperan"}{" "}
+              {filteredAnimals.length} {filteredAnimals.length === 1 ? "animal de compañía espera" : "animales de compañía esperan"}{" "}
               <span className="italic text-primary-600">conocerte</span>
             </h1>
             {showMatch ? (
@@ -640,7 +640,7 @@ const CatalogPage: React.FC = () => {
               </p>
             ) : user?.role === "ADOPTANTE" ? (
               <p className="mt-4 max-w-2xl text-lg text-gray-600">
-                Completa tus preferencias para ver tu porcentaje de compatibilidad con cada perro.
+                Completa tus preferencias para ver tu porcentaje de compatibilidad con cada animal de compañía.
               </p>
             ) : (
               <p className="mt-4 max-w-2xl text-lg text-gray-600">
@@ -659,7 +659,7 @@ const CatalogPage: React.FC = () => {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Busca por nombre o raza…"
-                  aria-label="Buscar perros"
+                  aria-label="Buscar animales de compañía"
                   className="h-14 w-full rounded-full border border-gray-200 bg-white pl-14 pr-5 text-base shadow-soft outline-none transition focus:border-primary-400 focus:ring-4 focus:ring-primary-100"
                 />
               </div>
@@ -726,7 +726,7 @@ const CatalogPage: React.FC = () => {
                     animal.clinicalHistory?.sterilized && { icon: ShieldCheck, label: "Esterilizado" },
                     animal.compatibility?.kids && { icon: Baby, label: "Niños" },
                     animal.compatibility?.cats && { icon: Cat, label: "Gatos" },
-                    animal.compatibility?.dogs && { icon: Dog, label: "Perros" },
+                    animal.compatibility?.dogs && { icon: Dog, label: "Otros animales" },
                     animal.compatibility?.apartment && { icon: Building2, label: "Depto." },
                   ].filter(Boolean) as { icon: React.ElementType; label: string }[];
 
@@ -815,7 +815,7 @@ const CatalogPage: React.FC = () => {
                             className="flex-1"
                             onClick={() => handleAdoptClick(animal.id)}
                             disabled={adopted}
-                            title={adopted ? "Este perro ya fue adoptado" : `Iniciar adopción de ${animal.name}`}
+                            title={adopted ? "Este animal de compañía ya fue adoptado" : `Iniciar adopción de ${animal.name}`}
                           >
                             <Heart className="h-4 w-4" /> Adoptar
                           </Button>

@@ -488,7 +488,7 @@ export const RegisterPage: React.FC = () => {
                       <h3 className="font-semibold text-primary-900">¡Casi listo! 🐾</h3>
                       <p className="mt-1 text-sm text-primary-800">
                         Nuestro <strong>Sistema de Matching Inteligente</strong> analiza tus respuestas
-                        y encuentra el perrito que mejor se adapte a tu estilo de vida. ¡Solo faltan unas preguntas!
+                        y encuentra el animal de compañía que mejor se adapte a tu estilo de vida. ¡Solo faltan unas preguntas!
                       </p>
                     </div>
                   </div>
@@ -497,7 +497,7 @@ export const RegisterPage: React.FC = () => {
                 {/* Tamaño preferido */}
                 <div>
                   <label className="mb-2 block text-sm font-medium text-gray-700">
-                    ¿Qué tamaño de perro prefieres?
+                    ¿Qué tamaño de animal de compañía prefieres?
                   </label>
                   <div className="grid grid-cols-3 gap-3">
                     {[
@@ -602,7 +602,7 @@ export const RegisterPage: React.FC = () => {
                 {/* Otras mascotas */}
                 <div>
                   <label className="mb-2 block text-sm font-medium text-gray-700">
-                    ¿Tienes otras mascotas?
+                    ¿Tienes otros animales de compañía?
                   </label>
                   <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                     {[
@@ -657,7 +657,7 @@ export const RegisterPage: React.FC = () => {
                 {/* Experiencia */}
                 <div>
                   <label className="mb-2 block text-sm font-medium text-gray-700">
-                    ¿Cuál es tu experiencia con perros?
+                    ¿Cuál es tu experiencia con animales de compañía?
                   </label>
                   <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                     {[
@@ -760,7 +760,7 @@ export const RegisterPage: React.FC = () => {
                 {/* Tiempo disponible */}
                 <div>
                   <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Tiempo disponible para tu perro
+                    Tiempo disponible para tu animal de compañía
                   </label>
                   <div className="grid grid-cols-3 gap-3">
                     {[

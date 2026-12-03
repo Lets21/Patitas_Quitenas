@@ -306,7 +306,7 @@ const ContactPage: React.FC = () => {
                   ¿Listo para adoptar?
                 </h4>
                 <p className="text-sm text-gray-600 mb-3">
-                  Explora nuestro catálogo de animales disponibles para adopción.
+                  Explora nuestro catálogo de animales de compañía disponibles para adopción.
                 </p>
                 <a
                   href="/catalog"

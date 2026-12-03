@@ -33,7 +33,7 @@ const AboutPage: React.FC = () => {
   const servicios = [
     {
       title: "Rescate y Rehabilitación",
-      description: "Programas especializados de rescate y rehabilitación de animales en situación de vulnerabilidad."
+      description: "Programas especializados de rescate y rehabilitación de animales de compañía en situación de vulnerabilidad."
     },
     {
       title: "Control Humanitario",
@@ -41,7 +41,7 @@ const AboutPage: React.FC = () => {
     },
     {
       title: "Educación y Sensibilización",
-      description: "Programas educativos para promover la tenencia responsable y el respeto hacia los animales."
+      description: "Programas educativos para promover la tenencia responsable y el respeto hacia los animales de compañía."
     },
     {
       title: "Políticas Públicas",
@@ -104,7 +104,7 @@ const AboutPage: React.FC = () => {
             <Card className="p-8">
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Misión</h2>
               <p className="text-gray-700 leading-relaxed">
-                Promovemos la protección y el bienestar de los animales mediante acciones directas y la concienciación de la comunidad en el respeto que merecen todas las especies.
+                Promovemos la protección y el bienestar de los animales de compañía mediante acciones directas y la concienciación de la comunidad en el respeto que merecen todas las especies.
               </p>
             </Card>
 

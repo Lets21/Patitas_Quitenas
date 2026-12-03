@@ -197,7 +197,7 @@ const AnalyticsDashboard: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Estado del perro</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Estado del animal de compañía</label>
               <select 
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}

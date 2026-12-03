@@ -106,7 +106,7 @@ export default function ClinicApplicationsPage() {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
               <Input
-                placeholder="Buscar por nombre de animal, adoptante o ID..."
+                placeholder="Buscar por nombre de animal de compañía, adoptante o ID..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
@@ -127,7 +127,7 @@ export default function ClinicApplicationsPage() {
                 const animal =
                   typeof app.animalId === "object" && app.animalId
                     ? app.animalId
-                    : { _id: app.animalId, name: "Animal desconocido" };
+                    : { _id: app.animalId, name: "Animal de compañía desconocido" };
                 const adopter =
                   typeof app.adopterId === "object" && app.adopterId
                     ? app.adopterId

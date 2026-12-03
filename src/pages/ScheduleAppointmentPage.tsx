@@ -267,7 +267,7 @@ export default function ScheduleAppointmentPage() {
             Agendar cita en Clínica UDLA
           </h1>
           <p className="text-gray-600 text-lg">
-            Solicita una cita para el animal que estás adoptando. La clínica revisará tu solicitud y te notificará.
+            Solicita una cita para el animal de compañía que estás adoptando. La clínica revisará tu solicitud y te notificará.
           </p>
         </div>
 
@@ -280,7 +280,7 @@ export default function ScheduleAppointmentPage() {
                   <div className="w-full h-full rounded-[18px] overflow-hidden bg-gray-100 ring-1 ring-white shadow">
                     <img
                       src={photo}
-                      alt={animal?.name || "Perro"}
+                      alt={animal?.name || "Animal de compañía"}
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -289,7 +289,7 @@ export default function ScheduleAppointmentPage() {
             )}
             <div>
               <h2 className="text-2xl font-semibold text-gray-900">
-                {animal?.name || "Perro"}
+                {animal?.name || "Animal de compañía"}
               </h2>
               {animal?.attributes?.breed && (
                 <p className="text-gray-600">{animal.attributes.breed}</p>

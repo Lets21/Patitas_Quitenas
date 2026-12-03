@@ -245,7 +245,7 @@ export default function ClinicAppointmentsPage() {
             Citas Solicitadas
           </h2>
           <p className="text-sm text-gray-600 mb-4">
-            Gestiona las citas solicitadas por los adoptantes para sus animales adoptados
+            Gestiona las citas solicitadas por los adoptantes para sus animales de compañía adoptados
           </p>
 
           {/* Búsqueda */}
@@ -253,7 +253,7 @@ export default function ClinicAppointmentsPage() {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
               <Input
-                placeholder="Buscar por nombre de animal o adoptante..."
+                placeholder="Buscar por nombre de animal de compañía o adoptante..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"

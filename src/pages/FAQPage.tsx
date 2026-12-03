@@ -27,7 +27,7 @@ const FAQPage: React.FC = () => {
   const categories = [
     { id: 'all', name: 'Todas', icon: <HelpCircle className="h-5 w-5" /> },
     { id: 'proceso', name: 'Proceso de Adopción', icon: <FileCheck className="h-5 w-5" /> },
-    { id: 'animales', name: 'Sobre los Animales', icon: <Dog className="h-5 w-5" /> },
+    { id: 'animales', name: 'Sobre los Animales de compañía', icon: <Dog className="h-5 w-5" /> },
     { id: 'requisitos', name: 'Requisitos', icon: <Home className="h-5 w-5" /> },
     { id: 'costos', name: 'Costos', icon: <DollarSign className="h-5 w-5" /> },
     { id: 'postadopcion', name: 'Post-Adopción', icon: <Heart className="h-5 w-5" /> }
@@ -38,7 +38,7 @@ const FAQPage: React.FC = () => {
     {
       category: 'proceso',
       question: '¿Cuánto tiempo toma el proceso de adopción?',
-      answer: 'El proceso completo toma aproximadamente 1-2 semanas desde la solicitud inicial hasta la adopción final. Esto incluye la evaluación de tu solicitud, visita domiciliaria (si es necesaria), y coordinación para conocer al animal. Trabajamos para que sea lo más ágil posible sin comprometer el bienestar del animal.'
+      answer: 'El proceso completo toma aproximadamente 1-2 semanas desde la solicitud inicial hasta la adopción final. Esto incluye la evaluación de tu solicitud, visita domiciliaria (si es necesaria), y coordinación para conocer al animal de compañía. Trabajamos para que sea lo más ágil posible sin comprometer el bienestar del animal de compañía.'
     },
     {
       category: 'proceso',
@@ -46,52 +46,52 @@ const FAQPage: React.FC = () => {
       answer: [
         'Sí, puedes adoptar viviendo en un departamento. Sin embargo, consideramos varios factores:',
         '• El tamaño del departamento y el espacio disponible',
-        '• El tamaño y nivel de energía del animal',
-        '• Si el edificio permite mascotas',
+        '• El tamaño y nivel de energía del animal de compañía',
+        '• Si el edificio permite animales de compañía',
         '• Tu compromiso con paseos regulares y ejercicio',
-        'Muchos de nuestros animales se adaptan perfectamente a la vida en departamento.'
+        'Muchos de nuestros animales de compañía se adaptan perfectamente a la vida en departamento.'
       ]
     },
     {
       category: 'proceso',
       question: '¿Qué pasa si mi solicitud es rechazada?',
-      answer: 'Si tu solicitud es rechazada, te explicaremos los motivos. Esto no significa que no puedas adoptar en el futuro. Puedes trabajar en los aspectos señalados y volver a aplicar. También podríamos recomendarte un animal diferente que se ajuste mejor a tu situación.'
+      answer: 'Si tu solicitud es rechazada, te explicaremos los motivos. Esto no significa que no puedas adoptar en el futuro. Puedes trabajar en los aspectos señalados y volver a aplicar. También podríamos recomendarte un animal de compañía diferente que se ajuste mejor a tu situación.'
     },
     {
       category: 'proceso',
       question: '¿Realizan visitas domiciliarias?',
-      answer: 'Sí, en algunos casos realizamos visitas domiciliarias para verificar que el entorno sea seguro y adecuado para el animal. No todas las adopciones requieren visita, depende de la evaluación inicial. La visita es una oportunidad para conocerte mejor y asesorarte sobre preparar tu hogar.'
+      answer: 'Sí, en algunos casos realizamos visitas domiciliarias para verificar que el entorno sea seguro y adecuado para el animal de compañía. No todas las adopciones requieren visita, depende de la evaluación inicial. La visita es una oportunidad para conocerte mejor y asesorarte sobre preparar tu hogar.'
     },
     {
       category: 'proceso',
-      question: '¿Puedo conocer al animal antes de decidir?',
-      answer: 'Por supuesto. Antes de finalizar la adopción, coordinamos una o varias visitas para que conozcas al animal, interactúes con él y veas si hay conexión. Si tienes otros animales, también podemos coordinar un encuentro supervisado para verificar compatibilidad.'
+      question: '¿Puedo conocer al animal de compañía antes de decidir?',
+      answer: 'Por supuesto. Antes de finalizar la adopción, coordinamos una o varias visitas para que conozcas al animal de compañía, interactúes con él y veas si hay conexión. Si tienes otros animales de compañía, también podemos coordinar un encuentro supervisado para verificar compatibilidad.'
     },
 
     // Sobre los Animales
     {
       category: 'animales',
-      question: '¿Todos los animales están vacunados y esterilizados?',
-      answer: 'Sí, todos nuestros animales salen con vacunas completas, desparasitación, esterilización (castración o esterilización según corresponda) y microchip de identificación. Te entregamos su cartilla de salud con todo el historial veterinario.'
+      question: '¿Todos los animales de compañía están vacunados y esterilizados?',
+      answer: 'Sí, todos nuestros animales de compañía salen con vacunas completas, desparasitación, esterilización (castración o esterilización según corresponda) y microchip de identificación. Te entregamos su cartilla de salud con todo el historial veterinario.'
     },
     {
       category: 'animales',
-      question: '¿Tienen animales de raza pura?',
-      answer: 'Nuestra fundación se enfoca principalmente en perros mestizos rescatados de situaciones de abandono o maltrato. Ocasionalmente recibimos animales de raza, pero la mayoría son mestizos maravillosos que merecen una segunda oportunidad. Los mestizos suelen ser más saludables y únicos.'
+      question: '¿Tienen animales de compañía de raza pura?',
+      answer: 'Nuestra fundación se enfoca principalmente en animales de compañía mestizos rescatados de situaciones de abandono o maltrato. Ocasionalmente recibimos animales de compañía de raza, pero la mayoría son mestizos maravillosos que merecen una segunda oportunidad. Los mestizos suelen ser más saludables y únicos.'
     },
     {
       category: 'animales',
       question: '¿Puedo adoptar un cachorro?',
-      answer: 'La disponibilidad de cachorros varía. Los cachorros requieren mucho tiempo, dedicación y entrenamiento. Si solicitas adoptar un cachorro, evaluaremos cuidadosamente tu disponibilidad y experiencia. A menudo recomendamos adoptar perros adultos, que ya tienen personalidad definida y suelen ser más tranquilos.'
+      answer: 'La disponibilidad de cachorros varía. Los cachorros requieren mucho tiempo, dedicación y entrenamiento. Si solicitas adoptar un cachorro, evaluaremos cuidadosamente tu disponibilidad y experiencia. A menudo recomendamos adoptar animales de compañía adultos, que ya tienen personalidad definida y suelen ser más tranquilos.'
     },
     {
       category: 'animales',
-      question: '¿Los animales tienen problemas de comportamiento?',
-      answer: 'Cada animal es evaluado por nuestro equipo. Si un animal tiene necesidades especiales o comportamientos que requieren atención, te lo informaremos claramente. Muchos de nuestros animales provienen de situaciones difíciles pero con amor, paciencia y entrenamiento adecuado se adaptan perfectamente. Te proporcionamos información completa sobre cada animal.'
+      question: '¿Los animales de compañía tienen problemas de comportamiento?',
+      answer: 'Cada animal de compañía es evaluado por nuestro equipo. Si un animal de compañía tiene necesidades especiales o comportamientos que requieren atención, te lo informaremos claramente. Muchos de nuestros animales de compañía provienen de situaciones difíciles pero con amor, paciencia y entrenamiento adecuado se adaptan perfectamente. Te proporcionamos información completa sobre cada animal de compañía.'
     },
     {
       category: 'animales',
-      question: '¿Puedo ver el historial médico del animal?',
+      question: '¿Puedo ver el historial médico del animal de compañía?',
       answer: 'Sí, te proporcionamos el historial médico completo, incluyendo vacunas, desparasitaciones, esterilización, tratamientos recibidos y cualquier condición de salud. La transparencia es fundamental para nosotros.'
     },
 
@@ -103,18 +103,18 @@ const FAQPage: React.FC = () => {
     },
     {
       category: 'requisitos',
-      question: '¿Necesito tener experiencia previa con animales?',
-      answer: 'No es obligatorio, pero sí valoramos la experiencia previa. Si es tu primera vez, te proporcionaremos orientación adicional y podríamos recomendarte un animal más tranquilo y fácil de manejar. Lo importante es tu compromiso y disposición a aprender.'
+      question: '¿Necesito tener experiencia previa con animales de compañía?',
+      answer: 'No es obligatorio, pero sí valoramos la experiencia previa. Si es tu primera vez, te proporcionaremos orientación adicional y podríamos recomendarte un animal de compañía más tranquilo y fácil de manejar. Lo importante es tu compromiso y disposición a aprender.'
     },
     {
       category: 'requisitos',
-      question: '¿Puedo adoptar si tengo otros animales?',
-      answer: 'Sí, puedes adoptar si tienes otros animales. Evaluaremos la compatibilidad y, si es necesario, coordinaremos un encuentro supervisado entre los animales. Es importante que tus mascotas actuales estén esterilizadas y al día con vacunas.'
+      question: '¿Puedo adoptar si tengo otros animales de compañía?',
+      answer: 'Sí, puedes adoptar si tienes otros animales de compañía. Evaluaremos la compatibilidad y, si es necesario, coordinaremos un encuentro supervisado entre los animales de compañía. Es importante que tus animales de compañía actuales estén esterilizadas y al día con vacunas.'
     },
     {
       category: 'requisitos',
       question: '¿Puedo adoptar si tengo niños pequeños?',
-      answer: 'Sí, muchas familias con niños adoptan exitosamente. Consideramos la edad de los niños y te recomendaremos animales con temperamento adecuado para convivir con ellos. También brindamos orientación sobre cómo supervisar las interacciones entre niños y mascotas.'
+      answer: 'Sí, muchas familias con niños adoptan exitosamente. Consideramos la edad de los niños y te recomendaremos animales de compañía con temperamento adecuado para convivir con ellos. También brindamos orientación sobre cómo supervisar las interacciones entre niños y animales de compañía.'
     },
     {
       category: 'requisitos',
@@ -134,7 +134,7 @@ const FAQPage: React.FC = () => {
     {
       category: 'costos',
       question: '¿Cuánto cuesta adoptar?',
-      answer: 'La adopción tiene un costo simbólico que varía según el tamaño y edad del animal (generalmente entre $50-$150). Este monto ayuda a cubrir vacunas, esterilización, microchip, desparasitación y atención veterinaria. Es mucho menor que el costo real de estos servicios en clínicas privadas.'
+      answer: 'La adopción tiene un costo simbólico que varía según el tamaño y edad del animal de compañía (generalmente entre $50-$150). Este monto ayuda a cubrir vacunas, esterilización, microchip, desparasitación y atención veterinaria. Es mucho menor que el costo real de estos servicios en clínicas privadas.'
     },
     {
       category: 'costos',
@@ -147,18 +147,18 @@ const FAQPage: React.FC = () => {
         '• Desparasitación interna y externa',
         '• Exámenes veterinarios básicos',
         '• Cartilla de salud',
-        'El animal sale 100% listo para comenzar su nueva vida contigo.'
+        'El animal de compañía sale 100% listo para comenzar su nueva vida contigo.'
       ]
     },
     {
       category: 'costos',
-      question: '¿Cuánto gastaré mensualmente en mi mascota?',
-      answer: 'El costo mensual varía según el tamaño del animal, pero estima: alimentación ($20-$60), productos de higiene ($10-$20), y un fondo para emergencias veterinarias. Anualmente debes considerar vacunas de refuerzo ($30-$50) y consultas preventivas. Es importante estar preparado económicamente.'
+      question: '¿Cuánto gastaré mensualmente en mi animal de compañía?',
+      answer: 'El costo mensual varía según el tamaño del animal de compañía, pero estima: alimentación ($20-$60), productos de higiene ($10-$20), y un fondo para emergencias veterinarias. Anualmente debes considerar vacunas de refuerzo ($30-$50) y consultas preventivas. Es importante estar preparado económicamente.'
     },
     {
       category: 'costos',
       question: '¿Ofrecen planes de pago para la adopción?',
-      answer: 'Normalmente el pago se realiza en una sola exhibición al momento de la adopción. Sin embargo, si tienes dificultades económicas pero somos la mejor opción para el animal, podríamos considerar facilidades. Contáctanos para discutir tu situación.'
+      answer: 'Normalmente el pago se realiza en una sola exhibición al momento de la adopción. Sin embargo, si tienes dificultades económicas pero somos la mejor opción para el animal de compañía, podríamos considerar facilidades. Contáctanos para discutir tu situación.'
     },
 
     // Post-Adopción
@@ -169,8 +169,8 @@ const FAQPage: React.FC = () => {
     },
     {
       category: 'postadopcion',
-      question: '¿Puedo devolver al animal si no funciona?',
-      answer: 'Durante el período de adaptación de 30 días, si surgen problemas insuperables de compatibilidad, puedes devolver al animal sin penalización. Después de este período, si hay circunstancias extremas, contáctanos. Nunca debes abandonar al animal; siempre podemos ayudarte a encontrar una solución.'
+      question: '¿Puedo devolver al animal de compañía si no funciona?',
+      answer: 'Durante el período de adaptación de 30 días, si surgen problemas insuperables de compatibilidad, puedes devolver al animal de compañía sin penalización. Después de este período, si hay circunstancias extremas, contáctanos. Nunca debes abandonar al animal de compañía; siempre podemos ayudarte a encontrar una solución.'
     },
     {
       category: 'postadopcion',
@@ -180,29 +180,29 @@ const FAQPage: React.FC = () => {
     {
       category: 'postadopcion',
       question: '¿Puedo contactarlos si tengo problemas de comportamiento?',
-      answer: 'Por supuesto. Contamos con especialistas en comportamiento animal que pueden asesorarte. Muchos "problemas" son normales durante la adaptación y tienen solución con las técnicas correctas. No dudes en contactarnos, preferimos ayudarte a que consideres devolver al animal.'
+      answer: 'Por supuesto. Contamos con especialistas en comportamiento animal que pueden asesorarte. Muchos "problemas" son normales durante la adaptación y tienen solución con las técnicas correctas. No dudes en contactarnos, preferimos ayudarte a que consideres devolver al animal de compañía.'
     },
     {
       category: 'postadopcion',
       question: '¿Debo informarles si me mudo?',
-      answer: 'Sí, es importante que nos informes si cambias de domicilio. Esto nos permite mantener actualizado tu registro y saber dónde está el animal. Si el nuevo lugar no permite mascotas, contáctanos antes de mudarte para buscar soluciones juntos.'
+      answer: 'Sí, es importante que nos informes si cambias de domicilio. Esto nos permite mantener actualizado tu registro y saber dónde está el animal de compañía. Si el nuevo lugar no permite animales de compañía, contáctanos antes de mudarte para buscar soluciones juntos.'
     },
     {
       category: 'postadopcion',
-      question: '¿Puedo adoptar más animales después?',
-      answer: '¡Por supuesto! Si tu primera adopción fue exitosa y tienes espacio y recursos, puedes adoptar más animales. De hecho, muchos adoptantes regresan por un segundo o tercer compañero. Tu experiencia previa será un punto a favor en futuras solicitudes.'
+      question: '¿Puedo adoptar más animales de compañía después?',
+      answer: '¡Por supuesto! Si tu primera adopción fue exitosa y tienes espacio y recursos, puedes adoptar más animales de compañía. De hecho, muchos adoptantes regresan por un segundo o tercer compañero. Tu experiencia previa será un punto a favor en futuras solicitudes.'
     },
 
     // Generales
     {
       category: 'proceso',
       question: '¿Cómo funciona el sistema de puntuación?',
-      answer: 'Utilizamos un algoritmo que evalúa la compatibilidad entre adoptantes y animales considerando: espacio en tu hogar, experiencia, disponibilidad de tiempo, composición familiar, otros animales y recursos económicos. El puntaje es orientativo; la decisión final siempre la toma un evaluador humano considerando aspectos cualitativos adicionales.'
+      answer: 'Utilizamos un algoritmo que evalúa la compatibilidad entre adoptantes y animales de compañía considerando: espacio en tu hogar, experiencia, disponibilidad de tiempo, composición familiar, otros animales de compañía y recursos económicos. El puntaje es orientativo; la decisión final siempre la toma un evaluador humano considerando aspectos cualitativos adicionales.'
     },
     {
       category: 'proceso',
-      question: '¿Puedo cambiarme de animal durante el proceso?',
-      answer: 'Sí, durante el proceso de evaluación puedes cambiar tu preferencia si encuentras otro animal que se ajuste mejor a ti. Sin embargo, una vez iniciado el proceso específico con un animal (visitas, coordinaciones), pedimos compromiso. Es mejor estar seguro antes de avanzar.'
+      question: '¿Puedo cambiarme de animal de compañía durante el proceso?',
+      answer: 'Sí, durante el proceso de evaluación puedes cambiar tu preferencia si encuentras otro animal de compañía que se ajuste mejor a ti. Sin embargo, una vez iniciado el proceso específico con un animal de compañía (visitas, coordinaciones), pedimos compromiso. Es mejor estar seguro antes de avanzar.'
     }
   ];
 

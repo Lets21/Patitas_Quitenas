@@ -120,7 +120,7 @@ export default function MyAppointmentsPage() {
           id: appointmentId,
           _id: appointmentId,
           animal: {
-            name: animal.name || "Animal en adopción",
+            name: animal.name || "Animal de compañía en adopción",
             photos: animal.photos || [],
             attributes: animal.attributes || {},
           },
@@ -245,7 +245,7 @@ export default function MyAppointmentsPage() {
           <div className="grid gap-6">
             {appointments.map((apt) => {
               // El animal ya viene mapeado desde loadAppointments
-              const animal = apt.animal || { name: "Animal en adopción", photos: [], attributes: {} };
+              const animal = apt.animal || { name: "Animal de compañía en adopción", photos: [], attributes: {} };
               const photo = animal.photos?.[0] ? urlFromBackend(animal.photos[0]) : undefined;
               const statusMeta = STATUS_META[apt.status] || STATUS_META.REQUESTED;
               const hasPendingReschedule = apt.status === "RESCHEDULE_PROPOSED";
@@ -281,7 +281,7 @@ export default function MyAppointmentsPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-3 mb-2">
                         <h2 className="text-xl font-semibold text-gray-900">
-                          {animal.name || "Animal en adopción"}
+                          {animal.name || "Animal de compañía en adopción"}
                         </h2>
                         <Badge variant={statusMeta.variant} className={statusMeta.color}>
                           <span className="flex items-center gap-1">

@@ -43,7 +43,7 @@ const LABELS: Record<string, string> = {
   allowVisits: "Acepta visitas periódicas",
   acceptSterilization: "Acepta esterilización",
   housing: "Tipo de vivienda",
-  relationAnimals: "Relación con animales",
+  relationAnimals: "Relación con animales de compañía",
   travelPlans: "Planes de viaje",
   behaviorResponse: "Actitud ante problemas de comportamiento",
   careCommitment: "Nivel de cuidados",
@@ -87,7 +87,7 @@ const VALUE_LABELS: Record<string, Record<string, string>> = {
     withFamily: "Lo dejaría con familia",
     withFriend: "Lo dejaría con un amigo",
     paidCaretaker: "Contrataría un cuidador",
-    hotel: "Lo dejaría en un hotel para perros",
+    hotel: "Lo dejaría en un hotel para animales de compañía",
     other: "Otra opción",
   },
   behaviorResponse: {
@@ -175,7 +175,7 @@ export default function ApplicationDocumentViewer({
     // Información general
     doc.setFontSize(12);
     if (animalName) {
-      doc.text(`Animal: ${animalName}`, 20, yPos);
+      doc.text(`Animal de compañía: ${animalName}`, 20, yPos);
       yPos += 8;
     }
     if (adopterName) {

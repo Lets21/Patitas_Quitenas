@@ -27,13 +27,13 @@ interface ApplicationForm {
 const QUESTION_LABELS: Record<keyof ApplicationForm, string> = {
   familyDecision: "¿Todos en la familia están de acuerdo con la adopción?",
   housing: "Tipo de vivienda",
-  monthlyBudget: "Presupuesto mensual estimado para el cuidado del perro",
-  relationAnimals: "¿Cómo describirías tu relación previa con animales?",
-  travelPlans: "Si necesitas viajar, ¿qué harías con el perro?",
-  behaviorResponse: "Si el perro presenta problemas de comportamiento, ¿qué harías?",
+  monthlyBudget: "Presupuesto mensual estimado para el cuidado del animal de compañía",
+  relationAnimals: "¿Cómo describirías tu relación previa con animales de compañía?",
+  travelPlans: "Si necesitas viajar, ¿qué harías con el animal de compañía?",
+  behaviorResponse: "Si el animal de compañía presenta problemas de comportamiento, ¿qué harías?",
   careCommitment: "Nivel de cuidados que estás dispuesto a ofrecer",
   allowVisits: "¿Aceptas visitas periódicas para verificar el bienestar?",
-  acceptSterilization: "¿Aceptas que el perro sea esterilizado?",
+  acceptSterilization: "¿Aceptas que el animal de compañía sea esterilizado?",
 };
 
 const VALUE_LABELS: Record<string, Record<string, string>> = {
@@ -66,7 +66,7 @@ const VALUE_LABELS: Record<string, Record<string, string>> = {
     withFamily: "Lo dejaría con familia",
     withFriend: "Lo dejaría con un amigo",
     paidCaretaker: "Contrataría un cuidador",
-    hotel: "Lo dejaría en un hotel para perros",
+    hotel: "Lo dejaría en un hotel para animales de compañía",
     other: "Otra opción",
   },
   behaviorResponse: {

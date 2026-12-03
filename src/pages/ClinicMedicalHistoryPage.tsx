@@ -57,10 +57,10 @@ export default function ClinicMedicalHistoryPage() {
       apiClient
         .getAnimal(id)
         .then((animal: any) => {
-          setAnimalName(animal.name || "Animal");
+          setAnimalName(animal.name || "Animal de compañía");
         })
         .catch(() => {
-          setAnimalName("Animal");
+          setAnimalName("Animal de compañía");
         });
     }
   }, [id]);
@@ -135,7 +135,7 @@ export default function ClinicMedicalHistoryPage() {
             Historial médico - {animalName}
           </h1>
           <p className="text-gray-600 mt-2">
-            Registra y actualiza la información médica del animal
+            Registra y actualiza la información médica del animal de compañía
           </p>
         </div>
 
@@ -212,7 +212,7 @@ export default function ClinicMedicalHistoryPage() {
                 }
                 rows={4}
                 className="w-full rounded-xl border border-gray-300 px-3 py-2 outline-none focus:ring-2 focus:ring-primary-200 focus:border-primary-500"
-                placeholder="Describe las condiciones médicas del animal..."
+                placeholder="Describe las condiciones médicas del animal de compañía..."
               />
             </div>
 

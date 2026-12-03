@@ -36,12 +36,12 @@ const ProcessPage: React.FC = () => {
       number: 2,
       icon: <FileSearch className="w-8 h-8" />,
       title: "Explora y Elige",
-      description: "Navega por nuestro galeria de caninos disponibles y encuentra tu compañero ideal.",
+      description: "Navega por nuestro galeria de animales de compañía disponibles y encuentra tu compañero ideal.",
       duration: "Variable",
       color: "bg-green-500",
       details: [
         "Filtra por tamaño, edad, nivel de energía",
-        "Lee las historias y características de cada animal",
+        "Lee las historias y características de cada animal de compañía",
         "Guarda tus favoritos para compararlos"
       ]
     },
@@ -54,7 +54,7 @@ const ProcessPage: React.FC = () => {
       color: "bg-yellow-500",
       details: [
         "Información sobre tu vivienda y espacio",
-        "Experiencia previa con animales",
+        "Experiencia previa con animales de compañía",
         "Composición familiar y estilo de vida",
         "Cargar documentos de respaldo"
       ]
@@ -76,13 +76,13 @@ const ProcessPage: React.FC = () => {
     {
       number: 5,
       icon: <HomeIcon className="w-8 h-8" />,
-      title: "Conocer al Animal",
+      title: "Conocer al Animal de compañía",
       description: "Si tu solicitud es aprobada, coordinaremos una visita para que conozcas a tu futuro compañero.",
       duration: "1-2 días",
       color: "bg-orange-500",
       details: [
         "Cita en nuestras instalaciones o lugar acordado",
-        "Interacción supervisada con el animal",
+        "Interacción supervisada con el animal de compañía",
         "Orientación sobre cuidados específicos",
         "Resolución de dudas con veterinarios"
       ]
@@ -110,11 +110,11 @@ const ProcessPage: React.FC = () => {
     },
     {
       title: "Vivienda estable",
-      description: "Contar con un lugar seguro y apropiado para el animal."
+      description: "Contar con un lugar seguro y apropiado para el animal de compañía."
     },
     {
       title: "Compromiso a largo plazo",
-      description: "Los perros pueden vivir 10-15 años. ¿Estás listo para ese compromiso?"
+      description: "Los animales de compañía pueden vivir 10-15 años. ¿Estás listo para ese compromiso?"
     },
     {
       title: "Recursos económicos",
@@ -122,18 +122,18 @@ const ProcessPage: React.FC = () => {
     },
     {
       title: "Tiempo disponible",
-      description: "Los animales necesitan atención, ejercicio y compañía diaria."
+      description: "Los animales de compañía necesitan atención, ejercicio y compañía diaria."
     },
     {
       title: "Permiso del propietario",
-      description: "Si rentas, debes tener autorización para tener mascotas."
+      description: "Si rentas, debes tener autorización para tener animales de compañía."
     }
   ];
 
   const documents = [
     "Cédula de identidad o documento de identificación",
     "Comprobante de domicilio reciente",
-    "Fotografías de tu hogar (espacio donde vivirá el animal)",
+    "Fotografías de tu hogar (espacio donde vivirá el animal de compañía)",
     "Autorización del propietario (si aplica)",
     "Referencias personales (opcional)"
   ];
@@ -165,7 +165,7 @@ const ProcessPage: React.FC = () => {
               </h2>
               <p className="text-gray-700 leading-relaxed mb-4">
                 En Huellitas Quiteñas, creemos que cada adopción debe ser cuidadosamente evaluada 
-                para garantizar el bienestar tanto del animal como del adoptante. Nuestro proceso 
+                para garantizar el bienestar tanto del animal de compañía como del adoptante. Nuestro proceso 
                 está diseñado para encontrar el hogar perfecto para cada uno de nuestros rescatados.
               </p>
               <p className="text-gray-700 leading-relaxed">
@@ -277,7 +277,7 @@ const ProcessPage: React.FC = () => {
               </h2>
               <p className="text-gray-700 leading-relaxed mb-4">
                 Nuestra plataforma utiliza un <strong>algoritmo de compatibilidad</strong> que 
-                evalúa múltiples factores para determinar qué animales son más adecuados para tu 
+                evalúa múltiples factores para determinar qué animales de compañía son más adecuados para tu 
                 situación. Este sistema considera:
               </p>
               <div className="grid md:grid-cols-2 gap-4 mb-4">
@@ -288,7 +288,7 @@ const ProcessPage: React.FC = () => {
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-primary-600" />
-                    Experiencia previa con animales
+                    Experiencia previa con animales de compañía
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-primary-600" />
@@ -302,7 +302,7 @@ const ProcessPage: React.FC = () => {
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-primary-600" />
-                    Otros animales en el hogar
+                    Otros animales de compañía en el hogar
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-primary-600" />
@@ -344,14 +344,14 @@ const ProcessPage: React.FC = () => {
             <li className="flex items-start gap-3">
               <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
               <span className="text-gray-700">
-                Si surgen problemas insuperables de compatibilidad, puedes devolver al animal sin penalización
+                Si surgen problemas insuperables de compatibilidad, puedes devolver al animal de compañía sin penalización
               </span>
             </li>
           </ul>
           <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4">
             <p className="text-sm text-gray-700">
               <strong>Compromiso post-adopción:</strong> Después del período de adaptación, 
-              te pedimos que nos mantengas informados sobre el bienestar del animal y permitas 
+              te pedimos que nos mantengas informados sobre el bienestar del animal de compañía y permitas 
               visitas de seguimiento ocasionales durante el primer año.
             </p>
           </div>
@@ -423,7 +423,7 @@ const ProcessPage: React.FC = () => {
               onClick={() => navigate('/catalog')}
               className="!bg-white !text-primary-700 hover:!bg-gray-100 font-semibold shadow-lg hover:shadow-xl transition-all border-2 border-white"
             >
-              Ver Animales Disponibles
+              Ver Animales de compañía Disponibles
             </Button>
           </div>
         </div>

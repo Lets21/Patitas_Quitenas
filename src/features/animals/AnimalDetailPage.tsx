@@ -102,7 +102,7 @@ export default function AnimalDetailPage() {
           <ArrowLeft className="w-4 h-4 mr-2" /> Volver al catálogo
         </Button>
         <Card className="p-8">
-          <div className="text-lg font-semibold">Perro no encontrado</div>
+          <div className="text-lg font-semibold">Animal de compañía no encontrado</div>
           <p className="text-stone-600 mt-2">{error ?? "El perfil solicitado no existe o fue removido."}</p>
         </Card>
       </div>
@@ -208,7 +208,7 @@ export default function AnimalDetailPage() {
                         </Badge>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-sm text-stone-600">Con otros perros</span>
+                        <span className="text-sm text-stone-600">Con otros animales de compañía</span>
                         <Badge variant={coexistence.dogs ? "success" : "error"} size="sm">
                           {coexistence.dogs ? "Sí" : "No"}
                         </Badge>
@@ -302,8 +302,8 @@ export default function AnimalDetailPage() {
 
             {activeTab === "related" && (
               <Card className="p-6">
-                <h3 className="text-lg font-semibold text-stone-900 mb-2">Perros similares</h3>
-                <p className="text-stone-600">Pronto encontrarás aquí otros perros que podrían interesarte.</p>
+                <h3 className="text-lg font-semibold text-stone-900 mb-2">Animales de compañía similares</h3>
+                <p className="text-stone-600">Pronto encontrarás aquí otros animales de compañía que podrían interesarte.</p>
               </Card>
             )}
           </div>

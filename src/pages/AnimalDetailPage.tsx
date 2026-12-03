@@ -161,7 +161,7 @@ const AnimalDetailPage: React.FC = () => {
 
   useEffect(() => {
     if (!animalId) {
-      setError("ID de animal no válido");
+      setError("ID de animal de compañía no válido");
       setLoading(false);
       return;
     }
@@ -223,7 +223,7 @@ const AnimalDetailPage: React.FC = () => {
 
         setAnimal(mapped);
       } catch (e: any) {
-        setError(e?.message || "Error cargando el animal");
+        setError(e?.message || "Error cargando el animal de compañía");
       } finally {
         setLoading(false);
       }
@@ -236,7 +236,7 @@ const AnimalDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-surface-50 flex items-center justify-center">
-        <div className="text-gray-500">Cargando detalles del animal…</div>
+        <div className="text-gray-500">Cargando detalles del animal de compañía…</div>
       </div>
     );
   }
@@ -246,8 +246,8 @@ const AnimalDetailPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-surface-50 flex items-center justify-center">
         <Card className="p-8 text-center max-w-md">
-          <p className="text-red-600 font-medium mb-2">No se pudo cargar el animal</p>
-          <p className="text-gray-600 mb-4">{error || "Animal no encontrado"}</p>
+          <p className="text-red-600 font-medium mb-2">No se pudo cargar el animal de compañía</p>
+          <p className="text-gray-600 mb-4">{error || "Animal de compañía no encontrado"}</p>
           <Button onClick={() => navigate("/catalog")}>
             <ArrowLeft className="h-4 w-4 mr-2" />
             Volver al catálogo
@@ -413,7 +413,7 @@ const AnimalDetailPage: React.FC = () => {
             </div>
             <div className="space-y-3">
               <CompatibilityItem label="Niños" value={animal.compatibility?.kids} icon={<Users className="h-4 w-4 text-gray-500" />} />
-              <CompatibilityItem label="Otros perros" value={animal.compatibility?.dogs} icon={<Users className="h-4 w-4 text-gray-500" />} />
+              <CompatibilityItem label="Otros animales de compañía" value={animal.compatibility?.dogs} icon={<Users className="h-4 w-4 text-gray-500" />} />
               <CompatibilityItem label="Gatos" value={animal.compatibility?.cats} icon={<Users className="h-4 w-4 text-gray-500" />} />
               <CompatibilityItem label="Apartamento" value={animal.compatibility?.apartment} icon={<Home className="h-4 w-4 text-gray-500" />} />
             </div>
@@ -499,7 +499,7 @@ const AnimalDetailPage: React.FC = () => {
           {showFullHistory && medicalHistory && (
             <MedicalHistoryModal
               medicalHistory={medicalHistory}
-              animalName={animal?.name || "Animal"}
+              animalName={animal?.name || "Animal de compañía"}
               onClose={() => setShowFullHistory(false)}
             />
           )}

@@ -59,7 +59,7 @@ function App() {
           <Route path="/admin" element={<AdminLayout />}>
             {/* Ejemplos; cambia por tus páginas reales */}
             <Route index element={<div>Dashboard</div>} />
-            <Route path="mascotas" element={<div>Gestión de mascotas</div>} />
+            <Route path="mascotas" element={<div>Gestión de animales de compañía</div>} />
             <Route path="usuarios" element={<div>Usuarios</div>} />
           </Route>
         </Routes>

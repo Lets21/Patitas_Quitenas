@@ -73,12 +73,12 @@ export default function AnimalFormModal({ open, onClose, editing, onSaved }: Pro
         ? await apiClient.updateAnimal(editing.id ?? (editing as any)._id, payload)
         : await apiClient.createAnimal(payload);
 
-      toast.success(editing ? "Perro actualizado exitosamente" : "Perro creado exitosamente");
+      toast.success(editing ? "Animal de compañía actualizado exitosamente" : "Animal de compañía creado exitosamente");
       onSaved(saved as any);
       onClose();
     } catch (err: any) {
-      console.error("Error al guardar perro:", err);
-      toast.error(err?.message || "Error al guardar el perro. Por favor intenta nuevamente.");
+      console.error("Error al guardar animal de compañía:", err);
+      toast.error(err?.message || "Error al guardar el animal de compañía. Por favor intenta nuevamente.");
     } finally {
       setSaving(false);
     }
@@ -87,7 +87,7 @@ export default function AnimalFormModal({ open, onClose, editing, onSaved }: Pro
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50 overflow-y-auto">
       <form onSubmit={handleSubmit} className="bg-white rounded-xl p-6 w-full max-w-4xl space-y-4 my-8">
-        <h2 className="text-xl font-semibold">{editing ? "Editar perro" : "Nuevo perro"}</h2>
+        <h2 className="text-xl font-semibold">{editing ? "Editar animal de compañía" : "Nuevo animal de compañía"}</h2>
 
         {/* Información Básica */}
         <div className="border-b pb-3">
@@ -196,7 +196,7 @@ export default function AnimalFormModal({ open, onClose, editing, onSaved }: Pro
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <label className="flex items-center gap-2"><input type="checkbox" checked={children} onChange={e=>setChildren(e.target.checked)} />Con niños</label>
             <label className="flex items-center gap-2"><input type="checkbox" checked={cats} onChange={e=>setCats(e.target.checked)} />Con gatos</label>
-            <label className="flex items-center gap-2"><input type="checkbox" checked={dogs} onChange={e=>setDogs(e.target.checked)} />Con perros</label>
+            <label className="flex items-center gap-2"><input type="checkbox" checked={dogs} onChange={e=>setDogs(e.target.checked)} />Con otros animales de compañía</label>
           </div>
         </div>
 

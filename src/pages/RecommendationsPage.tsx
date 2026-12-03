@@ -270,7 +270,7 @@ const RecommendationsPage: React.FC = () => {
               No hay recomendaciones disponibles
             </h3>
             <p className="text-gray-600 mb-6">
-              No encontramos caninos disponibles en este momento.
+              No encontramos animales de compañía disponibles en este momento.
             </p>
             <Button variant="outline" onClick={() => navigate("/catalog")}>
               Ver catálogo completo
@@ -465,7 +465,7 @@ const RecommendationsPage: React.FC = () => {
               ¿No encontraste lo que buscas?
             </h3>
             <p className="text-gray-600 mb-4">
-              Explora todo nuestro catálogo de caninos disponibles
+              Explora todo nuestro catálogo de animales de compañía disponibles
             </p>
             <div className="flex justify-center gap-4">
               <Button variant="outline" onClick={() => navigate("/catalog")}>

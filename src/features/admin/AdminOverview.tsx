@@ -120,7 +120,7 @@ export default function AdminOverview() {
   // Embudo de adopción (datos reales del backend)
   const funnelMax = Math.max(1, stats.totalAnimals, stats.totalApplications);
   const funnel = [
-    { label: "Animales registrados", value: stats.totalAnimals, cls: "bg-night-200" },
+    { label: "Animales de compañía registrados", value: stats.totalAnimals, cls: "bg-night-200" },
     { label: "Disponibles para adopción", value: stats.availableAnimals, cls: "bg-night-300" },
     { label: "Solicitudes recibidas", value: stats.totalApplications, cls: "bg-night-400" },
     { label: "Solicitudes pendientes", value: stats.pendingApplications, cls: "bg-accent-400" },
@@ -169,7 +169,7 @@ export default function AdminOverview() {
           ratio={stats.totalUsers ? stats.activeUsers / stats.totalUsers : 0}
           hint={<Growth value={growth.activeUsers} />}
         />
-        <StatCard label="Animales" value={stats.totalAnimals} icon={Dog} tone="clay" hint={`${stats.availableAnimals} disponibles`} />
+        <StatCard label="Animales de compañía" value={stats.totalAnimals} icon={Dog} tone="clay" hint={`${stats.availableAnimals} disponibles`} />
         <StatCard label="Adopciones del mes" value={stats.adoptionsThisMonth} icon={Heart} tone="teal" hint={<Growth value={growth.adoptions} label="vs. mes anterior" />} />
       </div>
 
@@ -179,7 +179,7 @@ export default function AdminOverview() {
           <div className="mb-6 flex items-center justify-between">
             <div>
               <h2 className="text-2xl font-semibold">Embudo de adopción</h2>
-              <p className="text-sm text-gray-500">Del registro del animal a su nuevo hogar</p>
+              <p className="text-sm text-gray-500">Del registro del animal de compañía a su nuevo hogar</p>
             </div>
             <button onClick={() => navigate("/analitica")} className="text-sm font-semibold text-night-600 hover:text-night-800">
               Ver analítica →

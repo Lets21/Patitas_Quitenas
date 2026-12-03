@@ -157,7 +157,7 @@ function FoundationAnalytics() {
               </div>
               <div className="ml-4">
                 <p className="text-xs font-bold text-gray-600 uppercase tracking-wide">
-                  Perros Adoptados
+                  Animales de compañía Adoptados
                 </p>
                 <p className="text-3xl font-extrabold text-purple-600">
                   {summary.adoptedDogs}
@@ -233,7 +233,7 @@ function FoundationAnalytics() {
                 <BarChart3 className="h-6 w-6 text-white" />
               </div>
               <h3 className="text-xl font-bold text-gray-900">
-                📈 Registro de Perros por Mes
+                📈 Registro de Animales de compañía por Mes
               </h3>
             </div>
             <div className="space-y-4">
@@ -275,7 +275,7 @@ function FoundationAnalytics() {
               <Award className="h-6 w-6 text-white" />
             </div>
             <h3 className="text-xl font-bold text-gray-900">
-              🏆 Perros con Más Solicitudes de Adopción
+              🏆 Animales de compañía con Más Solicitudes de Adopción
             </h3>
           </div>
           {topAnimalsWithApplications.length === 0 ? (
@@ -382,7 +382,7 @@ function FoundationAnalytics() {
             <div className="flex items-center mb-4">
               <Activity className="h-5 w-5 text-primary-600 mr-2" />
               <h3 className="text-lg font-semibold text-gray-900">
-                Perros por Tamaño
+                Animales de compañía por Tamaño
               </h3>
             </div>
             <div className="space-y-2">
@@ -407,7 +407,7 @@ function FoundationAnalytics() {
             <div className="flex items-center mb-4">
               <Activity className="h-5 w-5 text-primary-600 mr-2" />
               <h3 className="text-lg font-semibold text-gray-900">
-                Perros por Energía
+                Animales de compañía por Energía
               </h3>
             </div>
             <div className="space-y-2">
