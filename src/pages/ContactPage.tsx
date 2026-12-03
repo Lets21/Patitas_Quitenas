@@ -65,8 +65,8 @@ const ContactPage: React.FC = () => {
       toast.success('¡Mensaje enviado! Te responderemos pronto.');
       reset();
       
-      // Resetear el éxito después de 5 segundos
-      setTimeout(() => setIsSuccess(false), 5000);
+      // Resetear el éxito después de 30 segundos
+      setTimeout(() => setIsSuccess(false), 30000);
     } catch (error: any) {
       console.error('Error:', error);
       toast.error(error.message || 'Error al enviar el mensaje');
@@ -183,6 +183,17 @@ const ContactPage: React.FC = () => {
                   </h3>
                   <p className="text-gray-600 mb-6">
                     Hemos recibido tu mensaje y te responderemos pronto.
+                  </p>
+                  <p className="text-sm text-gray-500 mb-6">
+                    ¿Es urgente?{' '}
+                    <a
+                      href="https://wa.me/593960152853?text=Hola%2C%20acabo%20de%20escribir%20desde%20Huellitas%20Quite%C3%B1as"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-semibold text-primary-700 underline"
+                    >
+                      Escríbenos por WhatsApp
+                    </a>
                   </p>
                   <Button
                     onClick={() => setIsSuccess(false)}
