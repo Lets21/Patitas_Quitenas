@@ -69,8 +69,8 @@ const AboutPage: React.FC = () => {
             </p>
           </div>
           <div className="relative mx-auto hidden h-64 w-full max-w-sm lg:block">
-            <DogDoodle className="absolute left-0 top-4 h-44 w-44 text-primary-600" />
-            <CatDoodle className="absolute bottom-0 right-0 h-40 w-40 text-accent-500" />
+            <DogDoodle className="absolute left-0 top-4 h-48 w-48" />
+            <CatDoodle className="absolute bottom-0 right-0 h-44 w-44" />
             <Bone className="absolute right-6 top-2 h-10 w-10 rotate-12 text-sun-400" />
           </div>
         </div>

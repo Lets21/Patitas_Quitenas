@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="relative mt-10 border-t-2 border-gray-900 bg-primary-700 text-primary-100">
       {/* Perrito y gatito sobre el borde */}
-      <div aria-hidden className="absolute -top-[5.2rem] left-8 flex items-end text-gray-900 sm:left-16">
+      <div aria-hidden className="absolute -top-[5.5rem] left-8 flex items-end text-gray-900 sm:left-16">
         <DogDoodle className="h-24 w-24" />
         <CatDoodle className="-ml-4 h-[4.5rem] w-[4.5rem]" />
       </div>
@@ -39,9 +39,7 @@ export const Footer: React.FC = () => {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
-              <span className="grid h-16 w-16 place-items-center rounded-full border-2 border-gray-900 bg-primary-500 shadow-toy-sm">
-                <img src="/images/logo-256.png" alt="" className="h-14 w-14" loading="lazy" />
-              </span>
+              <img src="/images/logo-256.png" alt="" className="h-20 w-20 object-contain drop-shadow-[0_3px_0_rgba(0,0,0,.25)]" loading="lazy" />
               <span className="font-display text-2xl font-semibold text-white">
                 Huellitas <span className="text-sun-300">Quiteñas</span>
               </span>

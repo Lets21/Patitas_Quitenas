@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /fundacion/
+Disallow: /clinica/
+Disallow: /admin/

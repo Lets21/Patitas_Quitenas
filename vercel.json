@@ -8,7 +8,7 @@
   ],
   "headers": [
     {
-      "source": "/(favicon.ico|favicon16.png|favicon32.png)",
+      "source": "/(favicon.*|apple-touch-icon.png|site.webmanifest)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     }
   ]

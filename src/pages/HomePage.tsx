@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { ArrowRight, Sparkles, Home as HomeIcon, Clock, Baby, HeartHandshake, Stethoscope, Search, FileText, CalendarCheck, Check } from 'lucide-react';
 import { Button } from '../components/ui/Button';
-import { Paw, Bone, Ball, PawHeart, DogDoodle, CatDoodle, HandArrow, PawTrail } from '@/components/pet/Doodles';
+import { Paw, Bone, Ball, PawHeart, DogDoodle, CatDoodle, PawTrail } from '@/components/pet/Doodles';
 
 /* Animales de compañía reales de la Fundación PAE (fotos en /public/images).
    Las fotos son flyers con texto a la izquierda: se recortan hacia la derecha. */
@@ -376,7 +376,6 @@ export const HomePage: React.FC = () => {
                 <p className="mt-4 max-w-xl text-lg text-gray-800">
                   Crea tu cuenta en dos minutos y descubre con quién eres más compatible.
                 </p>
-                <HandArrow className="mt-2 hidden h-12 w-20 rotate-[-10deg] text-gray-900 lg:ml-[60%] lg:block" />
               </div>
               <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
                 <Link to="/register">

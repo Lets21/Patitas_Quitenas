@@ -173,9 +173,7 @@ export const Header: React.FC = () => {
         <div className="flex h-16 items-center justify-between gap-4 pl-2 pr-2 sm:pr-3">
           {/* Marca */}
           <Link to="/" className="group flex items-center gap-2.5 select-none">
-            <span className="grid h-12 w-12 place-items-center rounded-full border-2 border-gray-900 bg-primary-500 transition-transform duration-500 group-hover:rotate-[-12deg]">
-              <img src="/images/logo-256.png" alt="" className="h-10 w-10 object-contain" />
-            </span>
+            <img src="/images/logo-256.png" alt="" className="h-12 w-12 object-contain drop-shadow-[0_2px_0_rgba(29,26,23,.25)] transition-transform duration-500 group-hover:rotate-[-12deg]" />
             <span className="font-display text-xl font-semibold leading-none text-gray-900 sm:text-[22px]">
               Huellitas <span className="text-primary-600">Quiteñas</span>
             </span>
