@@ -175,7 +175,7 @@ export default function AdminOverview() {
 
       <div className="grid gap-6 lg:grid-cols-5">
         {/* Embudo */}
-        <section className="rounded-3xl border border-gray-200/70 bg-white p-6 shadow-soft lg:col-span-3">
+        <section className="rounded-[2rem] border-2 border-gray-900 bg-white p-6 shadow-toy lg:col-span-3">
           <div className="mb-6 flex items-center justify-between">
             <div>
               <h2 className="text-2xl font-semibold">Embudo de adopción</h2>
@@ -202,7 +202,7 @@ export default function AdminOverview() {
 
         <div className="space-y-6 lg:col-span-2">
           {/* Ecosistema */}
-          <section className="rounded-3xl bg-night-900 p-6 text-night-100 shadow-soft">
+          <section className="rounded-[2rem] border-2 border-gray-900 bg-night-900 p-6 text-night-100 shadow-toy">
             <h2 className="text-xl font-semibold text-white">Red de aliados</h2>
             <div className="mt-5 grid grid-cols-2 gap-3">
               <div className="rounded-2xl bg-white/5 p-4">
@@ -219,7 +219,7 @@ export default function AdminOverview() {
           </section>
 
           {/* Atención */}
-          <section className="rounded-3xl border border-gray-200/70 bg-white p-6 shadow-soft">
+          <section className="rounded-[2rem] border-2 border-gray-900 bg-white p-6 shadow-toy">
             <h2 className="text-xl font-semibold">Requiere atención</h2>
             {attention.length === 0 ? (
               <p className="mt-4 flex items-center gap-2 text-sm text-primary-700">
@@ -255,7 +255,7 @@ export default function AdminOverview() {
             <button
               key={a.title}
               onClick={() => navigate(a.to)}
-              className="group rounded-2xl border border-gray-200/70 bg-white p-5 text-left shadow-soft transition-all hover:-translate-y-0.5 hover:border-night-200 hover:shadow-lift"
+              className="group rounded-[1.6rem] border-2 border-gray-900 bg-white p-5 text-left shadow-toy-sm transition-all hover:-translate-y-1 hover:shadow-toy"
             >
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-night-50 text-night-600 transition group-hover:bg-night-600 group-hover:text-white">
                 <a.icon className="h-5 w-5" />

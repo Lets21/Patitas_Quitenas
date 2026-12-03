@@ -63,6 +63,19 @@ export default {
           900: '#1D1A17',
           950: '#12100E',
         },
+        // Pelota de tenis — acento juguetón
+        sun: {
+          50: '#FFF9E6',
+          100: '#FFF0BF',
+          200: '#FFE28A',
+          300: '#FCD25A',
+          400: '#F7C13A',
+          500: '#E9A919',
+          600: '#C98A0E',
+          700: '#9E6A0F',
+          800: '#7A5214',
+          900: '#5C3E12',
+        },
         // Clínica veterinaria — turquesa clínico
         clinic: {
           50: '#ECF8F8',
@@ -93,9 +106,12 @@ export default {
         base: '#FFFFFF',
       },
       fontFamily: {
-        sans: ['Figtree', 'system-ui', 'sans-serif'],
-        serif: ['Fraunces', 'Georgia', 'serif'],
-        display: ['Fraunces', 'Georgia', 'serif'],
+        // Redondeadas y amigables, como una placa de collar
+        sans: ['Nunito', 'system-ui', 'sans-serif'],
+        display: ['Fredoka', 'Nunito', 'sans-serif'],
+        serif: ['Fredoka', 'Nunito', 'sans-serif'],
+        // Notas escritas a mano (álbum de adopción)
+        hand: ['Caveat', 'cursive'],
       },
       borderRadius: {
         xl: '1rem',
@@ -111,6 +127,10 @@ export default {
         soft: '0 1px 2px rgba(47,40,34,.04), 0 4px 16px -4px rgba(47,40,34,.08)',
         lift: '0 2px 4px rgba(47,40,34,.05), 0 18px 40px -12px rgba(47,40,34,.22)',
         glow: '0 0 0 4px rgba(209,90,47,.15)',
+        // Efecto "juguete": sombra sólida inferior
+        toy: '0 4px 0 0 rgba(29,26,23,.9)',
+        'toy-sm': '0 2px 0 0 rgba(29,26,23,.9)',
+        sticker: '0 1px 0 rgba(255,255,255,.6) inset, 0 6px 14px -6px rgba(47,40,34,.35)',
       },
       keyframes: {
         'slide-up': {
@@ -129,6 +149,18 @@ export default {
           '0%,100%': { transform: 'translateY(0) rotate(-2deg)' },
           '50%': { transform: 'translateY(-8px) rotate(2deg)' },
         },
+        wiggle: {
+          '0%,100%': { transform: 'rotate(-3deg)' },
+          '50%': { transform: 'rotate(3deg)' },
+        },
+        'paw-step': {
+          '0%,100%': { opacity: '.15', transform: 'scale(.9)' },
+          '50%': { opacity: '1', transform: 'scale(1)' },
+        },
+        bounce: {
+          '0%,100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-6px)' },
+        },
         wag: {
           '0%,100%': { transform: 'rotate(0deg)' },
           '25%': { transform: 'rotate(-12deg)' },
@@ -141,6 +173,9 @@ export default {
         rise: 'rise .6s cubic-bezier(.2,.8,.2,1) both',
         float: 'float 6s ease-in-out infinite',
         wag: 'wag .6s ease-in-out',
+        wiggle: 'wiggle 2.4s ease-in-out infinite',
+        'paw-step': 'paw-step 1.2s ease-in-out infinite',
+        hop: 'bounce 1.8s ease-in-out infinite',
       },
     },
   },

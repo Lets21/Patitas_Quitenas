@@ -3,7 +3,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Search,
-  Heart,
   Eye,
   SlidersHorizontal,
   Ruler,
@@ -25,6 +24,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { apiClient, urlFromBackend } from "@/lib/api";
+import { Paw, PawHeart, DogDoodle, CatDoodle, Ball } from "@/components/pet/Doodles";
 import { useAuthStore } from "@/lib/auth";
 
 // ========= Tipos “seguros para UI” =========
@@ -447,10 +447,10 @@ const CatalogPage: React.FC = () => {
 
   // ── Piezas de UI de filtros ──
   const chip = (active: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-all ${
+    `inline-flex items-center gap-1.5 rounded-full border-2 px-3.5 py-1.5 font-display text-[14.5px] font-medium transition-all ${
       active
-        ? "border-primary-600 bg-primary-600 text-white shadow-sm"
-        : "border-gray-200 bg-white text-gray-700 hover:border-primary-300 hover:text-primary-700"
+        ? "border-gray-900 bg-sun-300 text-gray-900 shadow-toy-sm -translate-y-0.5"
+        : "border-surface-300 bg-white text-gray-700 hover:border-gray-900"
     }`;
 
   const FilterGroup = ({
@@ -464,17 +464,13 @@ const CatalogPage: React.FC = () => {
     title: string;
     children: React.ReactNode;
   }) => (
-    <div className="border-b border-gray-100 py-5 first:pt-0 last:border-0">
+    <div className="border-b-2 border-dashed border-surface-200 py-4 first:pt-0 last:border-0">
       <button onClick={() => toggleSection(id)} className="group flex w-full items-center justify-between">
-        <span className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+        <span className="flex items-center gap-2 font-display text-[16px] font-medium text-gray-900">
           <Icon className="h-4 w-4 text-accent-500" />
           {title}
         </span>
-        {openSections[id] ? (
-          <ChevronUp className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-        ) : (
-          <ChevronDown className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-        )}
+        {openSections[id] ? <ChevronUp className="h-4 w-4 text-gray-400" /> : <ChevronDown className="h-4 w-4 text-gray-400" />}
       </button>
       {openSections[id] && <div className="mt-3 flex flex-wrap gap-2">{children}</div>}
     </div>
@@ -482,7 +478,6 @@ const CatalogPage: React.FC = () => {
 
   const compatIcon: Record<string, React.ElementType> = { kids: Baby, cats: Cat, dogs: Dog, apartment: Building2 };
 
-  // Render común del contenido de filtros (se reutiliza en desktop y móvil)
   const renderFiltersContent = (isMobile = false) => (
     <div className={isMobile ? "p-5" : ""}>
       <FilterGroup id="size" icon={Ruler} title="Tamaño">
@@ -492,7 +487,6 @@ const CatalogPage: React.FC = () => {
           </button>
         ))}
       </FilterGroup>
-
       <FilterGroup id="age" icon={Cake} title="Edad">
         {AGE_GROUPS.map((g) => (
           <button key={g.value} className={chip(!!filters.ageGroup?.includes(g.value))} onClick={() => toggleFilter("ageGroup", g.value)}>
@@ -500,15 +494,13 @@ const CatalogPage: React.FC = () => {
           </button>
         ))}
       </FilterGroup>
-
-      <FilterGroup id="energy" icon={Zap} title="Nivel de energía">
+      <FilterGroup id="energy" icon={Zap} title="Energía">
         {ENERGY_OPTIONS.map((e) => (
           <button key={e} className={chip(!!filters.energy?.includes(e))} onClick={() => toggleFilter("energy", e)}>
             {energyLabel(e)}
           </button>
         ))}
       </FilterGroup>
-
       <FilterGroup id="compatibility" icon={Users} title="Se lleva bien con">
         {COMPATIBILITY_OPTIONS.map((c) => {
           const I = compatIcon[c.value];
@@ -520,30 +512,23 @@ const CatalogPage: React.FC = () => {
           );
         })}
       </FilterGroup>
-
       <FilterGroup id="health" icon={Stethoscope} title="Salud">
-        <button
-          className={chip(filters.sterilized === true)}
-          onClick={() => setFilters((prev) => ({ ...prev, sterilized: prev.sterilized === true ? undefined : true }))}
-        >
+        <button className={chip(filters.sterilized === true)} onClick={() => setFilters((prev) => ({ ...prev, sterilized: prev.sterilized === true ? undefined : true }))}>
           Esterilizado
         </button>
-        <button
-          className={chip(filters.hasConditions === false)}
-          onClick={() => setFilters((prev) => ({ ...prev, hasConditions: prev.hasConditions === false ? undefined : false }))}
-        >
+        <button className={chip(filters.hasConditions === false)} onClick={() => setFilters((prev) => ({ ...prev, hasConditions: prev.hasConditions === false ? undefined : false }))}>
           Sin condiciones médicas
         </button>
       </FilterGroup>
 
-      <div className={`flex gap-2 ${isMobile ? "sticky bottom-0 -mx-5 -mb-5 border-t border-gray-100 bg-white p-4" : "pt-2"}`}>
+      <div className={`flex gap-2 ${isMobile ? "sticky bottom-0 -mx-5 -mb-5 border-t-2 border-dashed border-surface-200 bg-white p-4" : "pt-3"}`}>
         {activeFiltersCount > 0 && (
           <Button variant="ghost" size="sm" className={isMobile ? "flex-1" : "w-full"} onClick={clearAllFilters}>
             <X className="h-4 w-4" /> Limpiar ({activeFiltersCount})
           </Button>
         )}
         {isMobile && (
-          <Button size="md" className="flex-1" onClick={() => setMobileFiltersOpen(false)}>
+          <Button className="flex-1" onClick={() => setMobileFiltersOpen(false)}>
             Ver {filteredAnimals.length} resultado{filteredAnimals.length !== 1 ? "s" : ""}
           </Button>
         )}
@@ -551,7 +536,6 @@ const CatalogPage: React.FC = () => {
     </div>
   );
 
-  // Recorta razas muy largas
   const formatBreed = (breedName: string) => {
     if (breedName.length <= 30) return breedName;
     const withoutParens = breedName.split("(")[0].trim();
@@ -563,21 +547,17 @@ const CatalogPage: React.FC = () => {
     return breedName.substring(0, 27) + "…";
   };
 
-  // ── Estados de carga y error ──
+  // ── Carga ──
   if (loading) {
     return (
-      <div className="page py-12">
-        <div className="mb-10 h-14 w-2/3 animate-pulse rounded-2xl bg-surface-200" />
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="overflow-hidden rounded-3xl bg-white shadow-soft">
-              <div className="aspect-[4/5] animate-pulse bg-surface-200" />
-              <div className="space-y-3 p-5">
-                <div className="h-6 w-1/2 animate-pulse rounded-lg bg-surface-200" />
-                <div className="h-4 w-3/4 animate-pulse rounded-lg bg-surface-200" />
-              </div>
-            </div>
-          ))}
+      <div className="page py-14">
+        <div className="flex flex-col items-center gap-4 py-10 text-center">
+          <div className="flex gap-3 text-accent-500">
+            {[0, 1, 2, 3].map((k) => (
+              <Paw key={k} className={`h-8 w-8 animate-paw-step ${k % 2 ? "translate-y-3 rotate-12" : "-rotate-12"}`} />
+            ))}
+          </div>
+          <p className="font-hand text-2xl font-bold text-gray-500">olfateando a los más lindos…</p>
         </div>
       </div>
     );
@@ -586,11 +566,11 @@ const CatalogPage: React.FC = () => {
   if (error) {
     return (
       <div className="page grid min-h-[70vh] place-items-center py-12">
-        <div className="max-w-md rounded-3xl border border-gray-200 bg-white p-10 text-center shadow-soft">
-          <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-accent-50 text-accent-500">
-            <Dog className="h-8 w-8" />
+        <div className="max-w-md rounded-[2rem] border-2 border-gray-900 bg-white p-10 text-center shadow-toy">
+          <div className="mx-auto mb-3 flex items-end justify-center text-gray-800">
+            <DogDoodle className="h-20 w-20" />
           </div>
-          <h2 className="text-2xl font-semibold">No pudimos cargar a los animales de compañía</h2>
+          <h2 className="text-2xl">¡Uy! Se nos escaparon</h2>
           <p className="mb-6 mt-2 text-gray-500">{error}</p>
           <Button onClick={() => window.location.reload()}>Reintentar</Button>
         </div>
@@ -599,20 +579,16 @@ const CatalogPage: React.FC = () => {
   }
 
   const showMatch = hasUserPreferences && matchScores.size > 0;
+  const TILTS = ["-rotate-[1.2deg]", "rotate-[1deg]", "-rotate-[0.6deg]", "rotate-[1.4deg]", "-rotate-[1.6deg]", "rotate-[0.5deg]"];
 
   return (
     <>
-      {/* Hoja de filtros (móvil) */}
       {mobileFiltersOpen && (
         <div className="fixed inset-0 z-50 flex items-end bg-black/40 backdrop-blur-sm lg:hidden" onClick={() => setMobileFiltersOpen(false)}>
-          <div
-            className="max-h-[88vh] w-full animate-slide-up overflow-y-auto rounded-t-[2rem] bg-white shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white px-5 py-4">
-              <div className="mx-auto absolute left-1/2 top-2 h-1 w-10 -translate-x-1/2 rounded-full bg-gray-200" />
-              <h2 className="font-display text-xl font-semibold">Filtros</h2>
-              <button onClick={() => setMobileFiltersOpen(false)} className="grid h-9 w-9 place-items-center rounded-full hover:bg-gray-100" aria-label="Cerrar filtros">
+          <div className="max-h-[88vh] w-full animate-slide-up overflow-y-auto rounded-t-[2rem] border-2 border-b-0 border-gray-900 bg-white" onClick={(e) => e.stopPropagation()}>
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b-2 border-dashed border-surface-200 bg-white px-5 py-4">
+              <h2 className="text-2xl">Filtros</h2>
+              <button onClick={() => setMobileFiltersOpen(false)} className="grid h-10 w-10 place-items-center rounded-full border-2 border-gray-900" aria-label="Cerrar filtros">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -623,60 +599,65 @@ const CatalogPage: React.FC = () => {
 
       <div className="pb-24">
         {/* Encabezado */}
-        <section className="relative overflow-hidden border-b border-surface-300 bg-surface-50">
-          <div className="absolute inset-0 bg-paws opacity-60" />
-          <div className="page relative py-12 lg:py-16">
-            <p className="eyebrow">
-              <Heart className="h-4 w-4" /> Animales de compañía en adopción
-            </p>
-            <h1 className="mt-3 max-w-3xl text-balance text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-              {filteredAnimals.length} {filteredAnimals.length === 1 ? "animal de compañía espera" : "animales de compañía esperan"}{" "}
-              <span className="italic text-primary-600">conocerte</span>
-            </h1>
-            {showMatch ? (
-              <p className="mt-4 flex max-w-2xl items-start gap-2 text-lg text-gray-600">
-                <Sparkles className="mt-1 h-5 w-5 shrink-0 text-accent-500" />
-                Los ordenamos según tu compatibilidad, calculada por nuestro modelo de IA a partir de tus preferencias.
-              </p>
-            ) : user?.role === "ADOPTANTE" ? (
-              <p className="mt-4 max-w-2xl text-lg text-gray-600">
-                Completa tus preferencias para ver tu porcentaje de compatibilidad con cada animal de compañía.
-              </p>
-            ) : (
-              <p className="mt-4 max-w-2xl text-lg text-gray-600">
-                <Link to="/register" className="font-semibold text-accent-600 underline decoration-accent-300 underline-offset-4 hover:text-accent-700">
-                  Crea tu cuenta
-                </Link>{" "}
-                y nuestro modelo de IA te dirá con quién eres más compatible.
-              </p>
-            )}
+        <section className="relative">
+          <div className="absolute inset-0 bg-paws" />
+          <div className="page relative py-10 lg:py-14">
+            <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+              <div>
+                <p className="eyebrow">
+                  <Paw className="h-6 w-6 -rotate-12" /> en adopción
+                </p>
+                <h1 className="mt-1 max-w-3xl text-balance text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+                  {filteredAnimals.length}{" "}
+                  {filteredAnimals.length === 1 ? "colita espera" : "colitas esperan"} <span className="scribble text-primary-600">conocerte</span>
+                </h1>
+                {showMatch ? (
+                  <p className="mt-4 flex max-w-2xl items-start gap-2 text-lg text-gray-600">
+                    <Sparkles className="mt-1 h-5 w-5 shrink-0 text-accent-500" />
+                    Están ordenados por tu compatibilidad, calculada por nuestro modelo de IA.
+                  </p>
+                ) : user?.role === "ADOPTANTE" ? (
+                  <p className="mt-4 max-w-2xl text-lg text-gray-600">Completa tus preferencias para ver tu porcentaje de compatibilidad con cada uno.</p>
+                ) : (
+                  <p className="mt-4 max-w-2xl text-lg text-gray-600">
+                    <Link to="/register" className="font-bold text-accent-600 underline decoration-accent-300 decoration-2 underline-offset-4 hover:text-accent-700">
+                      Crea tu cuenta
+                    </Link>{" "}
+                    y nuestra IA te dirá con quién eres más compatible.
+                  </p>
+                )}
+              </div>
+              <div aria-hidden className="hidden items-end text-gray-900 lg:flex">
+                <CatDoodle className="h-24 w-24" />
+                <DogDoodle className="-ml-4 h-32 w-32" />
+                <Ball className="mb-1 h-9 w-9 animate-hop text-sun-400" />
+              </div>
+            </div>
 
-            {/* Búsqueda */}
             <div className="mt-8 flex max-w-2xl gap-3">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500" />
                 <input
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Busca por nombre o raza…"
                   aria-label="Buscar animales de compañía"
-                  className="h-14 w-full rounded-full border border-gray-200 bg-white pl-14 pr-5 text-base shadow-soft outline-none transition focus:border-primary-400 focus:ring-4 focus:ring-primary-100"
+                  className="h-14 w-full rounded-full border-2 border-gray-900 bg-white pl-14 pr-5 text-base shadow-toy-sm outline-none transition focus:shadow-toy focus:ring-4 focus:ring-sun-200"
                 />
               </div>
               <button
                 onClick={() => setMobileFiltersOpen(true)}
-                className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full border border-gray-200 bg-white shadow-soft lg:hidden"
+                className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-gray-900 bg-sun-300 shadow-toy-sm lg:hidden"
                 aria-label="Abrir filtros"
               >
-                <SlidersHorizontal className="h-5 w-5 text-gray-700" />
+                <SlidersHorizontal className="h-5 w-5 text-gray-900" />
                 {activeFiltersCount > 0 && (
-                  <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-accent-500 text-xs font-bold text-white">
+                  <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full border-2 border-gray-900 bg-accent-500 text-xs font-bold text-white">
                     {activeFiltersCount}
                   </span>
                 )}
               </button>
             </div>
-
             {skipped > 0 && (
               <p className="mt-4 text-sm text-gray-400">
                 {skipped} registro{skipped === 1 ? "" : "s"} no se muestra{skipped === 1 ? "" : "n"} por datos incompletos.
@@ -685,16 +666,18 @@ const CatalogPage: React.FC = () => {
           </div>
         </section>
 
-        <div className="page mt-10 flex flex-col gap-10 lg:flex-row">
+        <div className="page mt-4 flex flex-col gap-10 lg:flex-row">
           {/* Filtros (escritorio) */}
           <aside className="hidden w-72 shrink-0 lg:block">
-            <div className="sticky top-24 rounded-3xl border border-gray-200/70 bg-white p-6 shadow-soft">
-              <div className="mb-5 flex items-center justify-between">
-                <h2 className="flex items-center gap-2 font-display text-xl font-semibold">
-                  <SlidersHorizontal className="h-5 w-5 text-gray-500" /> Filtros
+            <div className="sticky top-28 rounded-[2rem] border-2 border-gray-900 bg-white p-5 shadow-toy">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="flex items-center gap-2 text-2xl">
+                  <SlidersHorizontal className="h-5 w-5" /> Filtros
                 </h2>
                 {activeFiltersCount > 0 && (
-                  <span className="rounded-full bg-accent-100 px-2.5 py-0.5 text-xs font-bold text-accent-700">{activeFiltersCount}</span>
+                  <span className="grid h-7 min-w-[1.75rem] place-items-center rounded-full border-2 border-gray-900 bg-accent-500 px-1.5 text-xs font-bold text-white">
+                    {activeFiltersCount}
+                  </span>
                 )}
               </div>
               {renderFiltersContent(false)}
@@ -704,18 +687,19 @@ const CatalogPage: React.FC = () => {
           {/* Resultados */}
           <div className="min-w-0 flex-1">
             {filteredAnimals.length === 0 ? (
-              <div className="flex flex-col items-center rounded-3xl border border-dashed border-surface-400 bg-surface-50 px-6 py-20 text-center">
-                <div className="mb-5 grid h-20 w-20 place-items-center rounded-full bg-surface-200 text-surface-700">
-                  <Search className="h-9 w-9" />
+              <div className="flex flex-col items-center rounded-[2rem] border-2 border-dashed border-surface-400 bg-surface-50 px-6 py-16 text-center">
+                <div className="mb-4 flex items-end text-surface-600">
+                  <DogDoodle className="h-24 w-24" />
+                  <CatDoodle className="-ml-4 h-16 w-16" />
                 </div>
-                <h3 className="text-2xl font-semibold">Nadie coincide con esa búsqueda</h3>
-                <p className="mt-2 max-w-sm text-gray-500">Prueba quitando algún filtro: a veces el compañero ideal no es el que imaginabas.</p>
+                <h3 className="text-2xl">Nadie coincide con esa búsqueda</h3>
+                <p className="mt-2 max-w-sm text-gray-500">Quita algún filtro: a veces el compañero ideal no es el que imaginabas.</p>
                 <Button variant="outline" className="mt-6" onClick={clearAllFilters}>
                   Limpiar filtros
                 </Button>
               </div>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
                 {filteredAnimals.map((animal, index) => {
                   const b = stateBadge(animal.state);
                   const { age, breed, size, energy, gender } = animal.attributes;
@@ -733,79 +717,71 @@ const CatalogPage: React.FC = () => {
                   return (
                     <article
                       key={animal.id}
-                      className="group flex animate-rise flex-col overflow-hidden rounded-3xl border border-gray-200/70 bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                      className={`group relative flex animate-rise flex-col rounded-[1.8rem] border-2 border-gray-900 bg-white p-3 shadow-toy transition-all duration-300 hover:-translate-y-1.5 hover:rotate-0 ${TILTS[index % TILTS.length]}`}
                       style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
                     >
-                      <Link to={`/adoptar/${animal.id}`} className="relative block aspect-[4/5] overflow-hidden bg-surface-200">
+                      <span className="tape -top-3 left-1/2 -translate-x-1/2 rotate-[-3deg]" />
+
+                      {/* Placa de compatibilidad colgante */}
+                      {showMatch && pct !== undefined && (
+                        <div className="absolute -right-3 top-6 z-20 origin-top rotate-[8deg] transition-transform group-hover:rotate-[-4deg]" title="Compatibilidad calculada por el modelo de IA">
+                          <div className="grid h-16 w-16 place-items-center rounded-full border-2 border-gray-900 bg-sun-300 shadow-toy-sm">
+                            <span className="absolute top-1.5 h-2 w-2 rounded-full border-[1.5px] border-gray-900 bg-white" />
+                            <span className="mt-1.5 font-display text-lg font-semibold leading-none text-gray-900">{pct}%</span>
+                            <span className="-mt-3 font-hand text-[13px] font-bold leading-none text-gray-800">match</span>
+                          </div>
+                        </div>
+                      )}
+
+                      <Link to={`/adoptar/${animal.id}`} className="relative block aspect-[4/4.4] overflow-hidden rounded-[1.3rem] bg-surface-200">
                         <img
                           src={urlFromBackend(animal.photos?.[0] || "")}
                           alt={`Foto de ${animal.name}`}
                           loading="lazy"
                           className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${adopted ? "grayscale" : ""}`}
                         />
-                        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-gray-950/85 via-gray-950/30 to-transparent" />
-
-                        <div className="absolute left-4 right-4 top-4 flex items-start justify-between gap-2">
-                          {animal.state !== "AVAILABLE" ? (
-                            <Badge variant={b.variant} dot className="bg-white/95 shadow-sm">{b.label}</Badge>
-                          ) : <span />}
-                          {showMatch && pct !== undefined && (
-                            <span
-                              className="flex items-center gap-1.5 rounded-full bg-white/95 py-1 pl-1.5 pr-3 text-sm font-bold text-primary-800 shadow-sm backdrop-blur"
-                              title="Compatibilidad calculada por el modelo de IA"
-                            >
-                              <span className="grid h-6 w-6 place-items-center rounded-full bg-accent-500 text-white">
-                                <Sparkles className="h-3.5 w-3.5" />
-                              </span>
-                              {pct}%
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                          <div className="flex items-baseline gap-2">
-                            <h3 className="font-display text-3xl font-semibold text-white">{animal.name}</h3>
-                            <span className="text-lg text-white/80" aria-label={gender === "MALE" ? "Macho" : "Hembra"}>
-                              {gender === "MALE" ? "♂" : "♀"}
-                            </span>
+                        {animal.state !== "AVAILABLE" && (
+                          <div className="absolute left-3 top-3">
+                            <Badge variant={b.variant} className="border-gray-900 bg-white">{b.label}</Badge>
                           </div>
-                          <p className="mt-0.5 truncate text-sm text-white/80" title={breed}>{formatBreed(breed)}</p>
-                        </div>
+                        )}
                       </Link>
 
-                      <div className="flex flex-1 flex-col p-5">
-                        <dl className="grid grid-cols-3 divide-x divide-gray-100 rounded-2xl bg-surface-50 py-3 text-center">
-                          <div>
-                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Edad</dt>
-                            <dd className="mt-0.5 text-sm font-semibold text-gray-800" title={formatAge(age)}>{ageBucket(age)}</dd>
-                          </div>
-                          <div>
-                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Tamaño</dt>
-                            <dd className="mt-0.5 text-sm font-semibold text-gray-800">{sizeLabel(size)}</dd>
-                          </div>
-                          <div>
-                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Energía</dt>
-                            <dd className="mt-0.5 text-sm font-semibold text-gray-800">{energyLabel(energy)}</dd>
-                          </div>
-                        </dl>
+                      <div className="flex flex-1 flex-col px-2 pb-1 pt-4">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <h3 className="truncate text-[1.9rem] leading-none">{animal.name}</h3>
+                          <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-gray-900 text-sm font-bold ${gender === "MALE" ? "bg-clinic-200" : "bg-accent-200"}`} title={gender === "MALE" ? "Macho" : "Hembra"}>
+                            {gender === "MALE" ? "♂" : "♀"}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 truncate font-hand text-xl font-bold text-gray-500" title={breed}>{formatBreed(breed)}</p>
+
+                        <div className="mt-3 grid grid-cols-3 gap-1.5 text-center">
+                          {[
+                            { k: "Edad", v: ageBucket(age), t: formatAge(age) },
+                            { k: "Tamaño", v: sizeLabel(size) },
+                            { k: "Energía", v: energyLabel(energy) },
+                          ].map((d) => (
+                            <div key={d.k} className="rounded-2xl bg-surface-100 px-1 py-2" title={d.t}>
+                              <p className="text-[10.5px] font-bold uppercase tracking-wider text-gray-400">{d.k}</p>
+                              <p className="font-display text-[15px] font-medium text-gray-800">{d.v}</p>
+                            </div>
+                          ))}
+                        </div>
 
                         {traits.length > 0 && (
-                          <div className="mt-4 flex flex-wrap gap-1.5">
+                          <div className="mt-3 flex flex-wrap gap-1.5">
                             {traits.map((t) => (
-                              <span key={t.label} className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-700">
+                              <span key={t.label} className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-primary-300 bg-primary-50 px-2.5 py-0.5 text-xs font-bold text-primary-800">
                                 <t.icon className="h-3.5 w-3.5" /> {t.label}
                               </span>
                             ))}
                           </div>
                         )}
 
-                        {animal.clinicalSummary && (
-                          <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-gray-500">{animal.clinicalSummary}</p>
-                        )}
-
-                        <div className="mt-auto flex gap-2 pt-5">
+                        <div className="mt-auto flex gap-2 pt-4">
                           <Link to={`/adoptar/${animal.id}`} className="flex-1">
-                            <Button variant="ghost" size="sm" className="w-full bg-gray-100 hover:bg-gray-200">
+                            <Button variant="outline" size="sm" className="w-full">
                               <Eye className="h-4 w-4" /> Conocer
                             </Button>
                           </Link>
@@ -815,9 +791,9 @@ const CatalogPage: React.FC = () => {
                             className="flex-1"
                             onClick={() => handleAdoptClick(animal.id)}
                             disabled={adopted}
-                            title={adopted ? "Este animal de compañía ya fue adoptado" : `Iniciar adopción de ${animal.name}`}
+                            title={adopted ? "Ya encontró hogar" : `Iniciar adopción de ${animal.name}`}
                           >
-                            <Heart className="h-4 w-4" /> Adoptar
+                            <PawHeart className="h-4 w-4" /> Adoptar
                           </Button>
                         </div>
                       </div>
@@ -828,18 +804,18 @@ const CatalogPage: React.FC = () => {
             )}
 
             {!user && filteredAnimals.length > 0 && (
-              <div className="mt-12 flex flex-col items-center justify-between gap-5 rounded-3xl bg-primary-900 p-8 text-white sm:flex-row">
+              <div className="relative mt-16 flex flex-col items-center justify-between gap-5 rounded-[2rem] border-2 border-gray-900 bg-primary-600 p-8 text-white shadow-toy sm:flex-row">
                 <div className="flex items-center gap-4">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-accent-300">
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-gray-900 bg-sun-300 text-gray-900">
                     <Sparkles className="h-6 w-6" />
                   </span>
                   <div>
-                    <p className="font-display text-xl font-semibold text-white">¿No sabes por quién empezar?</p>
-                    <p className="text-primary-200">Responde unas preguntas y te mostramos tu compatibilidad con cada uno.</p>
+                    <p className="font-display text-2xl text-white">¿No sabes por quién empezar?</p>
+                    <p className="text-primary-100">Responde unas preguntas y te mostramos tu compatibilidad con cada uno.</p>
                   </div>
                 </div>
                 <Link to="/register">
-                  <Button variant="secondary">
+                  <Button variant="sun">
                     Descubrir mi match <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>

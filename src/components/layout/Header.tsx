@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, User, LogOut, ListChecks, ChevronDown, Sparkles, CalendarDays, LayoutDashboard, Heart } from 'lucide-react';
+import { Menu, X, User, LogOut, ListChecks, ChevronDown, Sparkles, CalendarDays, LayoutDashboard } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useAuthStore } from '../../lib/auth';
 import { roleHome, type AppRole } from '@/app/roleHome';
 import { Button } from '../ui/Button';
+import { PawHeart } from '@/components/pet/Doodles';
 
 /* ── Chip de usuario (avatar + nombre + menú) ── */
 function UserChip({
@@ -58,15 +59,15 @@ function UserChip({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="group flex items-center gap-2 rounded-full border border-gray-200 bg-white py-1 pl-1 pr-3 shadow-sm transition hover:shadow-soft"
+        className="group flex items-center gap-2 rounded-full border-2 border-gray-900 bg-white py-1 pl-1 pr-3 transition hover:bg-surface-50"
         aria-haspopup="menu"
         aria-expanded={open}
       >
-        <span className="inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-accent-100">
+        <span className="inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-gray-900 bg-sun-300">
           {avatarUrl ? (
             <img src={avatarUrl} alt={fullName} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
           ) : (
-            <span className="text-xs font-bold text-accent-700">{initials}</span>
+            <span className="font-display text-xs font-semibold text-gray-900">{initials}</span>
           )}
         </span>
         <span className="hidden max-w-[9rem] truncate text-sm font-semibold text-gray-800 sm:block">{fullName.split(' ')[0]}</span>
@@ -74,7 +75,7 @@ function UserChip({
       </button>
 
       {open && (
-        <div role="menu" className="absolute right-0 z-50 mt-2 w-64 animate-rise rounded-2xl border border-gray-200 bg-white p-2 shadow-lift">
+        <div role="menu" className="absolute right-0 z-50 mt-3 w-64 animate-rise rounded-3xl border-2 border-gray-900 bg-white p-2 shadow-toy">
           <div className="mb-1 border-b border-gray-100 px-3 pb-3 pt-2">
             <p className="truncate text-sm font-semibold text-gray-900">{fullName}</p>
             {email && <p className="truncate text-xs text-gray-500">{email}</p>}
@@ -157,29 +158,31 @@ export const Header: React.FC = () => {
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>
     clsx(
-      'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors',
-      isActive ? 'bg-primary-900 text-white' : 'text-gray-700 hover:bg-gray-900/5 hover:text-gray-900'
+      'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-display text-[15.5px] font-medium transition-colors',
+      isActive ? 'bg-sun-300 text-gray-900' : 'text-gray-700 hover:bg-surface-100 hover:text-gray-900'
     );
 
   return (
-    <header
-      className={clsx(
-        'sticky top-0 z-50 transition-all duration-300',
-        scrolled ? 'border-b border-gray-200/70 bg-surface-50/85 shadow-[0_8px_30px_-18px_rgba(47,40,34,.35)] backdrop-blur-lg' : 'bg-transparent'
-      )}
-    >
-      <div className="page">
-        <div className="flex h-[72px] items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-4">
+      <div
+        className={clsx(
+          'mx-auto max-w-7xl rounded-full border-2 border-gray-900 bg-white/95 backdrop-blur transition-shadow duration-300',
+          scrolled ? 'shadow-toy' : 'shadow-toy-sm'
+        )}
+      >
+        <div className="flex h-16 items-center justify-between gap-4 pl-2 pr-2 sm:pr-3">
           {/* Marca */}
           <Link to="/" className="group flex items-center gap-2.5 select-none">
-            <img src="/images/logo-256.png" alt="" className="h-11 w-11 object-contain transition-transform duration-500 group-hover:rotate-[-8deg]" />
-            <span className="font-display text-[21px] font-semibold leading-none tracking-tight text-gray-900">
-              Huellitas <span className="italic text-primary-600">Quiteñas</span>
+            <span className="grid h-12 w-12 place-items-center rounded-full border-2 border-gray-900 bg-primary-500 transition-transform duration-500 group-hover:rotate-[-12deg]">
+              <img src="/images/logo-256.png" alt="" className="h-10 w-10 object-contain" />
+            </span>
+            <span className="font-display text-xl font-semibold leading-none text-gray-900 sm:text-[22px]">
+              Huellitas <span className="text-primary-600">Quiteñas</span>
             </span>
           </Link>
 
           {/* Navegación escritorio */}
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-0.5 lg:flex">
             {navItems.map((item) => (
               <NavLink key={item.to} to={item.to} className={linkCls}>
                 {item.icon && <item.icon className="h-4 w-4" />}
@@ -199,70 +202,69 @@ export const Header: React.FC = () => {
                 </Link>
                 <Link to="/register">
                   <Button variant="secondary" size="sm">
-                    <Heart className="h-4 w-4 fill-current" /> Quiero adoptar
+                    <PawHeart className="h-4 w-4" /> Quiero adoptar
                   </Button>
                 </Link>
               </>
             )}
           </div>
 
-          {/* Botón menú móvil */}
           <button
-            className="grid h-11 w-11 place-items-center rounded-full text-gray-700 hover:bg-gray-900/5 lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border-2 border-gray-900 bg-sun-300 text-gray-900 lg:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={isMenuOpen}
           >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-
-        {/* Menú móvil */}
-        {isMenuOpen && (
-          <div className="animate-rise pb-6 lg:hidden">
-            <div className="rounded-3xl border border-gray-200 bg-white p-3 shadow-lift">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    clsx('flex items-center gap-2 rounded-2xl px-4 py-3 text-base font-medium', isActive ? 'bg-primary-50 text-primary-800' : 'text-gray-700')
-                  }
-                >
-                  {item.icon && <item.icon className="h-4 w-4" />}
-                  {item.label}
-                </NavLink>
-              ))}
-              <div className="my-2 h-px bg-gray-100" />
-              {isAuthenticated ? (
-                <div className="space-y-1">
-                  <p className="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-gray-400">{fullName}</p>
-                  {panelTo && (
-                    <Link to={panelTo} className="flex items-center gap-2 rounded-2xl px-4 py-3 text-gray-700">
-                      <LayoutDashboard className="h-4 w-4" /> Ir a mi panel
-                    </Link>
-                  )}
-                  <Link to="/profile" className="flex items-center gap-2 rounded-2xl px-4 py-3 text-gray-700">
-                    <User className="h-4 w-4" /> Mi perfil
-                  </Link>
-                  <button onClick={handleLogout} className="flex w-full items-center gap-2 rounded-2xl px-4 py-3 text-red-600">
-                    <LogOut className="h-4 w-4" /> Cerrar sesión
-                  </button>
-                </div>
-              ) : (
-                <div className="grid grid-cols-2 gap-2 p-1">
-                  <Link to="/login">
-                    <Button variant="outline" size="md" className="w-full">Iniciar sesión</Button>
-                  </Link>
-                  <Link to="/register">
-                    <Button variant="secondary" size="md" className="w-full">Registrarme</Button>
-                  </Link>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
       </div>
+
+      {/* Menú móvil */}
+      {isMenuOpen && (
+        <div className="mx-auto mt-2 max-w-7xl animate-rise lg:hidden">
+          <div className="rounded-[2rem] border-2 border-gray-900 bg-white p-3 shadow-toy">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  clsx('flex items-center gap-2 rounded-2xl px-4 py-3 font-display text-lg', isActive ? 'bg-sun-200 text-gray-900' : 'text-gray-700')
+                }
+              >
+                {item.icon && <item.icon className="h-4 w-4" />}
+                {item.label}
+              </NavLink>
+            ))}
+            <div className="my-2 border-t-2 border-dashed border-surface-300" />
+            {isAuthenticated ? (
+              <div className="space-y-1">
+                <p className="px-4 pb-1 pt-1 font-hand text-xl font-bold text-gray-500">{fullName}</p>
+                {panelTo && (
+                  <Link to={panelTo} className="flex items-center gap-2 rounded-2xl px-4 py-3 text-gray-700">
+                    <LayoutDashboard className="h-4 w-4" /> Ir a mi panel
+                  </Link>
+                )}
+                <Link to="/profile" className="flex items-center gap-2 rounded-2xl px-4 py-3 text-gray-700">
+                  <User className="h-4 w-4" /> Mi perfil
+                </Link>
+                <button onClick={handleLogout} className="flex w-full items-center gap-2 rounded-2xl px-4 py-3 text-red-600">
+                  <LogOut className="h-4 w-4" /> Cerrar sesión
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2 p-1">
+                <Link to="/login">
+                  <Button variant="outline" className="w-full">Iniciar sesión</Button>
+                </Link>
+                <Link to="/register">
+                  <Button variant="secondary" className="w-full">Registrarme</Button>
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </header>
   );
 };

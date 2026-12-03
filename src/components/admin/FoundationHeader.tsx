@@ -20,7 +20,7 @@ export default function FoundationHeader() {
         {
           title: "Gestión",
           items: [
-            { to: "/fundacion", label: "Animales de compañía registrados", icon: LayoutDashboard, end: true },
+            { to: "/fundacion", label: "Animales de compañía", icon: LayoutDashboard, end: true },
             { to: "/fundacion/solicitudes", label: "Solicitudes de adopción", icon: ClipboardList },
             { to: "/fundacion/estadisticas", label: "Datos estadísticos", icon: BarChart3 },
             { to: "/fundacion/animales", label: "Galería y edición", icon: Dog },

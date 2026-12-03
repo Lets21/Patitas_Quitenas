@@ -256,4 +256,3 @@ export function validateEmail(rawEmail: string): EmailValidationResult {
   };
 }
 
-`

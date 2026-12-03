@@ -110,7 +110,7 @@ function ClinicDashboard() {
 
             {/* Controles */}
             <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex gap-1 overflow-x-auto rounded-full bg-white p-1 shadow-soft ring-1 ring-gray-200/70">
+              <div className="flex gap-1 overflow-x-auto rounded-full border-2 border-gray-900 bg-white p-1">
                 {([
                   ['todos', 'Todos'],
                   ['sin-vacuna', 'Vacuna pendiente'],
@@ -119,8 +119,8 @@ function ClinicDashboard() {
                   <button
                     key={v}
                     onClick={() => setFilter(v)}
-                    className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${
-                      filter === v ? 'bg-clinic-600 text-white shadow-sm' : 'text-gray-500 hover:text-gray-800'
+                    className={`whitespace-nowrap rounded-full px-4 py-2 font-display text-[15px] font-medium transition ${
+                      filter === v ? 'bg-clinic-500 text-white shadow-toy-sm' : 'text-gray-500 hover:text-gray-800'
                     }`}
                   >
                     {l}
@@ -163,12 +163,12 @@ function ClinicDashboard() {
                   return (
                     <article
                       key={animal.id || animal._id}
-                      className="group flex animate-rise flex-col overflow-hidden rounded-3xl border border-gray-200/70 bg-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+                      className="group flex animate-rise flex-col overflow-hidden rounded-[2rem] border-2 border-gray-900 bg-white shadow-toy transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
                       style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}
                     >
                       <div className="flex items-center gap-4 p-5">
                         {photo ? (
-                          <img src={photo} alt="" className="h-20 w-20 shrink-0 rounded-2xl object-cover ring-1 ring-black/5" />
+                          <img src={photo} alt="" className="h-20 w-20 shrink-0 rounded-full border-2 border-gray-900 object-cover" />
                         ) : (
                           <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-clinic-50 text-clinic-500">
                             <Dog className="h-8 w-8" />

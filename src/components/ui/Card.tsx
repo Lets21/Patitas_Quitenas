@@ -5,28 +5,21 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
   padding?: boolean;
-  /** Eleva la tarjeta al pasar el cursor (para tarjetas clicables) */
+  /** Eleva la tarjeta al pasar el cursor */
   interactive?: boolean;
 }
 
-export const Card: React.FC<CardProps> = ({
-  children,
-  className,
-  padding = true,
-  interactive = false,
-  ...rest
-}) => {
-  return (
-    <div
-      className={clsx(
-        'rounded-2xl border border-gray-200/70 bg-white shadow-soft',
-        padding && 'p-6',
-        interactive && 'transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift',
-        className
-      )}
-      {...rest}
-    >
-      {children}
-    </div>
-  );
-};
+/** Tarjeta base: blanca, borde cálido grueso y esquinas muy redondeadas */
+export const Card: React.FC<CardProps> = ({ children, className, padding = true, interactive = false, ...rest }) => (
+  <div
+    className={clsx(
+      'rounded-3xl border-2 border-surface-300 bg-white',
+      padding && 'p-6',
+      interactive && 'transition-all duration-200 hover:-translate-y-1 hover:border-gray-900 hover:shadow-toy',
+      className
+    )}
+    {...rest}
+  >
+    {children}
+  </div>
+);

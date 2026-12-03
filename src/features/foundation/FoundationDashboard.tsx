@@ -189,9 +189,9 @@ function FoundationDashboard() {
         {statsData.activeRequests > 0 && (
           <button
             onClick={() => navigate("/fundacion/solicitudes")}
-            className="group mb-8 flex w-full items-center gap-4 rounded-2xl border border-accent-200 bg-accent-50 p-4 text-left transition hover:border-accent-300 hover:shadow-soft sm:p-5"
+            className="group mb-8 flex w-full items-center gap-4 rounded-2xl border-2 border-gray-900 bg-sun-200 p-4 text-left shadow-toy-sm transition hover:-translate-y-0.5 hover:shadow-toy sm:p-5"
           >
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-500 text-white">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-gray-900 bg-accent-500 text-white">
               <ClipboardList className="h-6 w-6" />
             </span>
             <span className="flex-1">
@@ -234,15 +234,15 @@ function FoundationDashboard() {
         </div>
 
         {/* Listado */}
-        <section className="rounded-3xl border border-gray-200/70 bg-white shadow-soft">
+        <section className="rounded-[2rem] border-2 border-gray-900 bg-white shadow-toy">
           <div className="flex flex-col gap-4 border-b border-gray-100 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex gap-1 overflow-x-auto rounded-full bg-gray-100 p-1">
+            <div className="flex gap-1 overflow-x-auto rounded-full border-2 border-gray-900 bg-surface-100 p-1">
               {STATUS_TABS.map((t) => (
                 <button
                   key={t.value}
                   onClick={() => setFilterStatus(t.value)}
-                  className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${
-                    filterStatus === t.value ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-800"
+                  className={`whitespace-nowrap rounded-full px-4 py-2 font-display text-[15px] font-medium transition ${
+                    filterStatus === t.value ? "bg-sun-300 text-gray-900 shadow-toy-sm" : "text-gray-500 hover:text-gray-800"
                   }`}
                 >
                   {t.label}
@@ -255,7 +255,7 @@ function FoundationDashboard() {
                 placeholder="Buscar por nombre…"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="rounded-full pl-11"
+                className="rounded-full border-gray-900 pl-11"
               />
             </div>
           </div>
@@ -290,7 +290,7 @@ function FoundationDashboard() {
                 <li key={dog.id} className="group flex items-center gap-4 px-5 py-4 transition hover:bg-surface-50 sm:px-6">
                   <button onClick={() => handleViewAnimal(dog.id)} className="shrink-0" aria-label={`Ver ${dog.name}`}>
                     {dog.photo ? (
-                      <img src={urlFromBackend(dog.photo)} alt="" className="h-14 w-14 rounded-2xl object-cover ring-1 ring-black/5" />
+                      <img src={urlFromBackend(dog.photo)} alt="" className="h-14 w-14 rounded-full border-2 border-gray-900 object-cover" />
                     ) : (
                       <span className="grid h-14 w-14 place-items-center rounded-2xl bg-surface-200 text-surface-700">
                         <Dog className="h-6 w-6" />
@@ -300,7 +300,7 @@ function FoundationDashboard() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <button onClick={() => handleViewAnimal(dog.id)} className="font-display text-lg font-semibold text-gray-900 hover:text-primary-700">
+                      <button onClick={() => handleViewAnimal(dog.id)} className="font-display text-xl font-semibold text-gray-900 hover:text-primary-700">
                         {dog.name}
                       </button>
                       <Badge variant={dog.statusColor as any} size="sm" dot>
